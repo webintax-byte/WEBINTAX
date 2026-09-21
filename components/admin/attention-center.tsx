@@ -37,10 +37,10 @@ export function AttentionCenter({ items }: AttentionCenterProps) {
   return (
     <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
       {/* Header */}
-      <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-slate-50/80 to-white">
+      <div className="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/70">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-xl bg-brand-red-50 text-brand-red-600 border border-brand-red-100">
-            <BellRing className="w-5 h-5 animate-pulse" />
+            <BellRing className="w-5 h-5 shrink-0" />
           </div>
           <div>
             <div className="flex items-center gap-2">

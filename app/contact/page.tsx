@@ -288,7 +288,7 @@ export default function ContactPage() {
                   Official Office Location
                 </Badge>
                 <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
                   Verified on Google Maps
                 </span>
               </div>
@@ -348,9 +348,9 @@ export default function ContactPage() {
               <div className="relative z-10 my-auto text-center py-6">
                 <div className="inline-flex flex-col items-center">
                   <div className="relative">
-                    <div className="w-16 h-16 rounded-full bg-brand-red-600/20 border-2 border-brand-red-500 animate-ping absolute inset-0" />
-                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-brand-red-600 to-navy-900 text-white flex items-center justify-center shadow-2xl relative z-10 border-2 border-white">
-                      <MapPin className="w-8 h-8 text-white" />
+                    <div className="w-16 h-16 rounded-full bg-brand-red-600/10 border border-brand-red-500/40 absolute inset-0" />
+                    <div className="w-16 h-16 rounded-full bg-navy-950 text-white flex items-center justify-center shadow-2xl relative z-10 border-2 border-white">
+                      <MapPin className="w-8 h-8 text-brand-red-500" />
                     </div>
                   </div>
                   <div className="mt-3 bg-white text-navy-950 px-4 py-2 rounded-xl shadow-xl border border-slate-200">
@@ -564,7 +564,7 @@ export default function ContactPage() {
           </div>
 
           {/* Firm Overview Card */}
-          <div className="mt-8 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-navy-800 shadow-lg">
+          <div className="mt-8 bg-navy-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 border border-navy-800 shadow-lg">
             <div className="space-y-2 text-center md:text-left max-w-xl">
               <div className="text-xs uppercase tracking-widest text-brand-green-400 font-bold">
                 Registered Firm Details

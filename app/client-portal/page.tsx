@@ -91,11 +91,10 @@ export default function ClientPortalDashboardPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* 1. Welcome Message & Entity Greeting Banner */}
-      <div className="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 rounded-2xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-radial from-brand-red-600/10 to-transparent pointer-events-none" />
+      <div className="bg-navy-950 rounded-2xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden border border-navy-800">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-800/90 border border-navy-700 text-xs font-bold text-slate-200">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-900 border border-navy-800 text-xs font-bold text-slate-200">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>
                 Entity: {data?.clientProfile?.legal_name || "TechCorp Solutions LLP"}
@@ -135,7 +134,7 @@ export default function ClientPortalDashboardPage() {
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition-colors"
             >
-              <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-white shrink-0" />
               <span>WhatsApp CA Support</span>
             </a>
           </div>

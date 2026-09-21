@@ -49,9 +49,9 @@ export function DashboardCharts({ charts }: DashboardChartsProps) {
                     <strong>{step.count}</strong> ({step.percentage}%)
                   </span>
                 </div>
-                <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-navy-900 to-brand-red-600 rounded-full transition-all duration-500"
+                    className="h-full bg-navy-950 rounded-full transition-all duration-300"
                     style={{ width: `${Math.max(step.percentage, 4)}%` }}
                   />
                 </div>

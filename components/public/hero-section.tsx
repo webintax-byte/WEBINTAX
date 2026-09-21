@@ -73,7 +73,7 @@ export function HeroSection() {
           <div className="lg:col-span-7 space-y-6">
             {/* Pill Tag */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-50 border border-navy-200/80 shadow-xs">
-              <span className="flex h-2 w-2 rounded-full bg-brand-green-500 animate-ping" />
+              <span className="w-2 h-2 rounded-full bg-brand-green-600 shrink-0" />
               <span className="text-xs font-bold text-navy-900 tracking-wide uppercase">
                 India&apos;s Premier CA & CS Advisory Platform
               </span>
@@ -82,7 +82,7 @@ export function HeroSection() {
             {/* Headline */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy-950 tracking-tight leading-[1.15]">
               SIMPLIFYING TAXES, <br className="hidden sm:inline" />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-navy-900 via-navy-800 to-brand-red-600">
+              <span className="text-brand-red-600">
                 MAXIMIZING SAVINGS
               </span>
             </h1>
@@ -131,7 +131,7 @@ export function HeroSection() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md hover:shadow-lg transition-all"
               >
-                <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-white shrink-0" />
                 <span>WhatsApp Us</span>
               </a>
             </div>
@@ -172,8 +172,8 @@ export function HeroSection() {
                     <Sparkles className="w-3 h-3" />
                     Free CA Consultation
                   </div>
-                  <span className="text-xs text-brand-green-400 font-semibold flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-brand-green-400 animate-ping" />
+                  <span className="text-xs text-brand-green-400 font-semibold flex items-center gap-1.5">
+                    <span className="w-2 h-2 rounded-full bg-brand-green-400 shrink-0" />
                     Advisory Desk Online
                   </span>
                 </div>

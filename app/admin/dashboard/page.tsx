@@ -77,7 +77,6 @@ export default function AdminDashboardPage() {
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* 1. Header Greeting & Attention Banner */}
       <div className="bg-navy-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-navy-800">
-        <div className="absolute -right-20 -bottom-20 w-96 h-96 bg-brand-red-600/15 rounded-full blur-3xl pointer-events-none" />
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 border border-navy-700 text-xs font-bold text-slate-300">
