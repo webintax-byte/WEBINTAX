@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextResponse } from "next/server";
 import {
   PERMISSIONS_CATALOG,
   ROLE_PERMISSIONS_MATRIX,

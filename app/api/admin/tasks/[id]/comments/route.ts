@@ -87,7 +87,7 @@ export async function POST(
           comment: comment.trim(),
           is_internal: true,
           created_at: new Date().toISOString(),
-          author: { full_name: author_name || "CA Staff Member", email: "staff@webintax.com" },
+          author: { full_name: author_name || "Staff Member", email: "staff@webintax.com" },
         },
       });
     }

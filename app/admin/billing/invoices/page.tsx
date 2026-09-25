@@ -6,8 +6,6 @@ import {
   Search,
   Plus,
   RefreshCw,
-  IndianRupee,
-  Calendar,
   CheckCircle2,
   AlertTriangle,
   FileText,
@@ -18,10 +16,6 @@ import {
   Edit,
   DollarSign,
   X,
-  Building2,
-  ChevronDown,
-  ArrowRight,
-  ShieldCheck,
   Check,
   Clock,
   Ban,
@@ -252,7 +246,7 @@ export default function AdminInvoicesPage() {
     } else {
       setLineItems([
         {
-          description: inv.notes || "Professional Legal & CA Fees",
+          description: inv.notes || "Professional Advisory & Compliance Fees",
           sac_hsn_code: "998231",
           quantity: 1,
           unit_price: Number(inv.subtotal) || 10000,
@@ -1253,12 +1247,11 @@ export default function AdminInvoicesPage() {
                     onChange={(e) => setPayMethod(e.target.value)}
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold"
                   >
-                    <option value="BANK_TRANSFER">Bank Transfer (NEFT/RTGS)</option>
-                    <option value="UPI">UPI (GPay / PhonePe / QR)</option>
-                    <option value="CREDIT_CARD">Credit / Debit Card</option>
-                    <option value="NET_BANKING">Net Banking</option>
-                    <option value="RAZORPAY">Razorpay</option>
+                    <option value="BANK_TRANSFER">Bank Transfer (NEFT/RTGS/IMPS)</option>
+                    <option value="UPI">UPI Manual Transfer</option>
+                    <option value="CHEQUE">Cheque / Demand Draft</option>
                     <option value="CASH">Cash Deposit</option>
+                    <option value="OTHER">Other Manual Method</option>
                   </select>
                 </div>
               </div>

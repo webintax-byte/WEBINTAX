@@ -18,9 +18,9 @@ import {
 import { TEAM_MEMBERS } from "@/lib/constants/team-data";
 
 export const metadata: Metadata = {
-  title: "About WEBINTAX — Simplifying Taxes, Maximizing Savings | Chartered Accountancy & Tax Practice",
+  title: "About WEBINTAX — Simplifying Taxes, Maximizing Savings | Tax & Business Consultancy",
   description:
-    "Learn about WEBINTAX's mission, ethics code, leadership team, and our commitment to providing accessible, high-precision corporate legal and tax consultancy in India.",
+    "Learn about WEBINTAX's mission, ethics, leadership team, and our commitment to providing accessible, high-precision corporate tax and business consultancy in India.",
 };
 
 export default function AboutPage() {
@@ -35,10 +35,10 @@ export default function AboutPage() {
             Our Purpose & Ethos
           </Badge>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy-950 tracking-tight leading-tight">
-            Bridging Professional CA Practice with Digital Precision
+            Bridging Professional Tax Consultancy with Digital Precision
           </h1>
           <p className="text-base sm:text-lg text-charcoal-600 leading-relaxed">
-            WEBINTAX was founded on a simple conviction: Indian entrepreneurs and taxpayers deserve senior-level chartered accountancy guidance without offline delays, confusing fee markups, or impersonal bot responses.
+            WEBINTAX is a professional tax and business consultancy providing taxation, GST, accounting support, business registration, compliance, and related corporate services without offline delays or hidden fee markups.
           </p>
         </div>
 
@@ -72,10 +72,10 @@ export default function AboutPage() {
               Non-Negotiable Commitments
             </Badge>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-navy-950">
-              The WEBINTAX Practice Standard
+              The WEBINTAX Quality Standard
             </h3>
             <p className="text-xs sm:text-sm text-charcoal-600">
-              How our certified Chartered Accountants and CS partners deliver value every day:
+              How our professional tax consultants and business advisors deliver value every day:
             </p>
           </div>
 
@@ -86,7 +86,7 @@ export default function AboutPage() {
                 <span>Regulatory Integrity</span>
               </div>
               <p className="text-xs text-charcoal-600 leading-relaxed">
-                We strictly adhere to the professional codes of conduct established by the Institute of Chartered Accountants of India (ICAI) and ICSI. Zero shortcuts, zero unverified filings.
+                We strictly adhere to statutory compliance rules, tax codes, and rigorous verification standards. Zero shortcuts, zero unverified filings.
               </p>
             </div>
 
@@ -113,10 +113,10 @@ export default function AboutPage() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-navy-950 font-bold text-base">
                 <Users className="w-5 h-5 text-brand-red-600 shrink-0" />
-                <span>In-House Practitioners</span>
+                <span>In-House Advisors</span>
               </div>
               <p className="text-xs text-charcoal-600 leading-relaxed">
-                We do not outsource your confidential accounts to third-party data entry contractors. Qualified CAs review every computation before submission.
+                We do not outsource your confidential accounts to third-party data entry contractors. Experienced tax consultants review every computation before submission.
               </p>
             </div>
 
@@ -150,11 +150,11 @@ export default function AboutPage() {
                 Senior Leadership
               </Badge>
               <h3 className="text-2xl font-bold text-navy-950 mt-1">
-                Meet the Practice Partners
+                Meet the Advisory Partners
               </h3>
             </div>
             <Link href="/team" className="text-xs font-bold text-brand-red-600 hover:text-brand-red-700 flex items-center gap-1">
-              View All Partners & Credentials <ArrowRight className="w-3.5 h-3.5" />
+              View All Partners &amp; Profiles <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
@@ -190,7 +190,7 @@ export default function AboutPage() {
           <div className="space-y-2 text-center sm:text-left">
             <h3 className="text-2xl font-bold">Have Questions About Your Business Compliance?</h3>
             <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
-              Schedule a 1-on-1 advisory session with a practicing Chartered Accountant today.
+              Schedule a 1-on-1 advisory session with a senior tax consultant today.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">

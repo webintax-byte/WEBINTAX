@@ -33,7 +33,7 @@ export default function TermsPage() {
             <section className="space-y-2">
               <h2 className="text-lg font-bold text-navy-950">1. Nature of the Platform & Regulatory Notice</h2>
               <p>
-                WEBINTAX Advisory Technologies Private Limited (&ldquo;WEBINTAX&rdquo;) provides an enterprise technological infrastructure facilitating online regulatory filings, document aggregation, and compliance monitoring. Professional chartered accountancy, company secretarial, and legal advisory services are executed by independently enrolled and licensed professionals who hold active Certificates of Practice (COP) under the Chartered Accountants Act, 1949 and Company Secretaries Act, 1980.
+                WEBINTAX (&ldquo;WEBINTAX&rdquo;) provides digital tax consultancy, GST compliance, and corporate business support services. WEBINTAX is a professional consultancy platform and not a Chartered Accountant firm. Where statutory audits, legal certifications, or chartered accountancy attestations are mandated by law, such services are independently provided by qualified practicing professionals under applicable statutory guidelines.
               </p>
             </section>
 
@@ -59,7 +59,7 @@ export default function TermsPage() {
             <section className="space-y-2">
               <h2 className="text-lg font-bold text-navy-950">4. Limitation of Liability</h2>
               <p>
-                While WEBINTAX exercises rigorous professional diligence and dual-CA scrutiny protocols:
+                While WEBINTAX exercises rigorous professional diligence and multi-tier verification protocols:
               </p>
               <ul className="list-disc list-inside space-y-1 text-xs sm:text-sm pl-2">
                 <li>WEBINTAX shall not be liable for penalties, interest, or rejections arising from false, incomplete, or delayed information provided by the client.</li>

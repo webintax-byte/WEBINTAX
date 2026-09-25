@@ -10,7 +10,7 @@ import { Clock, ArrowRight, User } from "lucide-react";
 export const metadata: Metadata = {
   title: "Tax, GST & Corporate Law Blog — WEBINTAX Insights",
   description:
-    "In-depth analysis, circular updates, and practical compliance guides written by practicing Chartered Accountants and Company Secretaries.",
+    "In-depth analysis, circular updates, and practical compliance guides written by professional tax consultants and business compliance specialists.",
 };
 
 export default function BlogIndexPage() {
@@ -28,7 +28,7 @@ export default function BlogIndexPage() {
             Tax, Regulatory & Business Insights
           </h1>
           <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
-            Clear, actionable legal and tax commentary prepared by practicing Chartered Accountants and Company Secretaries.
+            Clear, actionable regulatory and tax commentary prepared by professional tax consultants and compliance specialists.
           </p>
         </div>
 
@@ -130,7 +130,7 @@ export default function BlogIndexPage() {
           </div>
           <Link href="/book-consultation">
             <Button variant="primary-red" size="lg" className="font-bold shrink-0 shadow-md">
-              Book CA Consultation
+              Book Tax Consultation
             </Button>
           </Link>
         </div>

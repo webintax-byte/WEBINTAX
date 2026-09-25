@@ -1,14 +1,11 @@
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 import {
   NotificationItem,
-  NotificationType,
   NotificationChannel,
   NotificationDispatchParams,
-  EmailTemplateType,
 } from "@/types/notifications";
 import { emailService } from "./email/email.service";
 import { whatsappService } from "./whatsapp.service";
-import { NOTIFICATION_CATALOG } from "@/lib/constants/notifications-config";
 
 export class UnifiedNotificationsService {
   /**
@@ -166,6 +163,7 @@ export class UnifiedNotificationsService {
     limit?: number;
   }): Promise<NotificationItem[]> {
     const supabase = getAdminSupabaseClient();
+    let data: any[] | null = null;
     try {
       let query = supabase
         .from("notifications")
@@ -180,67 +178,15 @@ export class UnifiedNotificationsService {
       }
       query = query.limit(filter?.limit || 50);
 
-      const { data, error } = await query;
-      if (!error && data && data.length > 0) {
+      const res = await query;
+      data = res.data;
+      if (!res.error && data && data.length > 0) {
         return data as NotificationItem[];
       }
     } catch (e) {
       console.warn("[NotificationsService] Failed to query admin notifications:", e);
     }
-
-    // Default rich fallback notifications for realistic practice view
-    return [
-      {
-        id: "notif-1",
-        title: "Urgent Compliance: Advance Tax Q4 Cut-off",
-        message: "12 corporate clients have pending tax calculations for the 15th March deadline.",
-        type: "TASK_OVERDUE",
-        channel: "IN_APP",
-        action_url: "/admin/tasks",
-        is_read: false,
-        created_at: new Date().toISOString(),
-      },
-      {
-        id: "notif-2",
-        title: "New Client Document Uploaded",
-        message: "TechCorp Solutions LLP uploaded 'HDFC_Bank_Stmt_Q4.pdf' for statutory audit review.",
-        type: "DOCUMENT_UPLOADED",
-        channel: "IN_APP",
-        action_url: "/admin/documents",
-        is_read: false,
-        created_at: new Date(Date.now() - 3600000 * 2).toISOString(),
-      },
-      {
-        id: "notif-3",
-        title: "Invoice Paid via NEFT: ₹75,000",
-        message: "TechCorp Solutions LLP cleared Invoice INV-2026-0142. Payment recorded successfully.",
-        type: "PAYMENT_RECEIVED",
-        channel: "IN_APP",
-        action_url: "/admin/billing/invoices",
-        is_read: true,
-        created_at: new Date(Date.now() - 3600000 * 5).toISOString(),
-      },
-      {
-        id: "notif-4",
-        title: "New Inbound High-Value Lead",
-        message: "Lead 'Zenith Infotech OPC' requested Corporate Tax advisory. Assigned to Yusuf Ahmed A.",
-        type: "NEW_LEAD",
-        channel: "IN_APP",
-        action_url: "/admin/leads",
-        is_read: false,
-        created_at: new Date(Date.now() - 3600000 * 8).toISOString(),
-      },
-      {
-        id: "notif-5",
-        title: "Consultation Appointment Reminder",
-        message: "GST Strategy Session with Vertex Logistics scheduled with Praveen Vijayan at 03:00 PM.",
-        type: "APPOINTMENT_REMINDER",
-        channel: "IN_APP",
-        action_url: "/admin/appointments",
-        is_read: true,
-        created_at: new Date(Date.now() - 86400000).toISOString(),
-      },
-    ] as NotificationItem[];
+    return (data || []) as NotificationItem[];
   }
 
   /**

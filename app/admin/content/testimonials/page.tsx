@@ -7,11 +7,8 @@ import {
   Plus,
   RefreshCw,
   Star,
-  Building2,
   CheckCircle2,
   ShieldCheck,
-  AlertCircle,
-  Briefcase,
 } from "lucide-react";
 
 export default function AdminTestimonialsPage() {
@@ -28,7 +25,7 @@ export default function AdminTestimonialsPage() {
   const [quote, setQuote] = useState("");
   const [rating, setRating] = useState(5);
   const [isFeatured, setIsFeatured] = useState(true);
-  const [isVerified, setIsVerified] = useState(true);
+  const [isVerified] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const fetchTestimonials = async () => {

@@ -56,12 +56,12 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
 
         <div className="flex items-center gap-3">
           <div className="text-right hidden sm:block">
-            <div className="text-xs font-bold text-navy-950">TechCorp Solutions LLP</div>
-            <div className="text-[10px] text-slate-500 font-mono">GSTIN: 27AABCT1332L1Z5</div>
+            <div className="text-xs font-bold text-navy-950">Verified Corporate Entity</div>
+            <div className="text-[10px] text-slate-500 font-medium">Secure Client Portal</div>
           </div>
 
           <div className="w-9 h-9 rounded-full bg-navy-50 border border-navy-200 flex items-center justify-center text-navy-900 font-bold text-xs shadow-2xs">
-            TC
+            CP
           </div>
 
           <form action="/api/auth/logout" method="POST">
@@ -106,7 +106,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
             </nav>
           </div>
 
-          {/* Dedicated CA Advisor Card */}
+          {/* Dedicated Advisory Partner Card */}
           <div className="p-3.5 rounded-xl bg-gradient-to-br from-slate-50 to-navy-50/50 border border-navy-100">
             <div className="text-[10px] font-bold uppercase tracking-wider text-navy-900 mb-1.5 flex items-center gap-1.5">
               <Headphones className="w-3.5 h-3.5 text-brand-red-600" />

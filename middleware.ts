@@ -93,7 +93,56 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // 7. Inject Statutory & Enterprise HTTP Security Headers
+  // 7. Handle CORS for API routes
+  const origin = request.headers.get("origin");
+  const allowedOrigins = [
+    process.env.NEXT_PUBLIC_APP_URL,
+    "https://webintax.vercel.app",
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "http://localhost:3002",
+    "http://127.0.0.1:3000",
+    "http://127.0.0.1:3001",
+    "http://127.0.0.1:3002",
+  ].filter(Boolean) as string[];
+
+  const isAllowedOrigin = origin && (allowedOrigins.includes(origin) || origin.endsWith(".vercel.app"));
+
+  if (pathname.startsWith("/api/")) {
+    if (request.method === "OPTIONS") {
+      const preflightHeaders = new Headers();
+      if (isAllowedOrigin && origin) {
+        preflightHeaders.set("Access-Control-Allow-Origin", origin);
+        preflightHeaders.set("Access-Control-Allow-Credentials", "true");
+      }
+      preflightHeaders.set("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, DELETE, OPTIONS");
+      preflightHeaders.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, baggage, sentry-trace");
+      preflightHeaders.set("Access-Control-Max-Age", "86400");
+      return new NextResponse(null, { status: 204, headers: preflightHeaders });
+    }
+
+    if (isAllowedOrigin && origin) {
+      supabaseResponse.headers.set("Access-Control-Allow-Origin", origin);
+      supabaseResponse.headers.set("Access-Control-Allow-Credentials", "true");
+    }
+  }
+
+  // 8. Inject Statutory & Enterprise HTTP Security Headers
+  const isDev = process.env.NODE_ENV !== "production";
+  const cspHeader = [
+    "default-src 'self'",
+    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com data:",
+    "img-src 'self' data: blob: https:",
+    `connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.r2.cloudflarestorage.com${isDev ? " ws: wss: http://localhost:* http://127.0.0.1:*" : ""}`,
+    "frame-ancestors 'none'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join("; ");
+
+  supabaseResponse.headers.set("Content-Security-Policy", cspHeader);
   supabaseResponse.headers.set("X-Content-Type-Options", "nosniff");
   supabaseResponse.headers.set("X-Frame-Options", "DENY");
   supabaseResponse.headers.set("X-XSS-Protection", "1; mode=block");

@@ -16,9 +16,7 @@ import {
   HardDrive,
   Zap,
   RefreshCw,
-  ArrowRight,
   ShieldCheck,
-  TrendingUp,
 } from "lucide-react";
 import {
   DashboardMetrics,
@@ -81,7 +79,7 @@ export default function AdminDashboardPage() {
           <div className="space-y-1.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 border border-navy-700 text-xs font-bold text-slate-300">
               <ShieldCheck className="w-3.5 h-3.5 text-brand-red-500" />
-              <span>CA Practice Operations Console • Live Supabase Cloud</span>
+              <span>Practice Operations Console • Live Supabase Cloud</span>
             </div>
             <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-white">
               {getGreeting()}, Admin
@@ -208,7 +206,7 @@ export default function AdminDashboardPage() {
             <div className="text-2xl font-black text-navy-950 group-hover:text-brand-red-600 transition-colors">
               {metrics ? metrics.pendingDocuments : "—"}
             </div>
-            <span className="text-[10px] text-slate-400 font-medium">Need CA review</span>
+            <span className="text-[10px] text-slate-400 font-medium">Need staff review</span>
           </Link>
 
           {/* 6. Pending Tasks */}

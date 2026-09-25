@@ -65,8 +65,10 @@ export async function POST(req: NextRequest) {
       primary_contact_phone,
       city,
       state,
+      pincode,
       registered_address,
       assigned_manager_id,
+      password,
     } = body;
 
     if (!legal_name || !primary_contact_name || !primary_contact_email || !primary_contact_phone) {
@@ -76,10 +78,68 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const cleanEmail = primary_contact_email.trim().toLowerCase();
+    const initialPassword = password?.trim() || "webintax@2026";
     const supabase = getAdminSupabaseClient();
+
+    // 1. Create or link user in Supabase Auth
+    let authUserId: string | null = null;
+    const { data: listData } = await supabase.auth.admin.listUsers();
+    const existingAuthUser = listData?.users?.find(
+      (u) => u.email?.toLowerCase() === cleanEmail
+    );
+
+    if (existingAuthUser) {
+      authUserId = existingAuthUser.id;
+      // Update metadata with company details
+      await supabase.auth.admin.updateUserById(authUserId, {
+        email_confirm: true,
+        user_metadata: {
+          role: "CLIENT",
+          full_name: primary_contact_name.trim(),
+          company_name: legal_name.trim(),
+          phone: primary_contact_phone.trim(),
+        },
+      });
+    } else {
+      const { data: createdAuth, error: authErr } = await supabase.auth.admin.createUser({
+        email: cleanEmail,
+        password: initialPassword,
+        email_confirm: true,
+        user_metadata: {
+          role: "CLIENT",
+          full_name: primary_contact_name.trim(),
+          company_name: legal_name.trim(),
+          phone: primary_contact_phone.trim(),
+        },
+      });
+
+      if (authErr || !createdAuth?.user) {
+        console.error("Auth creation warning for client:", authErr);
+      } else {
+        authUserId = createdAuth.user.id;
+      }
+    }
+
+    // 2. Upsert into public.profiles if auth user exists
+    const CLIENT_ROLE_ID = "a0000000-0000-0000-0000-000000000005";
+    if (authUserId) {
+      await supabase.from("profiles").upsert({
+        id: authUserId,
+        email: cleanEmail,
+        full_name: primary_contact_name.trim(),
+        phone: primary_contact_phone.trim(),
+        role_id: CLIENT_ROLE_ID,
+        is_active: true,
+        updated_at: new Date().toISOString(),
+      });
+    }
+
+    // 3. Insert client entity record
     const { data, error } = await supabase
       .from("clients")
       .insert({
+        profile_id: authUserId,
         legal_name: legal_name.trim(),
         trade_name: trade_name?.trim() || null,
         constitution: constitution || "Private Limited Company",
@@ -87,10 +147,11 @@ export async function POST(req: NextRequest) {
         gstin: gstin?.trim().toUpperCase() || null,
         cin: cin?.trim().toUpperCase() || null,
         primary_contact_name: primary_contact_name.trim(),
-        primary_contact_email: primary_contact_email.trim().toLowerCase(),
+        primary_contact_email: cleanEmail,
         primary_contact_phone: primary_contact_phone.trim(),
         city: city?.trim() || null,
         state: state?.trim() || null,
+        pincode: pincode?.trim() || null,
         registered_address: registered_address?.trim() || null,
         assigned_manager_id: assigned_manager_id || null,
         status: "ACTIVE",
@@ -105,11 +166,18 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ success: false, error: error.message }, { status: 500 });
     }
 
-    return NextResponse.json({
-      success: true,
-      client: data,
-      message: "Client created successfully.",
-    }, { status: 201 });
+    return NextResponse.json(
+      {
+        success: true,
+        client: data,
+        credentials: {
+          email: cleanEmail,
+          password: initialPassword,
+        },
+        message: "Client onboarded successfully. Portal login credentials provisioned.",
+      },
+      { status: 201 }
+    );
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : "Internal server error";
     return NextResponse.json({ success: false, error: errorMsg }, { status: 500 });

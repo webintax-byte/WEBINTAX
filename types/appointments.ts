@@ -34,7 +34,7 @@ export interface ExpertAppointment {
   id: string;
   clientId: string;
   clientName?: string;
-  expertId?: string; // CA/CS user ID or staffId
+  expertId?: string; // Consultant user ID or staffId
   staffId?: string;
   staffName?: string;
   consultationType: ConsultationType | AppointmentType;

@@ -1,42 +1,14 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import Link from "next/link";
 import {
   MessageSquare,
-  Search,
-  RefreshCw,
-  Phone,
-  Mail,
-  Clock,
   CheckCircle2,
   ExternalLink,
 } from "lucide-react";
 
 export default function AdminEnquiriesPage() {
-  const [enquiries, setEnquiries] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [statusFilter, setStatusFilter] = useState("ALL");
-  const [search, setSearch] = useState("");
-
-  const fetchEnquiries = async () => {
-    setLoading(true);
-    try {
-      // Fetch via supabase directly or leads api
-      const res = await fetch("/api/leads");
-      const data = await res.json();
-      // We can also fetch from enquiries table directly if route exists or query via client
-      setEnquiries([]);
-    } catch (err) {
-      console.error("Error fetching enquiries:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchEnquiries();
-  }, []);
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
@@ -72,7 +44,7 @@ export default function AdminEnquiriesPage() {
         <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
         <h3 className="text-base font-bold text-navy-950">Inbound Web Intake Active</h3>
         <p className="text-xs text-charcoal-600 max-w-md mx-auto">
-          Every consultation and contact message automatically syncs into the CRM pipeline and links with internal CA follow-up workflows.
+          Every consultation and contact message automatically syncs into the CRM pipeline and links with internal staff follow-up workflows.
         </p>
         <div className="pt-2">
           <Link

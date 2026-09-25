@@ -2,17 +2,14 @@
 
 import React, { useState, useEffect } from "react";
 import {
-  CreditCard,
   Search,
   Plus,
   RefreshCw,
   IndianRupee,
-  Calendar,
   Building2,
   Tag,
   ArrowUpRight,
   CheckCircle2,
-  AlertCircle,
   FileSpreadsheet,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";

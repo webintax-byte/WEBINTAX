@@ -35,7 +35,7 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql STABLE SECURITY DEFINER;
 
--- Check if current user is any STAFF member (CA, CS, Associate, Manager, Admin)
+-- Check if current user is any STAFF member (Tax Consultant, Business Specialist, Associate, Manager, Admin)
 CREATE OR REPLACE FUNCTION public.is_staff()
 RETURNS BOOLEAN AS $$
 BEGIN

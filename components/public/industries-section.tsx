@@ -42,7 +42,7 @@ export function IndustriesSection() {
             Tailored for Your Industry
           </h2>
           <p className="text-base text-charcoal-600">
-            Tax laws and regulatory scrutiny vary across sectors. Our Chartered Accountants and legal partners possess deep sector-specific compliance mastery.
+            Tax laws and regulatory scrutiny vary across sectors. Our tax consultants and corporate advisory partners possess deep sector-specific compliance mastery.
           </p>
         </div>
 

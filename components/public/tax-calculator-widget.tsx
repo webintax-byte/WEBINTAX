@@ -84,7 +84,7 @@ export function TaxCalculatorWidget() {
             Old vs New Tax Regime Comparator
           </h2>
           <p className="text-base text-charcoal-600">
-            Simulate your income tax liability in seconds. See which tax regime saves you more money before filing your ITR with our Chartered Accountants.
+            Simulate your income tax liability in seconds. See which tax regime saves you more money before filing your ITR with our tax consultants.
           </p>
         </div>
 
@@ -262,12 +262,12 @@ export function TaxCalculatorWidget() {
                   size="lg"
                   className="w-full font-bold shadow-md hover:shadow-xl justify-between"
                 >
-                  <span>File with Certified CA</span>
+                  <span>File with Tax Expert</span>
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
               <span className="block text-[11px] text-slate-400 text-center mt-2">
-                Includes Form 16 & AIS cross-verification by practicing CA.
+                Includes Form 16 & AIS cross-verification by tax specialist.
               </span>
             </div>
           </div>

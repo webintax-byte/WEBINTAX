@@ -34,58 +34,7 @@ const CATEGORIES = [
   { id: "CERTIFICATE", label: "Government Certificates" },
 ];
 
-const INITIAL_DOCS: VaultDoc[] = [
-  {
-    id: "doc-1",
-    title: "Income Tax Computation AY 2025-26",
-    category: "TAX_RETURN",
-    fileName: "ITR5_Computation_TechCorp_AY25-26.pdf",
-    fileSizeBytes: 2450000,
-    status: "VERIFIED",
-    created_at: "2026-03-10T11:20:00Z",
-    description: "Certified computation of total income prepared by CA team.",
-  },
-  {
-    id: "doc-2",
-    title: "Audited Balance Sheet & P&L FY 2024-25",
-    category: "FINANCIALS",
-    fileName: "TechCorp_Audited_Financials_FY25.pdf",
-    fileSizeBytes: 5820000,
-    status: "VERIFIED",
-    created_at: "2026-02-28T14:45:00Z",
-    description: "Signed and sealed statutory financial statements with Notes to Accounts.",
-  },
-  {
-    id: "doc-3",
-    title: "GSTR-3B Acknowledgement Summary Feb 2026",
-    category: "GST",
-    fileName: "GSTR3B_Ack_Feb2026_27AABCT1332L1Z5.pdf",
-    fileSizeBytes: 1200000,
-    status: "VERIFIED",
-    created_at: "2026-03-12T09:15:00Z",
-    description: "Official GST portal filing acknowledgement with ARN.",
-  },
-  {
-    id: "doc-4",
-    title: "HDFC Current Account Statement Q4 FY25-26",
-    category: "FINANCIALS",
-    fileName: "HDFC_Current_00492819_Q4.pdf",
-    fileSizeBytes: 3100000,
-    status: "PENDING",
-    created_at: "2026-03-14T16:00:00Z",
-    description: "Uploaded for 26AS/AIS reconciliation and advance tax computation.",
-  },
-  {
-    id: "doc-5",
-    title: "LLP Agreement & Incorporation Certificate",
-    category: "KYC",
-    fileName: "TechCorp_LLP_COI_Agreement.pdf",
-    fileSizeBytes: 4200000,
-    status: "VERIFIED",
-    created_at: "2026-01-15T10:00:00Z",
-    description: "MCA Certificate of Incorporation & Form 3 approved agreement.",
-  },
-];
+const INITIAL_DOCS: VaultDoc[] = [];
 
 export default function DocumentVaultPage() {
   const [documents, setDocuments] = useState<VaultDoc[]>(INITIAL_DOCS);
@@ -163,7 +112,7 @@ export default function DocumentVaultPage() {
         };
 
         setDocuments([newDoc, ...documents]);
-        setSuccessNotice("Document securely uploaded and dispatched to your CA for review!");
+        setSuccessNotice("Document securely uploaded and dispatched for review!");
         setIsUploadOpen(false);
         // Reset
         setDocTitle("");
@@ -254,7 +203,7 @@ export default function DocumentVaultPage() {
           <div className="flex items-center justify-between pb-4 border-b border-slate-100 mb-5">
             <div>
               <h3 className="text-sm font-bold text-navy-950">Add Confidential File to Vault</h3>
-              <p className="text-xs text-slate-500">Document will be sent to CA team for audit verification</p>
+              <p className="text-xs text-slate-500">Document will be sent to compliance team for verification</p>
             </div>
             <button
               onClick={() => setIsUploadOpen(false)}
@@ -306,7 +255,7 @@ export default function DocumentVaultPage() {
                 rows={2}
                 value={docDescription}
                 onChange={(e) => setDocDescription(e.target.value)}
-                placeholder="Mention any specific instructions for the CA (e.g., includes interest certificate on page 4)..."
+                placeholder="Mention any specific instructions for the reviewer (e.g., includes interest certificate on page 4)..."
                 className="w-full px-3.5 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-navy-900 text-charcoal-900"
               />
             </div>
@@ -412,12 +361,12 @@ export default function DocumentVaultPage() {
                       {doc.status === "VERIFIED" ? (
                         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                           <CheckCircle2 className="w-3 h-3" />
-                          CA Verified
+                          Verified
                         </span>
                       ) : doc.status === "PENDING" ? (
                         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
                           <Clock className="w-3 h-3" />
-                          Under CA Review
+                          Under Review
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">

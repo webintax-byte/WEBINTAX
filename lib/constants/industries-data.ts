@@ -71,12 +71,12 @@ export const INDUSTRIES_DATA: IndustryItem[] = [
     tagline: "RERA Registration, Joint Development Agreements (JDA) & Section 54 Planning",
     description: "Project RERA compliances, Joint Development Agreement capital gains structuring, 5% residential vs 12% commercial GST rates, and contractor TDS management.",
     keyCompliances: [
-      "Quarterly RERA project progress and escrow bank account CA certificates",
+      "Quarterly RERA project progress and escrow bank account audit certificates",
       "JDA taxation timing under Section 45(5A) of Income Tax Act",
       "Contractor and subcontractor TDS deductions under Section 194C",
       "Input Tax Credit disallowance rules on immovable commercial construction",
     ],
-    recommendedServices: ["Tax Audit u/s 44AB", "CA Net Worth Certificate", "MCA Annual RoC", "TDS Returns"],
+    recommendedServices: ["Tax Audit u/s 44AB", "Net Worth Certificate", "MCA Annual RoC", "TDS Returns"],
     icon: "Building",
   },
   {

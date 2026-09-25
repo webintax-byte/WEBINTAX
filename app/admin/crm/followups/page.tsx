@@ -4,12 +4,6 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Calendar,
-  Clock,
-  CheckCircle2,
-  Phone,
-  MessageCircle,
-  RefreshCw,
-  ArrowRight,
   Users,
 } from "lucide-react";
 import { TodayFollowups } from "@/components/admin/crm/today-followups";
@@ -17,7 +11,7 @@ import { TodayFollowups } from "@/components/admin/crm/today-followups";
 export default function AdminFollowupsPage() {
   const [today, setToday] = useState<any[]>([]);
   const [overdue, setOverdue] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
 
   const fetchFollowups = async () => {
     setLoading(true);

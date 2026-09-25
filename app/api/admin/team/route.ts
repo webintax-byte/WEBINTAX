@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const supabase = getAdminSupabaseClient();
     
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
             id: "tm-1",
             name: "Yusuf Ahmed A",
             email: "Yusufahmed@webintax.com",
-            phone: "+91 89036 23148",
+            phone: "+91 9345 632001",
             designation: "Auditor | Co - Partner",
             qualifications: "Auditor & Tax Consultant",
             role: "SUPER_ADMIN",
@@ -64,7 +64,7 @@ export async function GET(req: NextRequest) {
           email: p.email,
           phone: p.phone || "—",
           designation: p.role?.name ? `${p.role.name} Professional` : "Practice Staff",
-          qualifications: "CA Professional",
+          qualifications: "Tax & Compliance Specialist",
           role: p.role?.name || "STAFF",
           department: "Practice Operations",
           active_cases: 5,
@@ -81,7 +81,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, designation, qualifications, bio, role_type, email, phone } = body;
+    const { name, designation, qualifications, bio, role_type, _email,_phonee } = body;
 
     if (!name || !designation) {
       return NextResponse.json(
@@ -96,7 +96,7 @@ export async function POST(req: NextRequest) {
       .insert({
         name,
         designation,
-        qualifications: qualifications || "CA Professional",
+        qualifications: qualifications || "Tax & Compliance Specialist",
         bio: bio || null,
         role_type: role_type || "STAFF",
         display_order: 10,

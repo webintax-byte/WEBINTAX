@@ -5,8 +5,6 @@ import {
   Calendar,
   Phone,
   MessageCircle,
-  Mail,
-  Users,
   CheckCircle2,
   Clock,
   AlertCircle,

@@ -27,13 +27,13 @@ export default function ClientDashboardPage() {
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-800/80 border border-navy-700 text-[11px] font-bold text-slate-300 mb-3">
               <ShieldCheck className="w-3.5 h-3.5 text-brand-green-400" />
-              <span>Entity Verified: TechCorp Solutions LLP</span>
+              <span>Verified Client Account</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
               Tax & Compliance Dashboard
             </h1>
             <p className="text-slate-300 text-xs sm:text-sm mt-1 max-w-xl">
-              All filings, statutory deadlines, and audit-ready documents verified by your assigned Chartered Accountant team.
+              All filings, statutory deadlines, and compliance documents verified by your dedicated advisory team.
             </p>
           </div>
 
@@ -112,7 +112,7 @@ export default function ClientDashboardPage() {
           <div className="mt-3 flex items-baseline gap-2">
             <span className="text-2xl font-black text-navy-950">₹1,45,200</span>
           </div>
-          <p className="text-[11px] text-emerald-700 font-semibold mt-1">Via optimized CA deduction filing</p>
+          <p className="text-[11px] text-emerald-700 font-semibold mt-1">Via optimized deduction filing</p>
         </div>
       </div>
 
@@ -124,7 +124,7 @@ export default function ClientDashboardPage() {
             <div className="flex items-center justify-between mb-5">
               <div>
                 <h2 className="text-base font-bold text-navy-950">Active Filings & Work Orders</h2>
-                <p className="text-xs text-slate-500">Live progress of mandates assigned to CA team</p>
+                <p className="text-xs text-slate-500">Live progress of mandates assigned to advisory team</p>
               </div>
               <Link
                 href="/client/services"
@@ -162,7 +162,7 @@ export default function ClientDashboardPage() {
 
                 <div className="flex justify-between items-center text-[11px] text-slate-400 mt-2 font-medium">
                   <span>Docs Collected</span>
-                  <span className="text-navy-900 font-bold">CA Review & Computation</span>
+                  <span className="text-navy-900 font-bold">Expert Review & Computation</span>
                   <span>E-Filing</span>
                   <span>Ack (ITR-V)</span>
                 </div>
@@ -250,7 +250,7 @@ export default function ClientDashboardPage() {
                 <div className="text-right">
                   <div className="text-xs font-black text-navy-950">₹8,850</div>
                   <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                    Paid (Razorpay)
+                    Paid (Bank Transfer)
                   </span>
                 </div>
               </div>
@@ -325,7 +325,7 @@ export default function ClientDashboardPage() {
               <h3 className="text-sm font-bold">Fast Vault Upload</h3>
             </div>
             <p className="text-xs text-slate-300 mb-4">
-              Need your CA to review bank statements, TDS challans, or invoices? Upload directly into the encrypted vault.
+              Need our advisory team to review bank statements, TDS challans, or invoices? Upload directly into the encrypted vault.
             </p>
 
             <Link href="/client/documents" className="block">

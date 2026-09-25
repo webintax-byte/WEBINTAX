@@ -10,7 +10,6 @@ import {
   Calendar,
   RefreshCw,
   X,
-  FileText,
 } from "lucide-react";
 
 export default function ClientDocumentRequestsPage() {
@@ -82,9 +81,9 @@ export default function ClientDocumentRequestsPage() {
               <FileCheck2 className="w-5 h-5" />
             </span>
             <div>
-              <h1 className="text-xl font-black text-navy-950 tracking-tight">CA Document Requests</h1>
+              <h1 className="text-xl font-black text-navy-950 tracking-tight">Document Requests</h1>
               <p className="text-xs text-charcoal-600 font-medium mt-0.5">
-                Working papers, identity credentials, and statements requested by your Chartered Accountant team
+                Working papers, identity credentials, and statements requested by your advisory team
               </p>
             </div>
           </div>
@@ -137,7 +136,7 @@ export default function ClientDocumentRequestsPage() {
           </div>
         ) : requests.length === 0 ? (
           <div className="bg-white p-16 rounded-2xl border border-slate-200 text-center text-slate-400 text-xs">
-            No active document requests from your CA team.
+            No active document requests from your advisory team.
           </div>
         ) : (
           requests.map((req) => {
@@ -193,7 +192,7 @@ export default function ClientDocumentRequestsPage() {
                   ) : (
                     <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
                       <CheckCircle2 className="w-4 h-4" />
-                      Received by CA
+                      Received & Verified
                     </span>
                   )}
                 </div>
@@ -246,7 +245,7 @@ export default function ClientDocumentRequestsPage() {
                   disabled={isSubmitting}
                   className="px-5 py-2.5 rounded-xl bg-navy-950 hover:bg-navy-900 text-white font-bold transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  {isSubmitting ? "Submitting..." : "Submit to CA Team"}
+                  {isSubmitting ? "Submitting..." : "Submit to Advisory Team"}
                 </button>
               </div>
             </form>

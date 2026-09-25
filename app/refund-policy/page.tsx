@@ -33,7 +33,7 @@ export default function RefundPolicyPage() {
             <section className="space-y-2">
               <h2 className="text-lg font-bold text-navy-950">1. Overview of Refund Policy</h2>
               <p>
-                At WEBINTAX, we strive for complete satisfaction and compliance excellence across every engagement. Because our services involve professional human time by qualified Chartered Accountants and statutory payments to government portals, our refund terms are structured as follows:
+                At WEBINTAX, we strive for complete satisfaction and compliance excellence across every engagement. Because our services involve professional dedicated time by qualified tax and business consultants and statutory payments to government portals, our refund terms are structured as follows:
               </p>
             </section>
 
@@ -43,7 +43,7 @@ export default function RefundPolicyPage() {
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                   <h4 className="text-sm font-bold text-navy-950">Case A: Cancellation Before Work Commences</h4>
                   <p className="text-xs text-charcoal-600">
-                    If you submit a cancellation request within 24 hours of booking and prior to document review or drafting by our CA team, you are entitled to a <strong>100% full refund</strong> of professional fees.
+                    If you submit a cancellation request within 24 hours of booking and prior to document review or drafting by our advisory team, you are entitled to a <strong>100% full refund</strong> of professional fees.
                   </p>
                 </div>
 

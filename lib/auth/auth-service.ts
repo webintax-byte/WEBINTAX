@@ -6,7 +6,9 @@ export interface CurrentUserProfile {
   id: string;
   email: string;
   fullName: string;
+  full_name?: string;
   phone?: string;
+  designation?: string;
   role: UserRole;
   roleId: string;
   companyName?: string;
@@ -50,11 +52,14 @@ export async function getCurrentUserProfile(): Promise<CurrentUserProfile | null
   if (error || !profile) {
     // If profile doesn't exist yet, return minimal profile from auth metadata
     const metaRole = (user.user_metadata?.role as UserRole) || "CLIENT";
+    const name = user.user_metadata?.full_name || user.email?.split("@")[0] || "User";
     return {
       id: user.id,
       email: user.email || "",
-      fullName: user.user_metadata?.full_name || user.email?.split("@")[0] || "User",
+      fullName: name,
+      full_name: name,
       phone: user.user_metadata?.phone,
+      designation: user.user_metadata?.designation,
       role: metaRole,
       roleId: "",
       companyName: user.user_metadata?.company_name,
@@ -65,12 +70,15 @@ export async function getCurrentUserProfile(): Promise<CurrentUserProfile | null
 
   const roleRelation = profile.roles as unknown as { name?: UserRole } | null;
   const role: UserRole = roleRelation?.name || (user.user_metadata?.role as UserRole) || "CLIENT";
+  const resolvedName = profile.full_name || user.user_metadata?.full_name || user.email || "Staff Member";
 
   return {
     id: profile.id,
-    email: profile.email,
-    fullName: profile.full_name,
-    phone: profile.phone || undefined,
+    email: profile.email || user.email || "",
+    fullName: resolvedName,
+    full_name: resolvedName,
+    phone: profile.phone || user.user_metadata?.phone || undefined,
+    designation: profile.designation || user.user_metadata?.designation || (role === "SUPER_ADMIN" ? "Tax Consultant | Co-Partner" : "Consultant | Co-Partner"),
     role,
     roleId: profile.role_id,
     companyName: profile.company_name || undefined,

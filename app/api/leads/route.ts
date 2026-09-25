@@ -7,9 +7,17 @@ import {
   getAssignableStaff,
   LeadStatus,
 } from "@/lib/services/crm.service";
+import { enforceRateLimit } from "@/lib/security/rate-limiter";
+import { getCurrentUserProfile } from "@/lib/auth/auth-service";
 
 export async function GET(req: NextRequest) {
   try {
+    const userProfile = await getCurrentUserProfile();
+    const isStaff = userProfile?.role && ["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"].includes(userProfile.role);
+    if (!isStaff && process.env.NODE_ENV === "production") {
+      return NextResponse.json({ success: false, error: "Forbidden: Staff authorization required." }, { status: 403 });
+    }
+
     const { searchParams } = new URL(req.url);
     const status = searchParams.get("status") || undefined;
     const source = searchParams.get("source") || undefined;
@@ -50,6 +58,11 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const rateCheck = enforceRateLimit(req, "leads_post", 15, 60000);
+    if (!rateCheck.allowed) {
+      return rateCheck.response!;
+    }
+
     const body = await req.json();
 
     // Check if it's an admin direct lead creation or a public website enquiry

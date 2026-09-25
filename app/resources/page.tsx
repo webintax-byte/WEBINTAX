@@ -30,7 +30,7 @@ const fullDeadlines = [
   { month: "30th June", title: "Form DPT-3", authority: "MCA", desc: "Return of deposits or transactions not considered as deposits by companies." },
   { month: "31st July", title: "Non-Audit ITR Filing", authority: "CBDT", desc: "Income tax return for salaried individuals and non-audit business entities." },
   { month: "30th September", title: "DIR-3 KYC & Company AGM", authority: "MCA", desc: "Annual director KYC verification and mandatory shareholder AGM." },
-  { month: "31st October", title: "Tax Audit u/s 44AB (Form 3CD)", authority: "CBDT", desc: "Statutory tax audit report upload by practicing Chartered Accountant." },
+  { month: "31st October", title: "Tax Audit u/s 44AB (Form 3CD)", authority: "CBDT", desc: "Statutory tax audit report upload for eligible business entities." },
   { month: "30th October (30 days from AGM)", title: "Form AOC-4 (Financial Statements)", authority: "MCA", desc: "Filing audited balance sheet, profit & loss statement with RoC." },
   { month: "29th November (60 days from AGM)", title: "Form MGT-7 (Annual Return)", authority: "MCA", desc: "Annual return of shareholding structure and directorship changes." },
 ];

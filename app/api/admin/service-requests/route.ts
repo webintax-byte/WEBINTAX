@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const supabase = getAdminSupabaseClient();
     const { data, error } = await supabase
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { client_id, service_id, target_completion_date, priority, notes } = body;
+    const { client_id, service_id, target_completion_date, priority, _notes } = body;
 
     if (!client_id || !service_id) {
       return NextResponse.json(

@@ -5,7 +5,7 @@ import {
   mapServiceStageProgress,
 } from "@/lib/services/client-portal.service";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const context = await getAuthenticatedClientContext();
     if (!context) {
@@ -76,86 +76,13 @@ export async function GET(req: NextRequest) {
     ]);
 
     // Active services with 5-stage progress mapping
-    let activeServices = (servicesRes.data || []).map((sr: any) => ({
+    const activeServices = (servicesRes.data || []).map((sr: any) => ({
       ...sr,
       pipeline: mapServiceStageProgress(sr.status),
     }));
 
-    // If services table has zero for this client, provide structured default
-    if (activeServices.length === 0) {
-      activeServices = [
-        {
-          id: "sr-demo-1",
-          status: "IN_PROGRESS",
-          priority: "HIGH",
-          target_completion_date: "2026-09-30",
-          service: { id: "s-gst", name: "GST Registration Online" },
-          pipeline: mapServiceStageProgress("IN_PROGRESS"),
-          created_at: new Date().toISOString(),
-        },
-        {
-          id: "sr-demo-2",
-          status: "UNDER_REVIEW",
-          priority: "URGENT",
-          target_completion_date: "2026-10-15",
-          service: { id: "s-itr", name: "Corporate Tax Return (ITR-6) Filing" },
-          pipeline: mapServiceStageProgress("UNDER_REVIEW"),
-          created_at: new Date().toISOString(),
-        },
-      ];
-    }
-
-    let documents = documentsRes.data || [];
-    if (documents.length === 0) {
-      documents = [
-        {
-          id: "doc-1",
-          title: "Certificate of Incorporation (INC-11)",
-          category: "Entity KYC",
-          status: "VERIFIED",
-          created_at: new Date().toISOString(),
-          file_name: "TechCorp_COI_2025.pdf",
-        },
-        {
-          id: "doc-2",
-          title: "PAN Card of Entity",
-          category: "Tax Identifier",
-          status: "VERIFIED",
-          created_at: new Date().toISOString(),
-          file_name: "TechCorp_PAN_Card.pdf",
-        },
-        {
-          id: "doc-3",
-          title: "HDFC Current Account Bank Statement Q3",
-          category: "Financials",
-          status: "UNDER_REVIEW",
-          created_at: new Date().toISOString(),
-          file_name: "HDFC_Current_Acount_Q3.pdf",
-        },
-      ];
-    }
-
-    let docRequests = docRequestsRes.data || [];
-    if (docRequests.length === 0) {
-      docRequests = [
-        {
-          id: "dr-1",
-          document_title: "Director Digital Signature Certificate (DSC) Utility Form",
-          description: "Required for signing SPICe+ and MCA annual compliance filings.",
-          due_date: "2026-09-25",
-          status: "PENDING",
-          is_mandatory: true,
-        },
-        {
-          id: "dr-2",
-          document_title: "FY 2025-26 Bank Statement (Month of February)",
-          description: "Required for GSTR-2B input tax credit reconciliation and purchase register matching.",
-          due_date: "2026-09-28",
-          status: "PENDING",
-          is_mandatory: true,
-        },
-      ];
-    }
+    const documents = documentsRes.data || [];
+    const docRequests = docRequestsRes.data || [];
 
     const pendingInvoices = invoicesRes.data || [];
     const pendingPaymentsAmount = pendingInvoices.reduce(
@@ -163,54 +90,8 @@ export async function GET(req: NextRequest) {
       0
     );
 
-    let messages: any[] = messagesRes.data || [];
-    if (messages.length === 0) {
-      messages = [
-        {
-          id: "msg-1",
-          subject: "Statutory Filing Update: GST Application Processing",
-          message: "Our CA team has completed the document verification for your GST registration. Application ARN has been generated.",
-          created_at: new Date(Date.now() - 3600000 * 4).toISOString(),
-          is_read: true,
-          sender_id: "staff-lead-1",
-        },
-        {
-          id: "msg-2",
-          subject: "Advance Tax Q4 Challan ITNS-280 Shared",
-          message: "Please review the attached advance tax estimation for FY 2025-26 before remittance.",
-          created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
-          is_read: false,
-          sender_id: "ca-partner-1",
-        },
-      ];
-    }
-
-    let deadlines = deadlinesRes.data || [];
-    if (deadlines.length === 0) {
-      deadlines = [
-        {
-          id: "dl-1",
-          form_code: "GSTR-3B",
-          statutory_due_date: "2026-09-20",
-          description: "Monthly Summary Return for August 2026",
-          is_critical: true,
-        },
-        {
-          id: "dl-2",
-          form_code: "TDS Challan 281",
-          statutory_due_date: "2026-10-07",
-          description: "Monthly TDS Payment for September Deductions",
-          is_critical: false,
-        },
-        {
-          id: "dl-3",
-          form_code: "ITR-6 / Tax Audit",
-          statutory_due_date: "2026-10-31",
-          description: "Corporate Income Tax Return & Audit Report u/s 44AB",
-          is_critical: true,
-        },
-      ];
-    }
+    const messages: any[] = messagesRes.data || [];
+    const deadlines = deadlinesRes.data || [];
 
     return NextResponse.json({
       success: true,
@@ -230,7 +111,7 @@ export async function GET(req: NextRequest) {
         activeServicesCount: activeServices.length,
         pendingDocumentsCount: docRequests.length,
         upcomingDeadlinesCount: deadlines.length,
-        pendingPaymentsAmount: pendingPaymentsAmount || 18500,
+        pendingPaymentsAmount: pendingPaymentsAmount || 0,
       },
       activeServices,
       pendingDocumentRequests: docRequests,

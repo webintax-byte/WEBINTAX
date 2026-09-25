@@ -13,9 +13,9 @@ export function WhyChooseUs() {
   const advantages = [
     {
       icon: <UserCheck2 className="w-6 h-6 text-navy-900" />,
-      title: "Practicing CAs vs Generic Bots",
+      title: "Dedicated Advisors vs Generic Bots",
       description:
-        "Tax laws in India are nuanced. We combine modern cloud automation with manual review by ICAI-registered Chartered Accountants, ensuring zero calculation mistakes or scrutiny triggers.",
+        "Tax laws in India are nuanced. We combine modern cloud convenience with personalized review by experienced tax consultants, ensuring compliance accuracy and prompt filing.",
     },
     {
       icon: <Receipt className="w-6 h-6 text-brand-red-600" />,
@@ -61,7 +61,7 @@ export function WhyChooseUs() {
             Why India&apos;s High-Growth Businesses Trust WEBINTAX
           </h2>
           <p className="text-base text-charcoal-600">
-            We bridge the gap between traditional offline auditor visits and faceless automated software, offering personalized CA expertise at digital speed.
+            We bridge the gap between traditional offline office visits and faceless automated software, offering personalized tax and business consultancy at digital speed.
           </p>
         </div>
 

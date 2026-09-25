@@ -8,7 +8,6 @@ import {
   RefreshCw,
   Plus,
   ArrowRight,
-  ShieldAlert,
   FileCheck,
   FileX,
   CreditCard,
@@ -23,12 +22,9 @@ import {
   ShieldCheck,
   UploadCloud,
   FileQuestion,
-  Sparkles,
   ExternalLink,
   CheckCircle2,
   Send,
-  Eye,
-  Settings2,
   CheckSquare,
 } from "lucide-react";
 import {
@@ -103,7 +99,7 @@ export default function AdminNotificationsPage() {
     setPreviewLoading(true);
     try {
       const res = await fetch(
-        `/api/admin/notifications/templates?template=${tpl}&notif_type=${notif}&client_name=TechCorp+Solutions+LLP&phone=919087632001`
+        `/api/admin/notifications/templates?template=${tpl}&notif_type=${notif}&client_name=Client+Entity&phone=919087632001`
       );
       const data = await res.json();
       if (data.success) {

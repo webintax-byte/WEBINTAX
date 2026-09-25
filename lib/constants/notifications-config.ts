@@ -98,7 +98,7 @@ export const NOTIFICATION_CATALOG: Record<string, NotificationMeta> = {
     category: "Billing",
     defaultSeverity: "info",
     defaultChannels: ["IN_APP", "EMAIL", "WHATSAPP"],
-    description: "Tax invoice generated with GST breakdown and online payment link.",
+    description: "Tax invoice generated with GST breakdown. Payment arranged manually with WEBINTAX.",
     iconName: "Receipt",
   },
   PAYMENT_RECEIVED: {
@@ -155,8 +155,8 @@ export const EMAIL_TEMPLATES_CONFIG: Record<
     defaultSubject: "Action Required: Document Correction Requested — WEBINTAX",
   },
   INVOICE: {
-    name: "Tax Invoice & Payment Link",
-    description: "Itemized tax invoice with CGST/SGST/IGST breakdown and payment instructions.",
+    name: "Tax Invoice Notification",
+    description: "Itemized tax invoice with CGST/SGST/IGST breakdown and manual payment instructions.",
     defaultSubject: "Tax Invoice from WEBINTAX — {invoiceNumber}",
   },
   PAYMENT_CONFIRMATION: {

@@ -388,33 +388,52 @@ async function runE2ESuite() {
   const invoiceFound = (invListData.invoices || []).some(i => i.id === invId);
   assert("Client Invoice Listing Access", invListRes.status === 200 && invoiceFound);
 
-  // C. Partial Payment (Client paying ₹25,000)
-  const partPayRes = await fetch(`${baseUrl}/api/client/invoices`, {
+  // C. Security: Verify Client Online Self-Payment is Blocked (403 Forbidden)
+  const clientPayAttempt = await fetch(`${baseUrl}/api/client/invoices`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       invoice_id: invId,
       amount: 25000,
-      payment_method: "NEFT",
+      payment_method: "BANK_TRANSFER",
       callerClientId: activeClientId
     })
   });
-  const partPayData = await partPayRes.json();
-  assert("Partial Payment Settlement", partPayData.success === true && partPayData.remainingBalance === 34000, `Remaining: ₹${partPayData.remainingBalance}`);
+  assert("Client Online Payment Blocked (403)", clientPayAttempt.status === 403);
 
-  // D. Full Payment Settlement (Client paying remaining ₹34,000)
-  const fullPayRes = await fetch(`${baseUrl}/api/client/invoices`, {
+  // D. Admin Manually Records Partial Payment (₹25,000)
+  const adminPartPayRes = await fetch(`${baseUrl}/api/admin/billing/payments`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       invoice_id: invId,
-      amount: 34000,
-      payment_method: "UPI",
-      callerClientId: activeClientId
+      client_id: activeClientId,
+      amount: 25000,
+      payment_date: new Date().toISOString().slice(0, 10),
+      payment_method: "BANK_TRANSFER",
+      transaction_ref: "NEFT-HDFC-99281204",
+      notes: "Advance installment via NEFT received in bank"
     })
   });
-  const fullPayData = await fullPayRes.json();
-  assert("Full Payment Settlement", fullPayData.success === true && fullPayData.remainingBalance === 0, `Status: ${fullPayData.newStatus}`);
+  const adminPartPayData = await adminPartPayRes.json();
+  assert("Admin Manual Partial Payment Settlement", adminPartPayData.success === true && adminPartPayData.remainingBalance === 34000, `Remaining: ₹${adminPartPayData.remainingBalance}`);
+
+  // E. Admin Manually Records Final Settlement (₹34,000)
+  const adminFullPayRes = await fetch(`${baseUrl}/api/admin/billing/payments`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      invoice_id: invId,
+      client_id: activeClientId,
+      amount: 34000,
+      payment_date: new Date().toISOString().slice(0, 10),
+      payment_method: "UPI",
+      transaction_ref: "UPI-ICICI-88392100",
+      notes: "Final balance via UPI confirmed in bank statement"
+    })
+  });
+  const adminFullPayData = await adminFullPayRes.json();
+  assert("Admin Manual Full Payment Settlement", adminFullPayData.success === true && adminFullPayData.newStatus === "PAID", `Status: ${adminFullPayData.newStatus}`);
 
   // E. Overdue Invoice Dynamic Detection
   const overdueInvId = crypto.randomUUID();
@@ -556,19 +575,31 @@ async function runE2ESuite() {
   });
 
   const [raceP1, raceP2] = await Promise.all([
-    fetch(`${baseUrl}/api/client/invoices`, {
+    fetch(`${baseUrl}/api/admin/billing/payments`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ invoice_id: raceInvId, amount: 4000, callerClientId: activeClientId })
+      body: JSON.stringify({
+        invoice_id: raceInvId,
+        client_id: activeClientId,
+        amount: 4000,
+        payment_method: "BANK_TRANSFER",
+        transaction_ref: "TXN-RACE-1"
+      })
     }),
-    fetch(`${baseUrl}/api/client/invoices`, {
+    fetch(`${baseUrl}/api/admin/billing/payments`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ invoice_id: raceInvId, amount: 3000, callerClientId: activeClientId })
+      body: JSON.stringify({
+        invoice_id: raceInvId,
+        client_id: activeClientId,
+        amount: 3000,
+        payment_method: "UPI",
+        transaction_ref: "TXN-RACE-2"
+      })
     })
   ]);
-  const raceData1 = await raceP1.json();
-  const raceData2 = await raceP2.json();
+  const _raceData1 = await raceP1.json();
+  const _raceData2 = await raceP2.json();
   const { data: verifiedRaceInv } = await supabase.from("invoices").select("paid_amount, balance_amount, status").eq("id", raceInvId).single();
   assert("Concurrent Settlement Race Integrity", verifiedRaceInv.paid_amount > 0 && verifiedRaceInv.balance_amount < 10000, `Paid: ₹${verifiedRaceInv.paid_amount} | Balance: ₹${verifiedRaceInv.balance_amount}`);
 

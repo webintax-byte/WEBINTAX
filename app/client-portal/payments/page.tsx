@@ -5,8 +5,6 @@ import {
   Receipt,
   Download,
   CheckCircle2,
-  Calendar,
-  Building2,
   RefreshCw,
   IndianRupee,
 } from "lucide-react";

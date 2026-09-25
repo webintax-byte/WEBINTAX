@@ -18,11 +18,11 @@ export function ClientLayoutShell({ children }: { children: React.ReactNode }) {
 
         <div className="flex items-center gap-3">
           <div className="text-right hidden sm:block">
-            <div className="text-xs font-bold text-navy-950">TechCorp Solutions LLP</div>
-            <div className="text-[10px] text-slate-500">GSTIN: 27AABCT1332L1Z5</div>
+            <div className="text-xs font-bold text-navy-950">Verified Corporate Entity</div>
+            <div className="text-[10px] text-slate-500">Secure Client Portal</div>
           </div>
           <div className="w-9 h-9 rounded-full bg-navy-50 border border-navy-200 flex items-center justify-center text-navy-900 font-bold text-xs">
-            TC
+            CP
           </div>
         </div>
       </header>

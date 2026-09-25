@@ -31,7 +31,7 @@ export interface Invoice {
   totalAmount: number;
   paidAmount: number;
   status: PaymentStatus;
-  paymentGatewayRef?: string;
+  manualPaymentRef?: string;
   currency: "INR";
   lineItems: InvoiceItem[];
   pdfStorageKey?: string;

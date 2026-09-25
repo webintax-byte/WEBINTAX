@@ -6,13 +6,6 @@ import {
   Search,
   Plus,
   RefreshCw,
-  Tag,
-  CheckCircle2,
-  ChevronDown,
-  ChevronUp,
-  XCircle,
-  Sliders,
-  Edit2,
 } from "lucide-react";
 
 export default function AdminFAQPage() {

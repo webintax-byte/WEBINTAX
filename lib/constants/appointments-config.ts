@@ -41,7 +41,7 @@ export const OFFICIAL_PARTNERS = [
     name: "Praveen Vijayan",
     role: "Auditor | Co - Partner",
     email: "praveen@webintax.com",
-    phone: "+91 89036 23148",
+    phone: "+91 9345 632001",
     specialty: "GST Advisory, Audits & Cross-Border Structuring",
   },
   {

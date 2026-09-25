@@ -10,14 +10,13 @@ import {
   FileCheck2,
 } from "lucide-react";
 import { ChartDataSet } from "@/lib/services/admin-management";
-import { formatINR } from "@/lib/utils";
 
 interface DashboardChartsProps {
   charts: ChartDataSet;
 }
 
 export function DashboardCharts({ charts }: DashboardChartsProps) {
-  const { clientGrowth, leadConversion, monthlyRevenue, popularServices, pendingWork, documentActivity } = charts;
+  const { clientGrowth, leadConversion, monthlyRevenue, popularServices, pendingWork } = charts;
 
   return (
     <div className="space-y-6">
@@ -205,7 +204,7 @@ export function DashboardCharts({ charts }: DashboardChartsProps) {
 
           <div className="pt-2 flex items-center justify-between text-xs border-t border-slate-100">
             <span className="text-slate-500">Security NDA:</span>
-            <span className="font-bold text-emerald-600">Active (ICAI)</span>
+            <span className="font-bold text-emerald-600">Active</span>
           </div>
         </div>
       </div>

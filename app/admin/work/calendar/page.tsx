@@ -5,8 +5,6 @@ import Link from "next/link";
 import {
   Calendar as CalendarIcon,
   CheckSquare,
-  Clock,
-  ExternalLink,
 } from "lucide-react";
 
 export default function AdminWorkCalendarPage() {

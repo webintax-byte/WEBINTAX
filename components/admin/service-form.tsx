@@ -19,7 +19,6 @@ import {
   Clock,
   IndianRupee,
   Layers,
-  Sparkles,
 } from "lucide-react";
 
 interface ServiceFormProps {
@@ -115,8 +114,8 @@ export function ServiceForm({
           },
           {
             step: 2,
-            title: "CA Verification & Preparation",
-            description: "Dedicated CA verifies all documentation and prepares return.",
+            title: "Consultant Verification & Preparation",
+            description: "Dedicated consultant verifies all documentation and prepares return.",
           },
           {
             step: 3,

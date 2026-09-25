@@ -5,12 +5,9 @@ import Link from "next/link";
 import {
   Briefcase,
   CheckCircle2,
-  Clock,
   Calendar,
-  Sparkles,
   ArrowUpRight,
   RefreshCw,
-  FileText,
   ShieldCheck,
 } from "lucide-react";
 

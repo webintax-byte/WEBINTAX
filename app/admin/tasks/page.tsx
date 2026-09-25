@@ -12,14 +12,10 @@ import {
   RefreshCw,
   AlertTriangle,
   Clock,
-  CheckCircle2,
   Building2,
   Briefcase,
-  User,
   MessageSquare,
-  Sparkles,
   ArrowRight,
-  Filter,
 } from "lucide-react";
 import { TaskDetailDrawer } from "@/components/admin/tasks/task-detail-drawer";
 import { CreateTaskModal } from "@/components/admin/tasks/create-task-modal";
@@ -132,7 +128,7 @@ export default function AdminTasksPage() {
               <CheckSquare className="w-5 h-5" />
             </span>
             <div>
-              <h1 className="text-xl font-black text-navy-950 tracking-tight">CA Staff Workflow & Task Management</h1>
+              <h1 className="text-xl font-black text-navy-950 tracking-tight">Staff Workflow & Task Management</h1>
               <p className="text-xs text-charcoal-600 font-medium mt-0.5">
                 Statutory filing deliverables, direct tax calculations, GST reconciliations, and ROC secretarial tasks
               </p>
@@ -513,7 +509,7 @@ export default function AdminTasksPage() {
                         <td className="py-3.5 px-4">
                           <div className="flex items-center gap-1.5">
                             <div className="w-6 h-6 rounded-full bg-navy-950 text-white font-bold text-[9px] flex items-center justify-center">
-                              {task.assignments?.[0]?.staff?.full_name?.slice(0, 2).toUpperCase() || "CA"}
+                              {task.assignments?.[0]?.staff?.full_name?.slice(0, 2).toUpperCase() || "ST"}
                             </div>
                             <span className="font-semibold text-slate-700">
                               {task.assignments?.[0]?.staff?.full_name || "Unassigned"}

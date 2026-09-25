@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { AnnouncementBar } from "@/components/layout/announcement-bar";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
+import { PublicShell } from "@/components/layout/public-shell";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,15 +15,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://webintax.com"),
-  title: "WEBINTAX — Simplifying Taxes, Maximizing Savings | CA, GST & Business Registration",
+  title: "WEBINTAX — Simplifying Taxes, Maximizing Savings | Tax & Business Consultancy",
   description:
-    "India's premier digital tax, accounting, GST, company incorporation, and MCA corporate compliance platform. Every filing handled by certified Chartered Accountants with bank-grade cloud security.",
+    "India's premier digital tax, accounting, GST, company incorporation, and MCA business compliance platform. Every filing handled by professional tax consultants with bank-grade cloud security.",
   keywords: [
     "Private Limited Company Registration",
     "GST Registration Online",
     "GST Return Filing",
     "Income Tax Return ITR",
-    "Chartered Accountant India",
+    "Tax Consultant India",
+    "Business Consultancy",
     "MCA Annual Compliance",
     "Trademark Registration",
     "Virtual CFO Services",
@@ -35,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "WEBINTAX — Simplifying Taxes, Maximizing Savings",
     description:
-      "End-to-end digital compliance for startups and growing businesses in India. Fast-track company incorporation, GST, and ITR filings with certified CAs.",
+      "End-to-end digital compliance for startups and growing businesses in India. Fast-track company incorporation, GST, and ITR filings with professional tax and business consultants.",
     type: "website",
     locale: "en_IN",
   },
@@ -55,10 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} scroll-smooth`}>
       <body className="min-h-screen flex flex-col font-sans bg-white text-charcoal-900 antialiased selection:bg-brand-red-100 selection:text-brand-red-900">
-        <AnnouncementBar />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <PublicShell>{children}</PublicShell>
       </body>
     </html>
   );

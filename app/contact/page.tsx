@@ -9,7 +9,17 @@ import { Input } from "@/components/ui/input";
 import { Select } from "@/components/ui/select";
 import { crmService } from "@/services/crm.service";
 import { WEBINTAX_OFFICIAL } from "@/lib/constants/practice-info";
-import { Phone, Mail, MapPin, Clock, ShieldCheck, CheckCircle2, Headphones, ExternalLink, ArrowRight, Navigation } from "lucide-react";
+import {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+  ShieldCheck,
+  CheckCircle2,
+  Headphones,
+  ExternalLink,
+  Navigation,
+} from "lucide-react";
 
 const serviceCategories = [
   { value: "business_incorporation", label: "Business Incorporation (Pvt Ltd / LLP / OPC)" },
@@ -66,7 +76,7 @@ export default function ContactPage() {
             Schedule a Free Advisory Call
           </h1>
           <p className="text-sm sm:text-base text-charcoal-600">
-            Have a question about tax optimization, company registration, or GST notices? Talk directly to our senior Chartered Accountants.
+            Have a question about tax optimization, company registration, or GST notices? Talk directly to our senior tax and business consultants.
           </p>
         </div>
 
@@ -87,9 +97,15 @@ export default function ContactPage() {
                   <Phone className="w-4 h-4 text-brand-green-400 shrink-0 mt-1" />
                   <div>
                     <span className="font-bold block text-white">Central Advisory Helpline</span>
-                    <a href={`tel:${WEBINTAX_OFFICIAL.cleanPrimaryPhone}`} className="text-slate-300 hover:text-white transition-colors">
-                      {WEBINTAX_OFFICIAL.primaryPhone}
-                    </a>
+                    <div className="flex flex-wrap items-center gap-x-2 text-slate-300">
+                      <a href={`tel:${WEBINTAX_OFFICIAL.cleanPrimaryPhone}`} className="hover:text-white transition-colors">
+                        {WEBINTAX_OFFICIAL.primaryPhone} (Primary)
+                      </a>
+                      <span className="text-slate-500">•</span>
+                      <a href={`tel:${WEBINTAX_OFFICIAL.cleanSecondaryPhone}`} className="hover:text-white transition-colors">
+                        {WEBINTAX_OFFICIAL.secondaryPhone} (Secondary)
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -189,7 +205,7 @@ export default function ContactPage() {
                 </div>
                 <h3 className="text-2xl font-bold text-navy-950">Thank You!</h3>
                 <p className="text-sm text-charcoal-600 max-w-md mx-auto">
-                  Your inquiry has been successfully routed to our senior advisory desk. A Chartered Accountant will call you shortly.
+                  Your inquiry has been successfully routed to our senior advisory desk. A Senior Consultant will call you shortly.
                 </p>
                 <Button
                   variant="outline-navy"
@@ -419,11 +435,16 @@ export default function ContactPage() {
                     <span>Consultation Hours:</span>
                     <strong className="text-navy-950">09:00 AM – 07:30 PM</strong>
                   </div>
-                  <div className="flex items-center justify-between text-slate-600">
+                  <div className="flex items-start justify-between text-slate-600">
                     <span>Helpline:</span>
-                    <a href={`tel:${WEBINTAX_OFFICIAL.cleanPrimaryPhone}`} className="text-brand-red-600 font-bold hover:underline">
-                      {WEBINTAX_OFFICIAL.primaryPhone}
-                    </a>
+                    <div className="text-right">
+                      <a href={`tel:${WEBINTAX_OFFICIAL.cleanPrimaryPhone}`} className="text-brand-red-600 font-bold hover:underline block">
+                        {WEBINTAX_OFFICIAL.primaryPhone} <span className="text-[10px] text-slate-500 font-normal">(Primary)</span>
+                      </a>
+                      <a href={`tel:${WEBINTAX_OFFICIAL.cleanSecondaryPhone}`} className="text-slate-600 font-bold hover:underline block text-xs mt-0.5">
+                        {WEBINTAX_OFFICIAL.secondaryPhone} <span className="text-[10px] text-slate-400 font-normal">(Secondary)</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
               </div>

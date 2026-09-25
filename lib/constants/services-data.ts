@@ -11,7 +11,7 @@ export const ALL_SERVICES: ServiceItem[] = [
     tagline: "India's Most Popular Corporate Entity for Funded Startups",
     startingPrice: 6999,
     turnaroundTime: "5 - 7 Business Days",
-    overview: "A Private Limited Company is the most recognized corporate legal structure in India, offering limited liability protection, high investor credibility, and perpetual succession. WEBINTAX handles the complete SPICe+ MCA process end-to-end with expert CA/CS verification.",
+    overview: "A Private Limited Company is the most recognized corporate legal structure in India, offering limited liability protection, high investor credibility, and perpetual succession. WEBINTAX handles the complete SPICe+ MCA process end-to-end with expert verification.",
     benefits: [
       "100% Limited Liability Protection for Founders",
       "Eligible for Seed, Angel & Venture Capital Funding",
@@ -199,7 +199,7 @@ export const ALL_SERVICES: ServiceItem[] = [
     tagline: "Zero Late Fees, Accurate 2B Matching, Maximum ITC",
     startingPrice: 999,
     turnaroundTime: "Monthly Recurring",
-    overview: "Avoid penal interest of 18% p.a. and late fee fines of up to ₹50/day. WEBINTAX provides automated invoice parsing and CA reconciliation between your purchase register and GSTR-2B.",
+    overview: "Avoid penal interest of 18% p.a. and late fee fines of up to ₹50/day. WEBINTAX provides automated invoice parsing and expert reconciliation between your purchase register and GSTR-2B.",
     benefits: [
       "Zero missed deadlines or late fee penalties",
       "Maximizes eligible Input Tax Credit without discrepancies",
@@ -209,7 +209,7 @@ export const ALL_SERVICES: ServiceItem[] = [
     documentsRequired: ["Sales Invoices Summary", "Purchase Bills / Register", "Bank Statements for the month/quarter"],
     processSteps: [
       { step: 1, title: "Data Ingestion", description: "Upload sales and purchase register (Excel/Tally/Zoho)" },
-      { step: 2, title: "GSTR-2B ITC Matching", description: "CA reconciliation of supplier invoices and ITC eligibility" },
+      { step: 2, title: "GSTR-2B ITC Matching", description: "Systematic reconciliation of supplier invoices and ITC eligibility" },
       { step: 3, title: "Tax Challan & Client Approval", description: "Computation of net tax payable after ITC offset" },
       { step: 4, title: "GSTR-1 & 3B Submission", description: "Government portal acknowledgment generated" }
     ],
@@ -245,23 +245,23 @@ export const ALL_SERVICES: ServiceItem[] = [
     id: "srv_itr_filing",
     slug: "income-tax-return-filing",
     title: "Income Tax Return (ITR) Filing",
-    shortDescription: "CA-assisted ITR-1 to ITR-7 filing for Salaried individuals, Freelancers, Capital Gains & Businesses.",
+    shortDescription: "Expert-assisted ITR-1 to ITR-7 filing for Salaried individuals, Freelancers, Capital Gains & Businesses.",
     category: "tax_and_gst",
     tagline: "Maximize Deductions under Old vs New Tax Regime",
     startingPrice: 999,
     turnaroundTime: "24 - 48 Hours",
-    overview: "Accurate ITR filing verified against AIS, TIS, and Form 26AS by certified Chartered Accountants. We optimize between the Old and New tax regimes to ensure maximum legitimate tax savings.",
+    overview: "Accurate ITR filing verified against AIS, TIS, and Form 26AS by professional tax consultants. We optimize between the Old and New tax regimes to ensure maximum legitimate tax savings.",
     benefits: [
       "Comparison matrix between Old and New Tax Regime",
       "Seamless processing of Form 16, Capital Gains (crypto/stocks/property)",
-      "Zero notice risk with CA-verified computation and e-verification"
+      "Zero notice risk with expert-verified computation and e-verification"
     ],
     eligibility: ["Salaried, Professionals, Traders, Companies, NRIs"],
     documentsRequired: ["Form 16 / Form 16A", "Form 26AS & AIS / TIS", "Bank Account Statements", "Trading P&L reports (for stock/F&O traders)"],
     processSteps: [
       { step: 1, title: "Document & AIS Check", description: "Cross-verification with IT department database" },
       { step: 2, title: "Tax Computation", description: "Calculation of total income, deductions, and regime comparison" },
-      { step: 3, title: "CA Review Call", description: "Review of computation and client approval" },
+      { step: 3, title: "Consultant Review Call", description: "Review of computation and client approval" },
       { step: 4, title: "ITD E-Filing & ITR-V", description: "Submission on e-filing portal and ITR-V generation" }
     ],
     pricingTiers: [
@@ -280,7 +280,7 @@ export const ALL_SERVICES: ServiceItem[] = [
         price: 2999,
         originalPrice: 5999,
         turnaroundDays: 2,
-        deliverables: ["Broker P&L Ingestion (Zerodha/Groww/Angel)", "Foreign Assets & RSUs", "Loss Set-off & Carry Forward", "ITR-2 / ITR-3 Filing", "CA Sign-off"]
+        deliverables: ["Broker P&L Ingestion (Zerodha/Groww/Angel)", "Foreign Assets & RSUs", "Loss Set-off & Carry Forward", "ITR-2 / ITR-3 Filing", "Expert Sign-off"]
       },
       {
         id: "itr_business_44ad",
@@ -302,19 +302,19 @@ export const ALL_SERVICES: ServiceItem[] = [
     id: "srv_tax_audit",
     slug: "tax-audit-section-44ab",
     title: "Tax Audit u/s 44AB",
-    shortDescription: "Statutory tax audit reporting by practicing Chartered Accountants with Form 3CA/3CB and Form 3CD.",
+    shortDescription: "Statutory tax audit assistance and computation reconciliation with Form 3CA/3CB and Form 3CD.",
     category: "tax_and_gst",
-    tagline: "Rigorous CA Audit for Businesses with Turnover > ₹1 Crore",
+    tagline: "Rigorous Tax Audit Support for Businesses with Turnover > ₹1 Crore",
     startingPrice: 14999,
     turnaroundTime: "7 - 10 Business Days",
-    overview: "Mandatory statutory tax audit under Section 44AB of the Income Tax Act for businesses exceeding statutory turnover thresholds, conducted with meticulous adherence to ICAI standards.",
+    overview: "Mandatory statutory tax audit compliance under Section 44AB of the Income Tax Act for businesses exceeding statutory turnover thresholds, conducted with meticulous adherence to statutory audit standards.",
     benefits: ["Avoid penalties under Section 271B (0.5% of turnover)", "Full compliance with 44-point Form 3CD disclosures"],
     eligibility: ["Businesses with turnover > ₹1 Cr (or ₹10 Cr if cash transactions < 5%)", "Professionals with gross receipts > ₹50 Lakhs"],
     documentsRequired: ["Audited Financials", "Bank Statements", "TDS Returns", "Stock Register"],
     processSteps: [
       { step: 1, title: "Ledger Scrutiny", description: "Verification of vouching, expenses, and statutory dues" },
       { step: 2, title: "Form 3CD Preparation", description: "Drafting of 44 detailed audit clauses" },
-      { step: 3, title: "Partner CA Review & Signing", description: "Digital signature by registered ICAI Member" },
+      { step: 3, title: "Audit Review & Signing", description: "Verification and digital sign-off by statutory auditor" },
       { step: 4, title: "Portal Upload & Client Approval", description: "Acceptance by assessee on Income Tax Portal" }
     ],
     pricingTiers: [
@@ -324,7 +324,7 @@ export const ALL_SERVICES: ServiceItem[] = [
         price: 14999,
         originalPrice: 24999,
         turnaroundDays: 10,
-        deliverables: ["Books Examination", "Form 3CB-3CD Report", "TDS/GST Cross Reconciliation", "CA Digital Signature Upload"],
+        deliverables: ["Books Examination", "Form 3CB-3CD Report", "TDS/GST Cross Reconciliation", "Digital Signature Upload"],
         isPopular: false
       }
     ],
@@ -426,14 +426,14 @@ export const ALL_SERVICES: ServiceItem[] = [
     id: "srv_virtual_cfo",
     slug: "virtual-cfo-services",
     title: "Virtual CFO & Strategic Financial Advisory",
-    shortDescription: "Strategic CA leadership for high-growth businesses: MIS reporting, cash flow forecasting, budget controls.",
+    shortDescription: "Strategic financial leadership for high-growth businesses: MIS reporting, cash flow forecasting, budget controls.",
     category: "accounting_and_cfo",
     tagline: "Executive Financial Leadership at a Fraction of Full-Time Cost",
     startingPrice: 19999,
     turnaroundTime: "Ongoing Retainer",
-    overview: "Get senior Chartered Accountant oversight for your financial strategy, investor reporting, unit economics, budget governance, and operational profitability.",
+    overview: "Get senior financial consultant oversight for your financial strategy, investor reporting, unit economics, budget governance, and operational profitability.",
     benefits: [
-      "Experienced CA CFO without executive salary commitments",
+      "Experienced Virtual CFO without executive salary commitments",
       "Monthly Board-ready MIS reports and KPI dashboards",
       "Working capital optimization and runway management"
     ],

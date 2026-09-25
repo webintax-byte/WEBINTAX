@@ -1,14 +1,10 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import {
   Calendar,
-  AlertTriangle,
   Clock,
-  CheckCircle2,
   ShieldCheck,
-  ExternalLink,
 } from "lucide-react";
 
 const STATUTORY_DEADLINES = [

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import {
   X,
   CheckCircle2,
@@ -10,14 +9,10 @@ import {
   Calendar,
   Building2,
   Briefcase,
-  User,
-  Tag,
   Paperclip,
   MessageSquare,
   Send,
   Trash2,
-  ShieldCheck,
-  ChevronRight,
   Sparkles,
 } from "lucide-react";
 
@@ -34,7 +29,7 @@ export function TaskDetailDrawer({
   isOpen,
   onClose,
   onTaskUpdated,
-  staffList = [],
+  staffList: _staffList = [],
 }: TaskDetailDrawerProps) {
   const [task, setTask] = useState<any | null>(null);
   const [loading, setLoading] = useState(false);
@@ -124,7 +119,7 @@ export function TaskDetailDrawer({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           comment: newComment.trim(),
-          author_name: "CA Staff Reviewer",
+          author_name: "Staff Reviewer",
         }),
       });
       const data = await res.json();
@@ -362,7 +357,7 @@ export function TaskDetailDrawer({
                       task.assignments.map((a: any) => (
                         <div key={a.id} className="flex items-center gap-2 text-xs">
                           <div className="w-7 h-7 rounded-full bg-navy-950 text-white font-bold text-[10px] flex items-center justify-center">
-                            {a.staff?.full_name?.slice(0, 2).toUpperCase() || "CA"}
+                            {a.staff?.full_name?.slice(0, 2).toUpperCase() || "ST"}
                           </div>
                           <div>
                             <div className="font-extrabold text-navy-950">{a.staff?.full_name}</div>
@@ -426,7 +421,7 @@ export function TaskDetailDrawer({
                     <div key={c.id} className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-extrabold text-navy-950">
-                          {c.author?.full_name || "CA Staff Member"}
+                          {c.author?.full_name || "Staff Member"}
                         </span>
                         <span className="text-[10px] text-slate-400">
                           {new Date(c.created_at).toLocaleString("en-IN")}

@@ -51,7 +51,7 @@ export default function ForbiddenPage() {
         <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-left text-xs text-charcoal-600 flex items-start gap-2.5">
           <Lock className="w-4 h-4 text-navy-900 shrink-0 mt-0.5" />
           <span>
-            WEBINTAX uses strict server-side role verification. Client accounts cannot access internal CA administration, and staff accounts must access through the dedicated Staff Portal.
+            WEBINTAX uses strict server-side role verification. Client accounts cannot access internal staff administration, and staff accounts must access through the dedicated Staff Portal.
           </span>
         </div>
 

@@ -4,30 +4,24 @@ import React, { useState, useEffect } from "react";
 import {
   UserCheck,
   Search,
-  Plus,
   RefreshCw,
   Mail,
   Phone,
   Briefcase,
   Shield,
-  Award,
   Users,
   CheckCircle2,
   ClockAlert,
-  FolderLock,
   Building2,
   CheckSquare,
   ChevronRight,
-  ShieldAlert,
-  UserX,
-  Sliders,
-  Sparkles,
-  ExternalLink,
   Edit2,
-  ArrowRight,
   UserPlus,
   Lock,
+  AlertCircle,
+  ShieldCheck,
 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import {
   PERMISSIONS_CATALOG,
   ROLE_PERMISSIONS_MATRIX,
@@ -45,6 +39,8 @@ export default function AdminStaffManagementPage() {
   // Selected Staff for Detail/Workload Drawer
   const [selectedStaff, setSelectedStaff] = useState<StaffMemberWithWorkload | null>(null);
 
+  const searchParams = useSearchParams();
+
   // New Staff Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [fullName, setFullName] = useState("");
@@ -52,7 +48,10 @@ export default function AdminStaffManagementPage() {
   const [phone, setPhone] = useState("");
   const [designation, setDesignation] = useState("Tax & Compliance Associate");
   const [role, setRole] = useState<UserRole>("STAFF");
+  const [password, setPassword] = useState("webintax@2026");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successBanner, setSuccessBanner] = useState<string | null>(null);
 
   // Edit Staff Modal
   const [editingStaff, setEditingStaff] = useState<StaffMemberWithWorkload | null>(null);
@@ -81,6 +80,13 @@ export default function AdminStaffManagementPage() {
     }
   };
 
+  // Auto-open modal if URL query has ?action=new
+  useEffect(() => {
+    if (searchParams.get("action") === "new") {
+      setIsModalOpen(true);
+    }
+  }, [searchParams]);
+
   useEffect(() => {
     fetchStaffData();
   }, []);
@@ -88,11 +94,13 @@ export default function AdminStaffManagementPage() {
   const handleCreateStaff = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName || !email || !designation) {
-      alert("Full Name, Email, and Designation are required.");
+      setErrorMsg("Full Name, Email, and Designation are required.");
       return;
     }
 
     setIsSubmitting(true);
+    setErrorMsg(null);
+
     try {
       const res = await fetch("/api/admin/staff", {
         method: "POST",
@@ -103,25 +111,32 @@ export default function AdminStaffManagementPage() {
           phone,
           designation,
           role,
+          password,
           requesterRole: "SUPER_ADMIN",
         }),
       });
 
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         setIsModalOpen(false);
+        setSuccessBanner(
+          `Staff member "${fullName}" created successfully! Login active: ${email} (Password: ${password})`
+        );
+        setTimeout(() => setSuccessBanner(null), 8000);
+
         setFullName("");
         setEmail("");
         setPhone("");
+        setPassword("webintax@2026");
         setDesignation("Tax & Compliance Associate");
         setRole("STAFF");
         fetchStaffData();
       } else {
-        alert(data.error || "Failed to create staff member");
+        setErrorMsg(data.error || "Failed to create staff member");
       }
     } catch (err) {
       console.error("Error creating staff:", err);
-      alert("An error occurred. Please try again.");
+      setErrorMsg("An unexpected error occurred. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -259,6 +274,22 @@ export default function AdminStaffManagementPage() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16">
+      {/* Top Success Banner */}
+      {successBanner && (
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-between shadow-xs animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{successBanner}</span>
+          </div>
+          <button
+            onClick={() => setSuccessBanner(null)}
+            className="text-xs text-emerald-700 hover:text-emerald-950 font-bold ml-2"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-xs">
         <div>
@@ -751,10 +782,25 @@ export default function AdminStaffManagementPage() {
       {isModalOpen && (
         <div className="fixed inset-0 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center z-50 p-4 animate-in fade-in overflow-y-auto">
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 my-8">
-            <h2 className="text-lg font-black text-navy-950 mb-1">Create Staff Profile</h2>
-            <p className="text-xs text-slate-500 mb-4">
-              Add a new associate, manager, or practice partner with granular access rights.
-            </p>
+            <div className="flex items-center justify-between mb-4 pb-2 border-b border-slate-100">
+              <div>
+                <h2 className="text-lg font-black text-navy-950">Add Staff Member</h2>
+                <p className="text-xs text-slate-500">Create staff profile & auto-provision internal login access</p>
+              </div>
+              <button
+                onClick={() => setIsModalOpen(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-navy-950 transition-colors"
+              >
+                ✕
+              </button>
+            </div>
+
+            {errorMsg && (
+              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
 
             <form onSubmit={handleCreateStaff} className="space-y-3.5 text-xs font-semibold">
               <div>
@@ -819,6 +865,34 @@ export default function AdminStaffManagementPage() {
                     <option value="SUPER_ADMIN">SUPER ADMIN (Full Authority)</option>
                   </select>
                 </div>
+              </div>
+
+              {/* Login Password Section */}
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-navy-950">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Staff Terminal Initial Password</span>
+                  </div>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    Instant Access
+                  </span>
+                </div>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <Lock className="w-3.5 h-3.5" />
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono font-bold text-navy-950"
+                  />
+                </div>
+                <p className="text-[10px] text-slate-500">
+                  Staff member can log in at <strong>/admin/login</strong> & change their password anytime in Settings.
+                </p>
               </div>
 
               <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-slate-600 text-[11px] space-y-1">

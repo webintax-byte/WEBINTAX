@@ -5,7 +5,7 @@ import {
   getDashboardCharts,
 } from "@/lib/services/admin-management";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const [metrics, attentionItems, charts] = await Promise.all([
       getDashboardMetrics(),

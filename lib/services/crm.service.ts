@@ -152,7 +152,7 @@ export interface ClientRecord {
 }
 
 /**
- * Fetch assignable internal CA staff profiles
+ * Fetch assignable internal staff profiles
  */
 export async function getAssignableStaff(): Promise<StaffProfile[]> {
   try {
@@ -254,7 +254,7 @@ export async function getLeads(options?: {
 
     // Also fetch upcoming pending follow-ups for each lead in batch
     const leadIds = (data || []).map((l: any) => l.id);
-    let followupsMap: Record<string, LeadFollowupRecord[]> = {};
+    const followupsMap: Record<string, LeadFollowupRecord[]> = {};
 
     if (leadIds.length > 0) {
       const { data: followups } = await supabase
@@ -741,7 +741,7 @@ export async function recordWebsiteEnquiry(payload: {
       phone: payload.phone,
       city: payload.city,
       service_text: payload.service,
-      source: payload.source || "Website",
+      source: dbSource,
       status: "NEW",
       notes: payload.message,
     });

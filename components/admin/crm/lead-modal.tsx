@@ -5,11 +5,6 @@ import {
   X,
   UserPlus,
   Edit,
-  Building2,
-  Phone,
-  Mail,
-  IndianRupee,
-  MapPin,
   Save,
 } from "lucide-react";
 import {
@@ -304,7 +299,7 @@ export function LeadModal({
 
             <div className="sm:col-span-2">
               <label className="block text-xs font-bold text-navy-950 mb-1">
-                Assign Relationship Staff / CA Lead
+                Assign Relationship Staff / Lead Consultant
               </label>
               <select
                 value={assignedToId}

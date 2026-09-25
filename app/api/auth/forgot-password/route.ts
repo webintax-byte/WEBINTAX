@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { enforceRateLimit } from "@/lib/security/rate-limiter";
 
 export async function POST(req: NextRequest) {
   try {
+    const rateCheck = enforceRateLimit(req, "auth_forgot_password", 5, 60000);
+    if (!rateCheck.allowed) {
+      return rateCheck.response!;
+    }
+
     const body = await req.json();
     const { email } = body;
 

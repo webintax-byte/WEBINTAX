@@ -1,11 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
+import { enforceRateLimit } from "@/lib/security/rate-limiter";
 
 const CLIENT_ROLE_ID = "a0000000-0000-0000-0000-000000000005"; // CLIENT role from 09_seed_initial_data.sql
 
 export async function POST(req: NextRequest) {
   try {
+    const rateCheck = enforceRateLimit(req, "auth_register", 5, 60000);
+    if (!rateCheck.allowed) {
+      return rateCheck.response!;
+    }
+
     const body = await req.json();
     const {
       email,

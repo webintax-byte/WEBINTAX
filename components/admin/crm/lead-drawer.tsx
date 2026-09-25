@@ -13,9 +13,7 @@ import {
   MessageCircle,
   Building2,
   IndianRupee,
-  Plus,
   CheckCircle2,
-  AlertCircle,
   Send,
 } from "lucide-react";
 import {
@@ -297,7 +295,7 @@ export function LeadDrawer({
           {/* Assigned Staff Selector */}
           <div className="space-y-1.5">
             <label className="block text-xs font-bold text-navy-950">
-              Assigned Staff / CA Manager
+              Assigned Staff / Lead Consultant
             </label>
             <select
               value={lead.assigned_to_id || ""}

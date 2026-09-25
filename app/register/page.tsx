@@ -112,7 +112,7 @@ export default function RegisterPage() {
             Create Your Tax & Compliance Account
           </h2>
           <p className="text-xs text-charcoal-600 text-center mt-1">
-            Access automated compliance tracking, 256-bit encrypted document vault, and direct CA advisory.
+            Access automated compliance tracking, 256-bit encrypted document vault, and direct expert advisory.
           </p>
         </div>
 
@@ -296,7 +296,7 @@ export default function RegisterPage() {
             <div className="p-3 bg-slate-50 rounded-lg border border-slate-200 text-xs text-charcoal-600 flex items-start gap-2">
               <ShieldCheck className="w-4 h-4 text-brand-green-600 shrink-0 mt-0.5" />
               <span>
-                All client documents and data are protected under strict CA confidentiality, 256-bit encryption, and zero-binary database architecture.
+                All client documents and data are protected under strict professional confidentiality, 256-bit encryption, and zero-binary database architecture.
               </span>
             </div>
 

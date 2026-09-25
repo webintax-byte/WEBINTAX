@@ -75,7 +75,7 @@ export function HeroSection() {
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-50 border border-navy-200/80 shadow-xs">
               <span className="w-2 h-2 rounded-full bg-brand-green-600 shrink-0" />
               <span className="text-xs font-bold text-navy-900 tracking-wide uppercase">
-                India&apos;s Premier CA & CS Advisory Platform
+                India&apos;s Premier Tax & Business Consultancy Platform
               </span>
             </div>
 
@@ -100,7 +100,7 @@ export function HeroSection() {
               </div>
               <div className="flex items-center gap-2.5 text-sm text-charcoal-800 font-medium">
                 <CheckCircle2 className="w-4 h-4 text-brand-green-600 shrink-0" />
-                <span>In-House Chartered Accountants & CS Team</span>
+                <span>Dedicated Tax & Business Advisory Team</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-charcoal-800 font-medium">
                 <CheckCircle2 className="w-4 h-4 text-brand-green-600 shrink-0" />
@@ -143,8 +143,8 @@ export function HeroSection() {
                   <ShieldCheck className="w-4 h-4 text-navy-900" />
                 </div>
                 <div>
-                  <span className="font-bold text-navy-950 block">ICAI & ICSI Enrolled</span>
-                  <span className="text-slate-500">Qualified Practice Professionals</span>
+                  <span className="font-bold text-navy-950 block">Professional Consultancy</span>
+                  <span className="text-slate-500">Experienced Advisory Team</span>
                 </div>
               </div>
 
@@ -170,18 +170,18 @@ export function HeroSection() {
                 <div className="flex items-center justify-between">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-red-600/90 text-white text-[11px] font-bold tracking-wider uppercase">
                     <Sparkles className="w-3 h-3" />
-                    Free CA Consultation
+                    Free Tax Consultation
                   </div>
                   <span className="text-xs text-brand-green-400 font-semibold flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-brand-green-400 shrink-0" />
-                    Advisory Desk Online
+                    Consulting Desk Online
                   </span>
                 </div>
                 <h3 className="text-xl font-bold text-white mt-2">
                   Get Instant Quote & Callback
                 </h3>
                 <p className="text-xs text-slate-300 mt-1">
-                  Connect with a dedicated CA / CS in less than 15 minutes.
+                  Connect with a dedicated tax advisor in less than 15 minutes.
                 </p>
               </div>
 

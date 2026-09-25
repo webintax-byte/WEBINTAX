@@ -8,13 +8,8 @@ import {
   MessageSquareQuote,
   BellRing,
   Users,
-  FolderPlus,
   ArrowRight,
   RefreshCw,
-  Sparkles,
-  ExternalLink,
-  ShieldCheck,
-  Tag,
 } from "lucide-react";
 
 export default function AdminContentOverviewPage() {

@@ -14,13 +14,13 @@ const supabase = createClient(supabaseUrl, serviceRoleKey);
 
 async function checkSchema() {
   console.log("Checking service_categories...");
-  const { data: categories, error: catErr } = await supabase
+  const { data: categories, error: _catErr } = await supabase
     .from("service_categories")
     .select("*");
   console.log("Categories:", categories);
 
   console.log("Checking services...");
-  const { data: services, error: srvErr } = await supabase
+  const { data: services, error: _srvErr } = await supabase
     .from("services")
     .select("*")
     .limit(1);

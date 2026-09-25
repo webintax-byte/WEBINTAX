@@ -5,9 +5,9 @@ export function TrustMetrics() {
   const highlights = [
     {
       icon: <Building2 className="w-6 h-6 text-navy-900" />,
-      title: "ICAI & ICSI Enrolled",
-      label: "Qualified CA & CS Team",
-      subtext: "Every mandate verified and signed by certified practice professionals",
+      title: "Professional Tax Advisory",
+      label: "Tax & Business Support",
+      subtext: "Comprehensive advisory for direct and indirect taxation, GST filing, and company setup",
     },
     {
       icon: <TrendingUp className="w-6 h-6 text-brand-green-600" />,

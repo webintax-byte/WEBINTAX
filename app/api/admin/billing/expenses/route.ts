@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const supabase = getAdminSupabaseClient();
     const { data: expenses, error } = await supabase
@@ -27,66 +27,11 @@ export async function GET(req: NextRequest) {
       .order("name", { ascending: true });
 
     if (error) {
-      console.warn("Supabase expenses fetch error, returning fallback:", error.message);
+      console.warn("Supabase expenses fetch error:", error.message);
       return NextResponse.json({
         success: true,
-        expenses: [
-          {
-            id: "exp-1",
-            title: "MCA Portal ROC Filing Fees (SPICe+ & INC-20A)",
-            amount: 4500,
-            expense_date: new Date().toISOString().slice(0, 10),
-            paid_to: "Ministry of Corporate Affairs",
-            payment_method: "NET_BANKING",
-            is_reimbursable: true,
-            category: { name: "Government & Regulatory Fees" },
-            client: { legal_name: "TechCorp Solutions LLP" },
-            created_at: new Date().toISOString(),
-          },
-          {
-            id: "exp-2",
-            title: "Tax Research Software & Computax Cloud License Renewal",
-            amount: 18500,
-            expense_date: new Date(Date.now() - 86400000 * 3).toISOString().slice(0, 10),
-            paid_to: "Computax Technologies India",
-            payment_method: "CREDIT_CARD",
-            is_reimbursable: false,
-            category: { name: "Software & Digital Subscriptions" },
-            client: null,
-            created_at: new Date(Date.now() - 86400000 * 3).toISOString(),
-          },
-          {
-            id: "exp-3",
-            title: "Class 3 Digital Signature Certificate (DSC) Tokens (Pack of 5)",
-            amount: 6250,
-            expense_date: new Date(Date.now() - 86400000 * 7).toISOString().slice(0, 10),
-            paid_to: "eMudhra Certifying Authority",
-            payment_method: "UPI",
-            is_reimbursable: true,
-            category: { name: "Client Direct Disbursements" },
-            client: { legal_name: "Apex Retail Mart Pvt Ltd" },
-            created_at: new Date(Date.now() - 86400000 * 7).toISOString(),
-          },
-          {
-            id: "exp-4",
-            title: "High Court & ITAT Certified Judgment Copies Stamp Duty",
-            amount: 1200,
-            expense_date: new Date(Date.now() - 86400000 * 12).toISOString().slice(0, 10),
-            paid_to: "Court Treasury Registrar",
-            payment_method: "CASH",
-            is_reimbursable: true,
-            category: { name: "Litigation & Legal Stamp Duty" },
-            client: { legal_name: "Zenith Infotech OPC" },
-            created_at: new Date(Date.now() - 86400000 * 12).toISOString(),
-          },
-        ],
-        categories: [
-          { id: "cat-1", name: "Government & Regulatory Fees" },
-          { id: "cat-2", name: "Software & Digital Subscriptions" },
-          { id: "cat-3", name: "Client Direct Disbursements" },
-          { id: "cat-4", name: "Office Operations & Utilities" },
-          { id: "cat-5", name: "Litigation & Legal Stamp Duty" },
-        ],
+        expenses: [],
+        categories: categories || [],
       });
     }
 

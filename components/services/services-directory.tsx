@@ -7,20 +7,16 @@ import {
   Clock,
   FileCheck2,
   ArrowRight,
-  ShieldCheck,
   CheckCircle2,
   Building2,
   Receipt,
   TrendingUp,
   Briefcase,
   Award,
-  Sparkles,
   Layers,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 import { CatalogueService, ServiceCategory } from "@/lib/services/service-catalogue";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
 interface ServicesDirectoryProps {
   categories: ServiceCategory[];
@@ -130,7 +126,7 @@ export function ServicesDirectory({
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-md mx-auto space-y-3">
           <p className="text-sm font-bold text-navy-950">No matching services found</p>
           <p className="text-xs text-charcoal-600">
-            We couldn't find any practice services matching &ldquo;{searchQuery}&rdquo;. Try another search term or reset category filters.
+            We could not find any practice services matching &ldquo;{searchQuery}&rdquo;. Try another search term or reset category filters.
           </p>
           <button
             onClick={() => {

@@ -38,7 +38,7 @@ const MANDATES: ServiceMandate[] = [
     targetDate: "28 Mar 2026",
     currentStep: 3,
     totalSteps: 5,
-    stepName: "Draft Computation in CA Review",
+    stepName: "Draft Computation in Review",
     status: "IN_PROGRESS",
     urn: "SRV-ITR-2026-904",
   },
@@ -98,7 +98,7 @@ export default function ClientServicesPage() {
         <div>
           <div className="flex items-center gap-2 text-xs font-bold text-navy-900 uppercase tracking-wider mb-1">
             <FileCheck2 className="w-4 h-4 text-brand-red-600" />
-            <span>CA Mandate Tracking</span>
+            <span>Service Mandate Tracking</span>
           </div>
           <h1 className="text-2xl font-black text-navy-950 tracking-tight">
             Applied Services & Compliance Workflow
@@ -252,7 +252,7 @@ export default function ClientServicesPage() {
                     href="mailto:advisory@webintax.com"
                     className="px-3 py-1.5 rounded-lg bg-navy-50 hover:bg-navy-100 text-navy-900 font-bold text-xs transition-colors"
                   >
-                    Query CA
+                    Query Consultant
                   </a>
                 </div>
               </div>

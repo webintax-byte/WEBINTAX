@@ -6,14 +6,8 @@ import {
   Search,
   Plus,
   RefreshCw,
-  AlertTriangle,
-  Calendar,
-  CheckCircle2,
   ExternalLink,
-  Users,
   Clock,
-  Sparkles,
-  Megaphone,
 } from "lucide-react";
 
 export default function AdminAnnouncementsPage() {

@@ -3,7 +3,7 @@ import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const supabase = getAdminSupabaseClient();
     const { data: posts, error } = await supabase
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
             author: { id: "p1", full_name: "Yusuf Ahmed A", email: "advisory@webintax.com" },
             author_name: "Yusuf Ahmed A",
             seo_title: "Advance Tax Filing FY 2025-26 Due Dates & Rules — WEBINTAX",
-            seo_description: "Expert CA guide on advance tax cutoffs, Section 234B/C interest calculations, and compliance rules in India.",
+            seo_description: "Expert tax advisory guide on advance tax cutoffs, Section 234B/C interest calculations, and compliance rules in India.",
             status: "PUBLISHED",
             published_at: "2026-03-01T00:00:00Z",
             updated_at: "2026-03-15T00:00:00Z",
@@ -43,7 +43,7 @@ export async function GET(req: NextRequest) {
             category: { id: "cat-2", name: "GST Compliance", slug: "gst-compliance" },
             author: { id: "p2", full_name: "Praveen Vijayan", email: "praveen@webintax.com" },
             author_name: "Praveen Vijayan",
-            seo_title: "GSTR-9 & GSTR-9C Annual Return Guide — Chartered Accountant Audit",
+            seo_title: "GSTR-9 & GSTR-9C Annual Return Guide — Tax & Compliance Reconciliation",
             seo_description: "Step-by-step checklist for GSTR-9 annual filing, Table 8 ITC matching, and GSTR-9C reconciliation certification.",
             status: "PUBLISHED",
             published_at: "2026-02-18T00:00:00Z",

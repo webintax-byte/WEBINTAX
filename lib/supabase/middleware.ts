@@ -13,6 +13,9 @@ export interface SessionContext {
   } | null;
 }
 
+/**
+ * Updates Supabase auth session cookies and retrieves user profile details.
+ */
 export async function updateSession(request: NextRequest): Promise<SessionContext> {
   let supabaseResponse = NextResponse.next({
     request,

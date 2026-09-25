@@ -5,7 +5,7 @@ import { formatINR } from "@/lib/utils";
 import { billingService } from "@/lib/services/billing.service";
 import { WebintaxLogo } from "@/components/ui/webintax-logo";
 import { WEBINTAX_OFFICIAL } from "@/lib/constants/practice-info";
-import { ShieldCheck, CheckCircle2, QrCode, Printer, Download } from "lucide-react";
+import { ShieldCheck, CheckCircle2, Printer } from "lucide-react";
 
 export interface InvoicePdfProps {
   invoice: any;
@@ -18,7 +18,7 @@ export default function InvoicePdfTemplate({ invoice, showActions = true, onPrin
 
   const client = invoice.client || {};
   const items = invoice.items || [];
-  const payments = invoice.payments || [];
+  const _payments = invoice.payments || [];
 
   const subtotal = Number(invoice.subtotal || 0);
   const discount = Number(invoice.discount || 0);
@@ -26,7 +26,7 @@ export default function InvoicePdfTemplate({ invoice, showActions = true, onPrin
   const cgst = Number(invoice.cgst_amount || 0);
   const sgst = Number(invoice.sgst_amount || 0);
   const igst = Number(invoice.igst_amount || 0);
-  const totalTax = Number(invoice.total_tax || cgst + sgst + igst);
+  const _totalTax = Number(invoice.total_tax || cgst + sgst + igst);
   const grandTotal = Number(invoice.total_amount || 0);
   const paidAmount = Number(invoice.paid_amount || 0);
   const balanceAmount = Number(invoice.balance_amount !== undefined ? invoice.balance_amount : grandTotal - paidAmount);

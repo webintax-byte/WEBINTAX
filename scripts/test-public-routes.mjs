@@ -8,7 +8,7 @@ const ROUTES = [
   { path: "/services/private-limited-company-registration", name: "Service Detail (Pvt Ltd)" },
   { path: "/business-solutions", name: "Business Solutions" },
   { path: "/team", name: "Team Directory" },
-  { path: "/team/rahul-sharma", name: "Team Member Detail (Rahul Sharma)" },
+  { path: "/team/yusuf-ahmed-a", name: "Team Member Detail (Yusuf Ahmed A)" },
   { path: "/pricing", name: "Transparent Pricing" },
   { path: "/resources", name: "Resources Hub & Calendars" },
   { path: "/blog", name: "Blog Index" },

@@ -31,7 +31,7 @@ export function computeDeadlineStatus(dueDate: string | null | undefined, status
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const view = searchParams.get("view") || "team"; // 'my' or 'team'
+    const _view = searchParams.get("view") || "team"; // 'my' or 'team'
     const status = searchParams.get("status");
     const priority = searchParams.get("priority");
     const staffId = searchParams.get("staffId");
@@ -92,9 +92,8 @@ export async function GET(req: NextRequest) {
     const { data: tasks, error } = await query;
 
     if (error) {
-      console.warn("Supabase tasks fetch error, returning fallback demo tasks:", error.message);
-      const fallbackTasks = getDemoTasks();
-      return NextResponse.json({ success: true, tasks: fallbackTasks });
+      console.warn("Supabase tasks fetch error:", error.message);
+      return NextResponse.json({ success: true, tasks: [] });
     }
 
     let processed = (tasks || []).map((t: any) => {
@@ -106,10 +105,7 @@ export async function GET(req: NextRequest) {
       };
     });
 
-    // If table in Supabase is completely empty, provide structured real tasks
-    if (processed.length === 0) {
-      processed = getDemoTasks();
-    }
+
 
     // Filter by staff if 'my' view or staffId specified
     if (staffId && staffId !== "ALL") {
@@ -220,146 +216,4 @@ export async function POST(req: NextRequest) {
   }
 }
 
-function getDemoTasks() {
-  const now = new Date();
-  const todayStr = now.toISOString().slice(0, 10);
 
-  const pastDate = new Date(now.getTime() - 86400000 * 3).toISOString().slice(0, 10);
-  const tomorrowDate = new Date(now.getTime() + 86400000 * 1).toISOString().slice(0, 10);
-  const nextWeekDate = new Date(now.getTime() + 86400000 * 7).toISOString().slice(0, 10);
-  const twoWeeksDate = new Date(now.getTime() + 86400000 * 14).toISOString().slice(0, 10);
-
-  return [
-    {
-      id: "task-001",
-      title: "Advance Tax Q4 Computation & Challan ITNS-280 Verification",
-      description: "Perform computation under Section 208/209, compute interest liability u/s 234B & 234C, and generate challan ITNS-280 for client verification before the 15th March cut-off.",
-      status: "IN_PROGRESS",
-      priority: "URGENT",
-      due_date: pastDate,
-      deadline_status: "OVERDUE",
-      days_difference: 3,
-      created_at: new Date(now.getTime() - 86400000 * 5).toISOString(),
-      client: { id: "cl-1", legal_name: "TechCorp Solutions LLP" },
-      service_request: {
-        id: "sr-1",
-        service: { id: "s-1", name: "Corporate Tax Advisory & Advance Tax" },
-      },
-      assignments: [
-        { id: "as-1", staff: { id: "st-1", full_name: "Yusuf Ahmed A", email: "Yusufahmed@webintax.com" } },
-      ],
-      comments: [
-        {
-          id: "cm-1",
-          comment: "Client sent final P&L statements. Tax liability computed at ₹4,80,000.",
-          created_at: new Date(now.getTime() - 86400000 * 2).toISOString(),
-          author: { full_name: "Yusuf Ahmed A" },
-        },
-      ],
-    },
-    {
-      id: "task-002",
-      title: "GSTR-2B Input Tax Credit (ITC) Reconciliation & Rule 37A Analysis",
-      description: "Reconcile purchase register with GSTR-2B for Feb 2026. Identify missing invoices from suppliers and flag ineligible credits under Section 16(4).",
-      status: "TODO",
-      priority: "HIGH",
-      due_date: tomorrowDate,
-      deadline_status: "DUE_SOON",
-      days_difference: 1,
-      created_at: new Date(now.getTime() - 86400000 * 3).toISOString(),
-      client: { id: "cl-2", legal_name: "Apex Retail Mart Pvt Ltd" },
-      service_request: {
-        id: "sr-2",
-        service: { id: "s-2", name: "GST Return Filing & ITC Audit" },
-      },
-      assignments: [
-        { id: "as-2", staff: { id: "st-2", full_name: "CA Ananya Deshmukh", email: "ananya@webintax.com" } },
-        { id: "as-3", staff: { id: "st-4", full_name: "Pooja Nair", email: "pooja.n@webintax.com" } },
-      ],
-      comments: [
-        {
-          id: "cm-2",
-          comment: "3 vendor invoices mismatched. Email alert sent to client accounts department.",
-          created_at: new Date(now.getTime() - 86400000 * 1).toISOString(),
-          author: { full_name: "Pooja Nair" },
-        },
-      ],
-    },
-    {
-      id: "task-003",
-      title: "MCA SPICe+ Part B Incorporation Filing & MOA/AOA Subscriber Signing",
-      description: "Upload INC-33 and INC-34 with DSC tokens. Verify Form AGILE-PRO-S bank account selection and EPFO/ESIC registrations.",
-      status: "WAITING",
-      priority: "HIGH",
-      due_date: nextWeekDate,
-      deadline_status: "ON_TRACK",
-      days_difference: 7,
-      created_at: new Date(now.getTime() - 86400000 * 2).toISOString(),
-      client: { id: "cl-3", legal_name: "HyperCloud Technologies Pvt Ltd" },
-      service_request: {
-        id: "sr-3",
-        service: { id: "s-3", name: "Private Limited Company Incorporation" },
-      },
-      assignments: [
-        { id: "as-4", staff: { id: "st-3", full_name: "Karan Joshi", email: "karan.j@webintax.com" } },
-      ],
-      comments: [
-        {
-          id: "cm-3",
-          comment: "Waiting for Director DSC token courier arrival to sign Form SPICe+ Part B.",
-          created_at: new Date(now.getTime() - 3600000 * 8).toISOString(),
-          author: { full_name: "Karan Joshi" },
-        },
-      ],
-    },
-    {
-      id: "task-004",
-      title: "Statutory Tax Audit Form 3CD Clause 44 Breakdown Verification",
-      description: "Audit GST expenditure breakdown for registered vs unregistered entities as required by Form 3CD Clause 44. Review depreciation schedule u/s 32.",
-      status: "IN_PROGRESS",
-      priority: "MEDIUM",
-      due_date: twoWeeksDate,
-      deadline_status: "ON_TRACK",
-      days_difference: 14,
-      created_at: new Date(now.getTime() - 86400000 * 4).toISOString(),
-      client: { id: "cl-4", legal_name: "Zenith Infotech OPC" },
-      service_request: {
-        id: "sr-4",
-        service: { id: "s-4", name: "Tax Audit under Section 44AB" },
-      },
-      assignments: [
-        { id: "as-5", staff: { id: "st-1", full_name: "Yusuf Ahmed A", email: "Yusufahmed@webintax.com" } },
-        { id: "as-6", staff: { id: "st-2", full_name: "Praveen Vijayan", email: "praveen@webintax.com" } },
-      ],
-      comments: [],
-    },
-    {
-      id: "task-005",
-      title: "ROC Form DPT-3 Return of Deposits Preparation for FY 2025-26",
-      description: "Compile auditor certificate on loans received from directors and outstanding bank credit facilities not considered as deposits under Section 73.",
-      status: "COMPLETED",
-      priority: "LOW",
-      due_date: pastDate,
-      deadline_status: "ON_TRACK",
-      days_difference: 0,
-      created_at: new Date(now.getTime() - 86400000 * 10).toISOString(),
-      completed_at: new Date(now.getTime() - 86400000 * 1).toISOString(),
-      client: { id: "cl-1", legal_name: "TechCorp Solutions LLP" },
-      service_request: {
-        id: "sr-5",
-        service: { id: "s-5", name: "Annual ROC & Secretarial Compliance" },
-      },
-      assignments: [
-        { id: "as-7", staff: { id: "st-3", full_name: "Karan Joshi", email: "karan.j@webintax.com" } },
-      ],
-      comments: [
-        {
-          id: "cm-4",
-          comment: "Filed on MCA V3 portal with SRN #F99831092. Challan delivered to client.",
-          created_at: new Date(now.getTime() - 86400000 * 1).toISOString(),
-          author: { full_name: "Karan Joshi" },
-        },
-      ],
-    },
-  ];
-}

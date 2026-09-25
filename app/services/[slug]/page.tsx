@@ -23,9 +23,7 @@ import {
   Layers,
   MessageCircle,
   CalendarCheck,
-  Building2,
   FileText,
-  BadgeAlert,
   ChevronRight,
 } from "lucide-react";
 
@@ -54,10 +52,10 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   }
 
   return {
-    title: `${service.name} — WEBINTAX | Expert CA & CS Legal Filing`,
+    title: `${service.name} — WEBINTAX | Tax & Business Consultancy`,
     description:
       service.short_description ||
-      `Online ${service.name} service managed by senior Chartered Accountants and Company Secretaries. Transparent pricing and guaranteed turnaround.`,
+      `Online ${service.name} service managed by senior tax consultants and business compliance specialists. Transparent pricing and guaranteed turnaround.`,
   };
 }
 
@@ -80,7 +78,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const deliverables = service.deliverables || [];
   const pricingText =
     service.requirements?.pricing_text ||
-    "Transparent quote inclusive of drafting, portal submissions & CA sign-off.";
+    "Transparent quote inclusive of drafting, portal submissions & professional review.";
 
   return (
     <div className="bg-slate-50 min-h-screen py-8">
@@ -155,7 +153,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md transition-colors"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp CA Specialist</span>
+                <span>WhatsApp Us</span>
               </a>
             </div>
           </div>
@@ -269,7 +267,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                 <h2 className="text-xl font-bold tracking-tight">Key Strategic & Legal Benefits</h2>
               </div>
               <p className="text-xs sm:text-sm text-charcoal-600">
-                How engaging certified Chartered Accountants safeguards and elevates your business:
+                How engaging professional tax consultants safeguards and elevates your business:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
@@ -348,7 +346,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3 text-xs text-charcoal-700">
                 <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>
-                  All documents are encrypted with AES-256 and verified strictly under CA confidentiality NDAs.
+                  All documents are encrypted with AES-256 and verified strictly under professional confidentiality NDAs.
                 </span>
               </div>
             </section>
@@ -406,7 +404,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                    CA / CS Advisory Fee
+                    Professional Advisory Fee
                   </span>
                   <div className="text-2xl font-black text-navy-950">
                     {formatINR(service.base_price)}
@@ -552,14 +550,14 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     </span>
                   </div>
                   <p className="text-xs text-slate-500 mt-1">
-                    Direct CA handling with zero hidden charges.
+                    Direct expert handling with zero hidden charges.
                   </p>
                 </div>
 
                 <div className="space-y-2.5 pt-4 border-t border-slate-100 text-xs text-charcoal-700">
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>Senior CA & CS Verification</span>
+                    <span>Senior Tax & Advisory Verification</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <Clock className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -593,7 +591,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                     className="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors shadow-xs"
                   >
                     <MessageCircle className="w-4 h-4" />
-                    <span>Instant WhatsApp Advisor</span>
+                    <span>WhatsApp Us</span>
                   </a>
                 </div>
 
@@ -612,7 +610,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   <span>WEBINTAX Assurance</span>
                 </div>
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Every filing is prepared, verified, and submitted by licensed Chartered Accountants under strict compliance with ICAI and MCA standards.
+                  Every filing is prepared, verified, and submitted by professional consultants under strict compliance with statutory and regulatory standards.
                 </p>
                 <div className="text-[11px] text-slate-400 border-t border-navy-800 pt-2 flex items-center justify-between">
                   <span>100% Confidentiality</span>
@@ -638,7 +636,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
               Have Questions Regarding {service.name}?
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Schedule a 1-on-1 strategy call with our senior Chartered Accountants. Get clear answers on statutory requirements, eligibility, tax optimization, and filing workflows.
+              Schedule a 1-on-1 strategy call with our senior tax consultants. Get clear answers on statutory requirements, eligibility, tax optimization, and filing workflows.
             </p>
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
               <Link href={`/book-consultation?service=${service.id}`}>

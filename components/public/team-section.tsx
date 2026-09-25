@@ -14,13 +14,13 @@ export function TeamSection() {
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
           <Badge variant="navy" size="md">
-            Practice Leadership
+            Consultancy Leadership
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
-            Certified Chartered Accountants & Legal Partners
+            Tax &amp; Business Consultancy Partners
           </h2>
           <p className="text-base text-charcoal-600">
-            Every consultation, tax computation, and statutory filing at WEBINTAX is led by qualified fellows and members of ICAI and ICSI.
+            Every consultation, tax computation, and statutory filing at WEBINTAX is guided by our experienced corporate and tax consultancy partners.
           </p>
         </div>
 
@@ -105,16 +105,16 @@ export function TeamSection() {
           ))}
         </div>
 
-        {/* Regulatory Ethics Assurance */}
+        {/* Client Assurance */}
         <div className="mt-12 p-6 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-charcoal-700 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-5 h-5 text-brand-green-600 shrink-0" />
             <span>
-              <strong>Professional Standard:</strong> All chartered accountants on the WEBINTAX platform hold active Certificates of Practice (COP) and strictly adhere to the Code of Ethics established by ICAI & ICSI.
+              <strong>Professional Commitment:</strong> WEBINTAX ensures strict data confidentiality, transparent advisory pricing, and adherence to statutory compliance timelines.
             </span>
           </div>
           <Link href="/team" className="font-bold text-navy-900 hover:text-brand-red-600 shrink-0">
-            Meet the Complete Practice Team &rarr;
+            Meet the Complete Advisory Team &rarr;
           </Link>
         </div>
       </div>

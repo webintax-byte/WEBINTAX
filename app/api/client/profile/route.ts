@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 import { getAuthenticatedClientContext } from "@/lib/services/client-portal.service";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const context = await getAuthenticatedClientContext();
     if (!context) {

@@ -6,15 +6,12 @@ import {
   Bell,
   CheckCheck,
   ExternalLink,
-  ShieldAlert,
   FileCheck,
   FileX,
   CreditCard,
   UserPlus,
   CalendarClock,
   ClockAlert,
-  Mail,
-  MessageSquare,
   AlertTriangle,
   Receipt,
   ShieldCheck,
@@ -35,7 +32,6 @@ export function NotificationCenterDropdown({
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [activeTab, setActiveTab] = useState<"all" | "unread">("all");
-  const [loading, setLoading] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const fetchNotifications = async () => {
@@ -246,10 +242,12 @@ export function NotificationCenterDropdown({
                     </p>
                     <div className="flex items-center justify-between mt-2 pt-1 border-t border-slate-100/60 text-[10px] text-slate-400 font-medium">
                       <span>
-                        {new Date(item.created_at || Date.now()).toLocaleTimeString("en-IN", {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })}
+                        {item.created_at
+                          ? new Date(item.created_at).toLocaleTimeString("en-IN", {
+                              hour: "2-digit",
+                              minute: "2-digit",
+                            })
+                          : "Just now"}
                       </span>
                       {item.action_url && (
                         <Link

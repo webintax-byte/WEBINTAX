@@ -73,114 +73,13 @@ export async function GET(req: NextRequest) {
   }
 }
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { invoice_id, payment_method = "UPI", amount, callerClientId } = body;
-    const methodMap: Record<string, string> = {
-      NEFT: "BANK_TRANSFER",
-      RTGS: "BANK_TRANSFER",
-      IMPS: "BANK_TRANSFER",
-      WIRE: "BANK_TRANSFER",
-      CHEQUE: "BANK_TRANSFER",
-      DEBIT_CARD: "CREDIT_CARD",
-    };
-    const dbPaymentMethod = methodMap[(payment_method || "").toUpperCase()] || payment_method || "UPI";
-
-    const context = await getAuthenticatedClientContext(callerClientId || undefined);
-    if (!context) {
-      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-    }
-
-    const { clientId } = context;
-
-    if (!invoice_id) {
-      return NextResponse.json({ success: false, error: "Invoice ID required." }, { status: 400 });
-    }
-
-    const supabase = getAdminSupabaseClient();
-
-    // Fetch the client's invoice
-    const { data: invoice, error: invErr } = await supabase
-      .from("invoices")
-      .select("id, client_id, invoice_number, total_amount, paid_amount, balance_amount, status, due_date")
-      .eq("id", invoice_id)
-      .eq("client_id", clientId)
-      .single();
-
-    if (invErr || !invoice) {
-      return NextResponse.json({ success: false, error: "Invoice not found." }, { status: 404 });
-    }
-
-    const totalAmount = Number(invoice.total_amount || 0);
-    const currentPaid = Number(invoice.paid_amount || 0);
-    const currentBalance = Number(invoice.balance_amount || totalAmount - currentPaid);
-
-    // If client supplied custom payment amount, use that, else default to full remaining balance
-    const payAmount = amount && Number(amount) > 0 ? Math.min(Number(amount), currentBalance) : currentBalance;
-
-    if (payAmount <= 0) {
-      return NextResponse.json(
-        { success: false, error: "Invoice has already been settled in full." },
-        { status: 400 }
-      );
-    }
-
-    const newPaidAmount = Math.round((currentPaid + payAmount) * 100) / 100;
-    const newBalanceAmount = Math.max(0, Math.round((totalAmount - newPaidAmount) * 100) / 100);
-
-    const newStatus = billingService.evaluateInvoiceStatus(
-      totalAmount,
-      newPaidAmount,
-      invoice.due_date,
-      invoice.status
-    );
-
-    const payNum = billingService.generatePaymentNumber();
-    const txnRef = `${dbPaymentMethod}-ONLINE-${Date.now().toString().slice(-8)}`;
-
-    // Insert payment receipt
-    const { data: payment, error: payError } = await supabase
-      .from("payments")
-      .insert({
-        invoice_id,
-        client_id: clientId,
-        payment_number: payNum,
-        amount: payAmount,
-        payment_date: new Date().toISOString().slice(0, 10),
-        payment_method: dbPaymentMethod,
-        transaction_ref: txnRef,
-        status: "COMPLETED",
-        notes: newBalanceAmount === 0 ? "Client Portal Online Full Settlement" : "Client Portal Online Partial Payment",
-        created_at: new Date().toISOString(),
-      })
-      .select()
-      .single();
-
-    if (payError) throw payError;
-
-    // Update invoice
-    await supabase
-      .from("invoices")
-      .update({
-        paid_amount: newPaidAmount,
-        balance_amount: newBalanceAmount,
-        status: newStatus,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("id", invoice_id);
-
-    return NextResponse.json({
-      success: true,
-      message: `Payment of ₹${payAmount.toLocaleString(
-        "en-IN"
-      )} successful! E-receipt ${payNum} generated.`,
-      payment,
-      newStatus,
-      remainingBalance: newBalanceAmount,
-    });
-  } catch (err: unknown) {
-    const errorMsg = err instanceof Error ? err.message : "Internal server error";
-    return NextResponse.json({ success: false, error: errorMsg }, { status: 500 });
-  }
+export async function POST(_req: NextRequest) {
+  return NextResponse.json(
+    {
+      success: false,
+      error:
+        "Online payments are disabled. WEBINTAX does not process online payments through the website. All payments are handled manually by contacting WEBINTAX authorized staff.",
+    },
+    { status: 403 }
+  );
 }

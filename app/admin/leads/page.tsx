@@ -4,23 +4,15 @@ import React, { useState, useEffect, useCallback } from "react";
 import {
   Users,
   Search,
-  Phone,
-  Mail,
-  MapPin,
   RefreshCw,
   Plus,
   Calendar,
   UserCheck,
-  Filter,
-  ArrowUpDown,
   Clock,
   Building2,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Edit,
-  ExternalLink,
-  MessageCircle,
 } from "lucide-react";
 import {
   LeadRecord,
@@ -201,7 +193,7 @@ export default function AdminLeadsPage() {
             </h1>
           </div>
           <p className="text-xs sm:text-sm text-charcoal-600 mt-1">
-            Capture enquiries, assign CA staff, manage 7-stage pipeline, schedule follow-ups, and convert leads to clients.
+            Capture enquiries, assign staff, manage 7-stage pipeline, schedule follow-ups, and convert leads to clients.
           </p>
         </div>
 
@@ -396,7 +388,7 @@ export default function AdminLeadsPage() {
                 <th className="py-3 px-3">Practice Interest</th>
                 <th className="py-3 px-3">Source</th>
                 <th className="py-3 px-3">Status</th>
-                <th className="py-3 px-3">Assigned CA</th>
+                <th className="py-3 px-3">Assigned Staff</th>
                 <th className="py-3 px-3">Next Follow-up</th>
                 <th className="py-3 px-3">Est. Value</th>
                 <th className="py-3 px-4 text-right">Actions</th>

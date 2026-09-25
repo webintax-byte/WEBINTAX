@@ -156,7 +156,7 @@ export default function BusinessSolutionsPage() {
                   <div className="pt-4 border-t border-slate-200 space-y-3">
                     <Link href={`/book-consultation?solution=${solution.slug}`} className="block">
                       <Button variant="primary-red" size="lg" className="w-full font-bold shadow-md">
-                        <span>Consult Lead CA</span>
+                        <span>Consult Lead Consultant</span>
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Button>
                     </Link>

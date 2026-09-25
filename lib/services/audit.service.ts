@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
-import { permissionsService, UserRole } from "./permissions.service";
+import { UserRole } from "./permissions.service";
 
 export type AuditAction =
   | "LOGIN"
@@ -21,7 +21,8 @@ export type AuditAction =
   | "UPDATE_PRACTICE_SETTINGS"
   | "VERIFY_DOCUMENT"
   | "CREATE_SERVICE_REQUEST"
-  | "STAFF_LOGIN_SUCCESS";
+  | "STAFF_LOGIN_SUCCESS"
+  | "PASSWORD_CHANGED";
 
 export interface AuditLogEntry {
   id: string;

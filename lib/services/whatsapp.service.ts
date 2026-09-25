@@ -73,7 +73,7 @@ export class WhatsAppService {
     customMessage?: string
   ): string {
     if (customMessage) {
-      return `*WEBINTAX Advisory Alert*\n\nDear ${clientName},\n\n${customMessage}\n\n—\n*WEBINTAX Chartered Accountants*\n📞 +91 800-WEBINTAX | 🌐 webintax.com`;
+      return `*WEBINTAX Advisory Alert*\n\nDear ${clientName},\n\n${customMessage}\n\n—\n*WEBINTAX Tax & Business Consultancy*\n📞 +91 9087 632001 | 🌐 webintax.com`;
     }
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://webintax.com";
@@ -99,10 +99,10 @@ export class WhatsAppService {
         return `*📅 Appointment Reminder — WEBINTAX*\n\nDear *${clientName}*,\n\nReminder for your upcoming session:\n• Topic: *${data.appointmentType || "Tax Advisory Session"}*\n• Time: *${data.appointmentDate || "Tomorrow"} at ${data.appointmentTime || "11:00 AM IST"}*\n• Lead: *${data.staffName || "Yusuf Ahmed A"}*\n• Link/Location: ${data.meetLink || "Google Meet"}\n\nReply to this message if you need to reschedule.`;
 
       case "INVOICE_CREATED":
-        return `*🧾 Tax Invoice Generated — WEBINTAX*\n\nDear *${clientName}*,\n\nInvoice *${data.invoiceNumber || "INV-2026-001"}* for *${data.totalAmount || "₹15,000"}* has been generated.\n\n• Due Date: *${data.dueDate || "Within 15 Days"}*\n• Pay Online / UPI: ${appUrl}/client-portal/invoices\n\nInstant GST receipt issued on realization.`;
+        return `*🧾 Tax Invoice Notification — WEBINTAX*\n\nDear *${clientName}*,\n\nYour WEBINTAX invoice *${data.invoiceNumber || "INV-2026-001"}* for *${data.totalAmount || "₹15,000"}* is ready. Please contact WEBINTAX to arrange payment.\n\n• Due Date: *${data.dueDate || "Within 15 Days"}*\n• View Invoice Details: ${appUrl}/client-portal/invoices\n\nPayment is handled manually. Our accounts team will record and issue your verified receipt upon settlement.`;
 
       case "PAYMENT_RECEIVED":
-        return `*💳 Payment Receipt Acknowledged — WEBINTAX*\n\nDear *${clientName}*,\n\nWe have received payment of *${data.paidAmount || data.amount || "₹15,000"}* (Receipt: *${data.receiptNumber || "REC-ONLINE"}*).\n\nThank you for choosing WEBINTAX! Download your e-receipt: ${appUrl}/client-portal/invoices`;
+        return `*💳 Payment Receipt Acknowledged — WEBINTAX*\n\nDear *${clientName}*,\n\nWe have recorded your manual payment of *${data.paidAmount || data.amount || "₹15,000"}* (Receipt: *${data.receiptNumber || "REC-MANUAL"}*).\n\nThank you for choosing WEBINTAX! Download your e-receipt: ${appUrl}/client-portal/payments`;
 
       case "SERVICE_COMPLETED":
         return `*🎉 Engagement Completed — WEBINTAX*\n\nDear *${clientName}*,\n\nYour engagement *${data.serviceName || "Statutory Filing"}* is complete!\n• Acknowledgment / ARN: *${data.ackNumber || data.arnNumber || "Verified"}*\n\nDownload formal documents: ${appUrl}/client-portal/services`;

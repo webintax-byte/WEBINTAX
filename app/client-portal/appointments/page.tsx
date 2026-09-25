@@ -13,8 +13,6 @@ import {
   X,
   AlertTriangle,
   MessageSquare,
-  FileText,
-  Phone,
 } from "lucide-react";
 import {
   APPOINTMENT_TYPES,
@@ -126,9 +124,9 @@ export default function ClientAppointmentsPage() {
               <Calendar className="w-5 h-5" />
             </span>
             <div>
-              <h1 className="text-xl font-black text-navy-950 tracking-tight">CA Advisory & Consultations</h1>
+              <h1 className="text-xl font-black text-navy-950 tracking-tight">Advisory & Consultations</h1>
               <p className="text-xs text-charcoal-600 font-medium mt-0.5">
-                Direct one-on-one sessions with your assigned Chartered Accountant and Tax Partner
+                Direct one-on-one sessions with your assigned Consultant and Tax Partner
               </p>
             </div>
           </div>
@@ -193,7 +191,7 @@ export default function ClientAppointmentsPage() {
             <p className="text-sm font-bold text-slate-500 mb-1">No {activeTab === "past" ? "past" : "upcoming"} consultations</p>
             <p className="text-xs text-slate-400">
               {activeTab === "upcoming"
-                ? 'Click "Book Consultation" to schedule a meeting with your CA.'
+                ? 'Click "Book Consultation" to schedule a meeting with your consultant.'
                 : "Your completed sessions will appear here."}
             </p>
           </div>
@@ -346,7 +344,7 @@ export default function ClientAppointmentsPage() {
           <div className="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
               <div>
-                <h3 className="text-base font-black text-navy-950">Book CA Consultation</h3>
+                <h3 className="text-base font-black text-navy-950">Book Consultation</h3>
                 <p className="text-xs text-slate-500">Schedule one-on-one session with your partner team</p>
               </div>
               <button
@@ -414,7 +412,7 @@ export default function ClientAppointmentsPage() {
                 <label className="block text-slate-600 mb-1">Specific Questions or Areas of Concern</label>
                 <textarea
                   rows={3}
-                  placeholder="Briefly describe what you'd like your Chartered Accountant to analyze..."
+                  placeholder="Briefly describe what you'd like your Consultant to analyze..."
                   value={clientNotes}
                   onChange={(e) => setClientNotes(e.target.value)}
                   className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-navy-950 font-medium"

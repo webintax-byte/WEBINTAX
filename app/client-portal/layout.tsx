@@ -20,8 +20,8 @@ import {
   Menu,
   X,
   Phone,
-  ArrowUpRight,
   Sparkles,
+  ArrowLeft,
 } from "lucide-react";
 import { WebintaxLogo } from "@/components/ui/webintax-logo";
 import { NotificationCenterDropdown } from "@/components/notifications/notification-center-dropdown";
@@ -49,10 +49,10 @@ const NAV_ITEMS: NavItem[] = [
 export default function ClientPortalLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [profile, setProfile] = useState<any>({
-    fullName: "Client Director",
-    companyName: "TechCorp Solutions LLP",
-    email: "test.client@webintax.com",
-    gstin: "27AABCT1332L1ZV",
+    fullName: "Client Portal",
+    companyName: "Registered Entity",
+    email: "",
+    gstin: "",
   });
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
@@ -92,6 +92,15 @@ export default function ClientPortalLayout({ children }: { children: React.React
           </button>
 
           <WebintaxLogo size="sm" variant="light" href="/client-portal" />
+
+          <Link
+            href="/"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-navy-900 border border-navy-800 transition-colors"
+            title="Go back to Public Website"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-slate-400" />
+            <span>Website</span>
+          </Link>
 
           <div className="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-navy-900 border border-navy-800 text-[11px] text-slate-300">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -197,9 +206,19 @@ export default function ClientPortalLayout({ children }: { children: React.React
                 </Link>
               );
             })}
+
+            <div className="pt-2 border-t border-slate-100">
+              <Link
+                href="/"
+                className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-navy-950 hover:bg-slate-50 transition-colors border border-dashed border-slate-200"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-slate-400" />
+                <span>Back to Website</span>
+              </Link>
+            </div>
           </nav>
 
-          {/* Assigned CA Advisory Box */}
+          {/* Assigned Advisory Box */}
           <div className="p-3.5 rounded-xl bg-navy-950 text-white space-y-2 text-xs">
             <div className="flex items-center gap-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
               <Sparkles className="w-3 h-3 text-amber-400" />
@@ -210,11 +229,11 @@ export default function ClientPortalLayout({ children }: { children: React.React
               <div className="text-[10px] text-slate-400">Auditor | Co - Partner</div>
             </div>
             <a
-              href="tel:+918903623148"
+              href="tel:+919345632001"
               className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-red-400 hover:text-brand-red-300"
             >
               <Phone className="w-3 h-3" />
-              <span>+91 89036 23148</span>
+              <span>+91 9345 632001</span>
             </a>
           </div>
         </aside>
@@ -234,7 +253,7 @@ export default function ClientPortalLayout({ children }: { children: React.React
           className="flex items-center gap-2 px-4 py-3 rounded-full bg-emerald-600 text-white text-xs font-black shadow-2xl active:scale-95 transition-transform"
         >
           <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping" />
-          <span>Chat with CA on WhatsApp</span>
+          <span>Chat on WhatsApp</span>
         </a>
       </div>
     </div>

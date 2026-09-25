@@ -16,9 +16,10 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "WEBINTAX — Simplifying Taxes, Maximizing Savings | Tax, GST, Company Registration & CFO",
   description:
-    "Professional taxation, GST, accounting, compliance and business consultancy solutions for individuals and businesses in India. Managed by certified Chartered Accountants & CS professionals.",
+    "Professional taxation, GST, accounting, compliance and business consultancy solutions for individuals and businesses in India.",
   keywords: [
-    "Chartered Accountant",
+    "Tax Consultancy",
+    "Business Consultancy",
     "Private Limited Company Incorporation",
     "GST Registration",
     "ITR Filing",

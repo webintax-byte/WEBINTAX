@@ -104,7 +104,7 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
       {
         title: "GST Notice Reply & Advisory",
         href: "/services#gst_notice",
-        description: "Expert CA defense against DRC-01 and scrutiny",
+        description: "Expert defense against DRC-01 and scrutiny",
         icon: "AlertCircle",
       },
     ],
@@ -117,13 +117,13 @@ export const MEGA_MENU_CATEGORIES: MegaMenuCategory[] = [
         title: "ITR Filing for Individuals & Pros",
         href: "/services#srv_itr_filing",
         description: "Form 16, Capital Gains, Freelancers, 26AS matching",
-        badge: "CA Verified",
+        badge: "Verified",
         icon: "FileSpreadsheet",
       },
       {
         title: "Tax Audit u/s 44AB",
         href: "/services#srv_tax_audit",
-        description: "Form 3CA/3CB-3CD statutory audit by practicing CA",
+        description: "Form 3CA/3CB-3CD statutory audit compliance",
         icon: "FileSearch",
       },
       {

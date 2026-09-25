@@ -37,7 +37,7 @@ export class StaffManagementService {
 
     try {
       // 1. Fetch profiles with roles, tasks, service requests, and clients in parallel
-      const [profilesRes, tasksRes, serviceReqsRes, clientsRes, rolesRes] = await Promise.all([
+      const [profilesRes, tasksRes, serviceReqsRes, clientsRes] = await Promise.all([
         supabase
           .from("profiles")
           .select("id, full_name, email, phone, designation, role_id, is_active, avatar_url, created_at, role:roles(id, name)")
@@ -54,7 +54,6 @@ export class StaffManagementService {
           .from("clients")
           .select("id, legal_name, trade_name, client_type, status, assigned_partner_id, created_at")
           .order("legal_name", { ascending: true }),
-        supabase.from("roles").select("id, name"),
       ]);
 
       const now = Date.now();
@@ -70,7 +69,7 @@ export class StaffManagementService {
             id: "p-yusuf",
             full_name: "Yusuf Ahmed A",
             email: "Yusufahmed@webintax.com",
-            phone: "+91 89036 23148",
+            phone: "+91 9345 632001",
             designation: "Auditor | Co - Partner",
             role_id: "r-super-admin",
             is_active: true,
@@ -193,7 +192,8 @@ export class StaffManagementService {
   }
 
   /**
-   * Creates a new staff member profile
+  /**
+   * Creates a new staff member in Supabase Auth & public.profiles
    */
   async createStaff(params: {
     fullName: string;
@@ -201,55 +201,101 @@ export class StaffManagementService {
     phone?: string;
     designation: string;
     role: UserRole;
+    password?: string;
   }): Promise<{ success: boolean; staff?: any; error?: string }> {
     const supabase = getAdminSupabaseClient();
+    const cleanEmail = params.email.trim().toLowerCase();
+    const initialPassword = params.password?.trim() || "webintax@2026";
 
     try {
-      // Find role ID
+      // 1. Resolve role ID from DB
       const { data: roleRecord } = await supabase
         .from("roles")
-        .select("id")
+        .select("id, name")
         .eq("name", params.role)
         .maybeSingle();
 
-      const roleId = roleRecord?.id || "d1111111-1111-1111-1111-111111111111";
+      const roleId =
+        roleRecord?.id ||
+        (params.role === "SUPER_ADMIN"
+          ? "a0000000-0000-0000-0000-000000000001"
+          : params.role === "ADMIN"
+          ? "a0000000-0000-0000-0000-000000000002"
+          : params.role === "MANAGER"
+          ? "a0000000-0000-0000-0000-000000000003"
+          : "a0000000-0000-0000-0000-000000000004");
 
-      const newId = crypto.randomUUID();
-      const { data: newStaff, error: insertErr } = await supabase
+      // 2. Check if user already exists in auth
+      let authUserId: string | null = null;
+      const { data: listData } = await supabase.auth.admin.listUsers();
+      const existingUser = listData?.users?.find(
+        (u) => u.email?.toLowerCase() === cleanEmail
+      );
+
+      if (existingUser) {
+        authUserId = existingUser.id;
+        await supabase.auth.admin.updateUserById(authUserId, {
+          password: initialPassword,
+          email_confirm: true,
+          user_metadata: {
+            full_name: params.fullName,
+            designation: params.designation,
+            phone: params.phone,
+            role: params.role,
+            email_verified: true,
+          },
+        });
+      } else {
+        const { data: createdAuth, error: authErr } = await supabase.auth.admin.createUser({
+          email: cleanEmail,
+          password: initialPassword,
+          email_confirm: true,
+          user_metadata: {
+            full_name: params.fullName,
+            designation: params.designation,
+            phone: params.phone,
+            role: params.role,
+            email_verified: true,
+          },
+        });
+
+        if (authErr || !createdAuth?.user) {
+          throw new Error(authErr?.message || "Failed to create staff authentication user");
+        }
+        authUserId = createdAuth.user.id;
+      }
+
+      // 3. Upsert into public.profiles
+      const { data: newProfile, error: profileErr } = await supabase
         .from("profiles")
-        .insert({
-          id: newId,
+        .upsert({
+          id: authUserId,
           full_name: params.fullName,
-          email: params.email,
+          email: cleanEmail,
           phone: params.phone || null,
           designation: params.designation,
           role_id: roleId,
           is_active: true,
-          created_at: new Date().toISOString(),
           updated_at: new Date().toISOString(),
         })
         .select()
         .single();
 
-      if (insertErr) {
-        // Mock success fallback for local testing
-        return {
-          success: true,
-          staff: {
-            id: newId,
-            full_name: params.fullName,
-            email: params.email,
-            phone: params.phone,
-            designation: params.designation,
-            role: params.role,
-            is_active: true,
-          },
-        };
+      if (profileErr) {
+        throw new Error(profileErr.message);
       }
 
-      return { success: true, staff: newStaff };
+      return {
+        success: true,
+        staff: {
+          ...newProfile,
+          role: params.role,
+          initialPassword,
+        },
+      };
     } catch (e: any) {
-      return { success: false, error: e.message };
+      console.error("Error creating staff:", e);
+      return { success: false, error: e.message || "Failed to create staff member." };
     }
   }
 

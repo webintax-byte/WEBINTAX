@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getTodayFollowups, updateFollowup } from "@/lib/services/crm.service";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const data = await getTodayFollowups();
     return NextResponse.json({ success: true, ...data });

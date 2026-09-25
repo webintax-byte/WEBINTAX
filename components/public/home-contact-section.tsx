@@ -53,13 +53,13 @@ export function HomeContactSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-16">
           <Badge variant="navy" size="md">
-            Direct CA Advisory
+            Direct Tax Advisory
           </Badge>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
             Get in Touch with Our Practice Desk
           </h2>
           <p className="text-base text-charcoal-600">
-            Have a specific regulatory notice, incorporation query, or tax audit requirement? Our Chartered Accountants respond within 15 minutes during business hours.
+            Have a specific regulatory notice, incorporation query, or tax audit requirement? Our Tax Consultants respond within 15 minutes during business hours.
           </p>
         </div>
 
@@ -78,7 +78,11 @@ export function HomeContactSection() {
                 <Phone className="w-4 h-4 text-brand-green-400 shrink-0 mt-1" />
                 <div>
                   <span className="font-bold block text-white">Central Advisory Helpline</span>
-                  <a href="tel:+919087632001" className="text-slate-300 hover:text-white transition-colors">+91 9087 632001</a>
+                  <div className="flex flex-wrap items-center gap-x-2 text-slate-300">
+                    <a href="tel:+919087632001" className="hover:text-white transition-colors">+91 9087 632001 (Primary)</a>
+                    <span className="text-slate-500">•</span>
+                    <a href="tel:+919345632001" className="hover:text-white transition-colors">+91 9345 632001 (Secondary)</a>
+                  </div>
                 </div>
               </div>
 
@@ -140,7 +144,7 @@ export function HomeContactSection() {
                 </div>
                 <h3 className="text-2xl font-bold text-navy-950">Inquiry Received!</h3>
                 <p className="text-sm text-charcoal-600 max-w-md mx-auto">
-                  Thank you for reaching out. A Senior Chartered Accountant will call you at <strong>{formData.phone}</strong> shortly.
+                  Thank you for reaching out. A Senior Tax Consultant will call you at <strong>{formData.phone}</strong> shortly.
                 </p>
                 <Button
                   variant="outline-navy"

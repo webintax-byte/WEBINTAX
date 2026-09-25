@@ -21,9 +21,9 @@ export function WorkflowSteps() {
     {
       stepNumber: "03",
       icon: <UserCheck className="w-6 h-6 text-brand-green-600" />,
-      title: "Dedicated CA / CS Scrutiny",
+      title: "Dedicated Advisor Scrutiny",
       description:
-        "An experienced Chartered Accountant examines computations, cross-checks AIS/26AS, drafts legal charters, and confirms accuracy.",
+        "An experienced Tax Consultant examines computations, cross-checks AIS/26AS, drafts legal charters, and confirms accuracy.",
     },
     {
       stepNumber: "04",

@@ -2,12 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import {
-  CreditCard,
   Search,
   Plus,
   RefreshCw,
   IndianRupee,
-  Calendar,
   CheckCircle2,
   ArrowDownLeft,
   Building2,
@@ -387,12 +385,10 @@ export default function AdminPaymentsPage() {
                     className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-navy-950 font-medium"
                   >
                     <option value="BANK_TRANSFER">Bank Transfer (NEFT/RTGS/IMPS)</option>
-                    <option value="UPI">UPI (GPay / PhonePe / QR)</option>
-                    <option value="CREDIT_CARD">Credit / Debit Card</option>
-                    <option value="NET_BANKING">Net Banking</option>
-                    <option value="RAZORPAY">Razorpay</option>
+                    <option value="UPI">UPI Manual Transfer</option>
                     <option value="CHEQUE">Cheque / Demand Draft</option>
                     <option value="CASH">Cash Deposit</option>
+                    <option value="OTHER">Other Manual Method</option>
                   </select>
                 </div>
               </div>

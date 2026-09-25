@@ -5,23 +5,14 @@ import {
   ShieldCheck,
   Search,
   RefreshCw,
-  Clock,
   User,
-  Activity,
   Globe,
   Download,
   CheckCircle2,
   FileCode,
-  ShieldAlert,
   Lock,
-  Calendar,
-  Filter,
-  Layers,
-  ArrowUpDown,
-  ExternalLink,
-  Laptop,
 } from "lucide-react";
-import { AuditLogEntry, AuditAction } from "@/lib/services/audit.service";
+import { AuditLogEntry } from "@/lib/services/audit.service";
 
 const AUDIT_ACTIONS: { code: string; label: string; group: string }[] = [
   { code: "ALL", label: "All Audit Actions", group: "General" },

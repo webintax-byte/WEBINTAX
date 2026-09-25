@@ -3,12 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  AlertTriangle,
   Clock,
-  FileCheck,
-  Calendar,
-  IndianRupee,
-  ShieldAlert,
   ArrowRight,
   CheckCircle2,
   BellRing,
@@ -54,7 +49,7 @@ export function AttentionCenter({ items }: AttentionCenterProps) {
               )}
             </div>
             <p className="text-xs text-charcoal-600 mt-0.5">
-              Urgent tasks, statutory cut-offs, client follow-ups, and pending CA verifications.
+              Urgent tasks, statutory cut-offs, client follow-ups, and pending consultant verifications.
             </p>
           </div>
         </div>

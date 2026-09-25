@@ -4,10 +4,7 @@ import React, { useState } from "react";
 import {
   X,
   UserCheck,
-  Building2,
-  AlertTriangle,
   CheckCircle2,
-  ArrowRight,
 } from "lucide-react";
 import { LeadRecord } from "@/lib/services/crm.service";
 

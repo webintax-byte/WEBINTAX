@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import { useRouter } from "next/navigation";
 import {
   X,
@@ -23,7 +23,6 @@ interface QuickActionsModalProps {
 export function QuickActionsModal({
   isOpen,
   onClose,
-  onRefresh,
 }: QuickActionsModalProps) {
   const router = useRouter();
 
@@ -73,7 +72,7 @@ export function QuickActionsModal({
     {
       id: "task",
       title: "Create Task",
-      description: "Assign CA work item with statutory due date",
+      description: "Assign staff work item with statutory due date",
       icon: CheckSquare,
       color: "bg-rose-50 text-rose-600 border-rose-100",
       href: "/admin/tasks?action=new",
@@ -85,6 +84,14 @@ export function QuickActionsModal({
       icon: Calendar,
       color: "bg-teal-50 text-teal-600 border-teal-100",
       href: "/admin/appointments?action=new",
+    },
+    {
+      id: "staff",
+      title: "Add Staff Member",
+      description: "Onboard associate or practice consultant with login",
+      icon: UserPlus,
+      color: "bg-cyan-50 text-cyan-600 border-cyan-100",
+      href: "/admin/team?action=new",
     },
   ];
 

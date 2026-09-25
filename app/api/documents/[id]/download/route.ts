@@ -82,10 +82,13 @@ export async function GET(
     const resolvedFileName =
       (Array.isArray(storageFiles) ? storageFiles[0]?.file_name : storageFiles?.file_name) || doc.title;
 
-    // 4. Generate Pre-signed View/Download URL (Short-lived: 5 minutes)
-    const downloadUrl = await createPresignedViewUrl(storageKey, 300);
+    // 4. Generate Pre-signed View/Download URL (Short-lived: 5 minutes) with attachment disposition
+    const downloadUrl = await createPresignedViewUrl(storageKey, 300, {
+      disposition: "attachment",
+      downloadFileName: resolvedFileName,
+    });
 
-    // 5. Audit Log Entry: DOCUMENT_DOWNLOADED
+    // 5. Audit Log Entry: DOCUMENT_DOWNLOADED & Document Audit
     await auditService.logEvent({
       action: "DOCUMENT_DOWNLOADED",
       entityName: "documents",

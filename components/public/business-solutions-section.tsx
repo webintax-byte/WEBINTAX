@@ -93,7 +93,7 @@ export function BusinessSolutionsSection() {
                   </Link>
                   <Link href={`/book-consultation?solution=${solution.slug}`}>
                     <Button variant="primary-red" size="sm" className="font-bold gap-1 shadow-xs">
-                      Consult CA
+                      Consult Expert
                       <ArrowRight className="w-3.5 h-3.5" />
                     </Button>
                   </Link>

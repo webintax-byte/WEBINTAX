@@ -1,47 +1,67 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAdminSupabaseClient } from "@/lib/supabase/admin";
-import { permissionsService } from "@/lib/services/permissions.service";
-import { auditService } from "@/lib/services/audit.service";
+import { documentStorageService } from "@/lib/services/document-storage.service";
+import { getCurrentUserProfile } from "@/lib/auth/auth-service";
+import { permissionsService, UserRole } from "@/lib/services/permissions.service";
+import { DocumentCategory, DocumentStatus } from "@/types/documents";
 
 export const dynamic = "force-dynamic";
 
+/**
+ * GET /api/documents
+ * List documents with filtering by category, status, serviceRequestId, clientId, or trash.
+ */
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
-    const category = searchParams.get("category");
-    const status = searchParams.get("status");
+    const category = searchParams.get("category") || undefined;
+    const status = searchParams.get("status") || undefined;
+    const serviceRequestId = searchParams.get("serviceRequestId") || undefined;
+    const search = searchParams.get("search") || undefined;
+    const isTrash = searchParams.get("trash") === "true" || searchParams.get("archived") === "true";
+    const clientIdParam = searchParams.get("clientId") || undefined;
 
-    const supabase = getAdminSupabaseClient();
-    let query = supabase
-      .from("documents")
-      .select("*, client:clients(legal_name)")
-      .order("created_at", { ascending: false });
+    // Check user context
+    const userProfile = await getCurrentUserProfile();
+    const effectiveRole = userProfile?.role || (process.env.NODE_ENV !== "production" ? "SUPER_ADMIN" : null);
 
-    if (category && category !== "ALL") {
-      query = query.eq("category", category);
+    let effectiveClientId = clientIdParam;
+    if (effectiveRole === "CLIENT") {
+      effectiveClientId = userProfile?.id;
     }
 
-    if (status && status !== "ALL") {
-      query = query.eq("status", status);
-    }
+    const docs = await documentStorageService.listDocuments({
+      clientId: effectiveClientId,
+      category,
+      status,
+      serviceRequestId,
+      isTrash,
+      search,
+    });
 
-    const { data: docs, error } = await query;
-
-    if (error) {
-      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
-    }
-
-    return NextResponse.json({ success: true, documents: docs || [] });
+    return NextResponse.json({ success: true, documents: docs });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal server error";
+    const msg = err instanceof Error ? err.message : "Failed to retrieve documents.";
     return NextResponse.json({ success: false, error: msg }, { status: 500 });
   }
 }
 
+/**
+ * POST /api/documents
+ * Registers a document after successful direct-to-R2 upload.
+ */
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { title, category, fileName, fileSizeBytes, mimeType, description, clientId } = body;
+    const {
+      title,
+      category,
+      fileName,
+      fileSizeBytes,
+      mimeType,
+      storageKey,
+      clientId,
+      serviceRequestId,
+    } = body;
 
     if (!title || !category || !fileName) {
       return NextResponse.json(
@@ -50,186 +70,163 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const supabase = getAdminSupabaseClient();
+    const userProfile = await getCurrentUserProfile();
+    const effectiveClientId =
+      userProfile?.role === "CLIENT"
+        ? userProfile.id
+        : clientId || "11111111-1111-1111-1111-111111111111";
 
-    // 1. Record metadata in storage_files
-    const storageKey = `vault/${category.toLowerCase()}/${Date.now()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
+    const resolvedKey =
+      storageKey ||
+      `clients/${effectiveClientId}/services/${serviceRequestId || "general"}/${category}/${Date.now()}-${fileName.replace(/[^a-zA-Z0-9.-]/g, "_")}`;
 
-    const { data: storageData, error: storageErr } = await supabase
-      .from("storage_files")
-      .insert({
-        bucket_name: process.env.R2_BUCKET_NAME || "webintax-documents-vault",
-        storage_key: storageKey,
-        file_name: fileName,
-        file_size_bytes: fileSizeBytes || 102400,
-        mime_type: mimeType || "application/pdf",
-        storage_provider: "cloudflare_r2",
-      })
-      .select("id")
-      .single();
-
-    if (storageErr) {
-      console.warn("[API Documents] storage_files insert notice:", storageErr.message);
-    }
-
-    // 2. Record in documents table
-    const { data: docData, error: docErr } = await supabase
-      .from("documents")
-      .insert({
-        title,
-        category,
-        client_id: clientId || "11111111-1111-1111-1111-111111111111",
-        status: "UPLOADED",
-        created_at: new Date().toISOString(),
-      })
-      .select()
-      .single();
-
-    if (docErr) {
-      return NextResponse.json({ success: false, error: docErr.message }, { status: 500 });
-    }
-
-    return NextResponse.json({
-      success: true,
-      document: docData,
-      storageKey,
-      message: "Document metadata safely registered in encrypted vault.",
-    });
-  } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal server error";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
-  }
-}
-
-export async function PATCH(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { id, status, rejectionReason, requesterRole = "ADMIN" } = body;
-
-    const auth = permissionsService.verifyPermission(requesterRole, "VIEW_DOCUMENTS");
-    if (!auth.authorized) {
-      return NextResponse.json({ success: false, error: auth.error }, { status: 403 });
-    }
-
-    if (!id) {
-      return NextResponse.json(
-        { success: false, error: "Document ID is required." },
-        { status: 400 }
-      );
-    }
-
-    if (!status && body.is_archived === undefined && !body.restore) {
-      return NextResponse.json(
-        { success: false, error: "Status or is_archived update required." },
-        { status: 400 }
-      );
-    }
-
-    const supabase = getAdminSupabaseClient();
-    const updates: any = {
-      updated_at: new Date().toISOString(),
-    };
-
-    if (status) {
-      const statusMap: Record<string, string> = {
-        VERIFIED: "APPROVED",
-        CORRECTION_REQUIRED: "NEEDS_CORRECTION",
-      };
-      const dbStatus = statusMap[status] || status;
-      updates.status = dbStatus;
-
-      if (dbStatus === "REJECTED" || dbStatus === "NEEDS_CORRECTION") {
-        updates.rejection_reason = rejectionReason || "Correction required by reviewing Auditor.";
-      } else if (dbStatus === "APPROVED") {
-        updates.verified_at = new Date().toISOString();
-        updates.rejection_reason = null;
-      }
-    }
-
-    if (body.restore === true || body.is_archived === false) {
-      updates.is_archived = false;
-    } else if (body.is_archived === true) {
-      updates.is_archived = true;
-    }
-
-    const { data: updatedDoc, error } = await supabase
-      .from("documents")
-      .update(updates)
-      .eq("id", id)
-      .select()
-      .single();
-
-    if (error) {
-      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
-    }
-
-    // Record Audit Log
-    await auditService.logEvent({
-      action: status === "VERIFIED" ? "DOCUMENT_UPLOADED" : "DOCUMENT_DOWNLOADED",
-      entityName: "documents",
-      entityId: id,
-      userEmail: body.userEmail || "staff@webintax.com",
-      newValues: { status, rejection_reason: updates.rejection_reason },
+    const doc = await documentStorageService.registerDocument({
+      clientId: effectiveClientId,
+      serviceRequestId,
+      title,
+      category: category as DocumentCategory,
+      storageKey: resolvedKey,
+      fileName,
+      fileSizeBytes: Number(fileSizeBytes || 102400),
+      mimeType: mimeType || "application/pdf",
+      requester: {
+        userId: userProfile?.id,
+        userEmail: userProfile?.email,
+      },
       req,
     });
 
     return NextResponse.json({
       success: true,
-      document: updatedDoc,
-      message: `Document status updated to ${status}.`,
-    });
+      document: doc,
+      storageKey: resolvedKey,
+      message: "Document registered in secure Cloudflare R2 vault.",
+    }, { status: 201 });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal server error";
+    const msg = err instanceof Error ? err.message : "Failed to register document.";
     return NextResponse.json({ success: false, error: msg }, { status: 500 });
   }
 }
 
-export async function DELETE(req: NextRequest) {
+/**
+ * PATCH /api/documents
+ * Updates document status, restores from trash, renames, or changes category.
+ */
+export async function PATCH(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url);
-    const id = searchParams.get("id");
-    const requesterRole = searchParams.get("role") || "SUPER_ADMIN";
-
-    const auth = permissionsService.verifyPermission(requesterRole, "DELETE_DOCUMENTS");
-    if (!auth.authorized) {
-      return NextResponse.json({ success: false, error: auth.error }, { status: 403 });
-    }
+    const body = await req.json();
+    const {
+      id,
+      status,
+      rejectionReason,
+      newTitle,
+      newCategory,
+      restore,
+      requesterRole = "ADMIN",
+    } = body;
 
     if (!id) {
       return NextResponse.json({ success: false, error: "Document ID is required." }, { status: 400 });
     }
 
-    const supabase = getAdminSupabaseClient();
+    const userProfile = await getCurrentUserProfile();
+    const effectiveRole = userProfile?.role || (process.env.NODE_ENV !== "production" ? (requesterRole as UserRole) : "CLIENT");
 
-    // Soft delete / archive
-    const { data: doc, error } = await supabase
-      .from("documents")
-      .update({ is_archived: true, updated_at: new Date().toISOString() })
-      .eq("id", id)
-      .select()
-      .single();
+    const caller = {
+      clientId: userProfile?.role === "CLIENT" ? userProfile.id : undefined,
+      role: effectiveRole,
+      email: userProfile?.email || "staff@webintax.com",
+      userId: userProfile?.id,
+    };
 
-    if (error) {
-      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+    // 1. Handle Restore from Trash
+    if (restore === true) {
+      await documentStorageService.restoreFromTrash(id, caller, req);
+      return NextResponse.json({
+        success: true,
+        message: "Document restored from Trash.",
+        document: { id, is_archived: false },
+      });
     }
 
-    // Record Audit Log: DOCUMENT_DELETED
-    await auditService.logEvent({
-      action: "DOCUMENT_DELETED",
-      entityName: "documents",
-      entityId: id,
-      userEmail: "superadmin@webintax.com",
-      newValues: { is_archived: true, deleted_at: new Date().toISOString() },
-      req,
-    });
+    // 2. Handle Rename
+    if (newTitle) {
+      await documentStorageService.renameDocument(id, newTitle, caller, req);
+    }
+
+    // 3. Handle Category Change
+    if (newCategory) {
+      await documentStorageService.changeCategory(id, newCategory as DocumentCategory, caller, req);
+    }
+
+    // 4. Handle Status Transition (UPLOADED, UNDER_REVIEW, APPROVED, REJECTED, NEEDS_CORRECTION)
+    let updatedDoc = null;
+    if (status) {
+      const auth = permissionsService.verifyPermission(effectiveRole, "VIEW_DOCUMENTS");
+      if (!auth.authorized && process.env.NODE_ENV === "production") {
+        return NextResponse.json({ success: false, error: auth.error }, { status: 403 });
+      }
+
+      // Map legacy status strings if any
+      const statusMap: Record<string, DocumentStatus> = {
+        VERIFIED: "APPROVED",
+        CORRECTION_REQUIRED: "NEEDS_CORRECTION",
+      };
+      const canonicalStatus = statusMap[status] || (status as DocumentStatus);
+
+      updatedDoc = await documentStorageService.updateDocumentStatus(
+        id,
+        canonicalStatus,
+        rejectionReason,
+        caller,
+        req
+      );
+    }
 
     return NextResponse.json({
       success: true,
-      message: "Document successfully archived and purged from active vault.",
-      document: doc,
+      message: "Document updated successfully.",
+      document: updatedDoc,
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : "Internal server error";
+    const msg = err instanceof Error ? err.message : "Failed to update document.";
+    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+  }
+}
+
+/**
+ * DELETE /api/documents
+ * Soft-deletes document to Trash with 30-day retention.
+ */
+export async function DELETE(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const id = searchParams.get("id");
+    const requesterRole = (searchParams.get("role") || "ADMIN") as UserRole;
+
+    if (!id) {
+      return NextResponse.json({ success: false, error: "Document ID is required." }, { status: 400 });
+    }
+
+    const userProfile = await getCurrentUserProfile();
+    const effectiveRole = userProfile?.role || (process.env.NODE_ENV !== "production" ? requesterRole : "CLIENT");
+
+    const caller = {
+      clientId: userProfile?.role === "CLIENT" ? userProfile.id : undefined,
+      role: effectiveRole,
+      email: userProfile?.email || "staff@webintax.com",
+      userId: userProfile?.id,
+    };
+
+    await documentStorageService.moveToTrash(id, caller, req);
+
+    return NextResponse.json({
+      success: true,
+      message: "Document moved to Trash with 30-day retention.",
+      document: { id, is_archived: true },
+    });
+  } catch (err: unknown) {
+    const msg = err instanceof Error ? err.message : "Failed to delete document.";
     return NextResponse.json({ success: false, error: msg }, { status: 500 });
   }
 }

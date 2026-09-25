@@ -54,7 +54,7 @@ export function ResourcesSection() {
             Tax Calculators & Compliance Resources
           </h2>
           <p className="text-base text-charcoal-600">
-            Free statutory tools, comparison calculators, and actionable tax guides curated by practicing Chartered Accountants.
+            Free statutory tools, comparison calculators, and actionable tax guides curated by professional tax consultants.
           </p>
         </div>
 

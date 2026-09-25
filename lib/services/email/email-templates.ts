@@ -9,7 +9,7 @@ const BASE_STYLES = `
   padding: 0;
 `;
 
-function renderLayout(content: string, preheader: string = "WEBINTAX — Chartered Accountants & Corporate Tax Advisory"): string {
+function renderLayout(content: string, preheader: string = "WEBINTAX — Tax Consultancy & Business Support"): string {
   const currentYear = new Date().getFullYear();
   return `<!DOCTYPE html>
 <html lang="en">
@@ -46,7 +46,7 @@ function renderLayout(content: string, preheader: string = "WEBINTAX — Charter
   <div class="container">
     <div class="header">
       <h1>WEBINTAX</h1>
-      <p>Chartered Accountants • Tax Filing • Corporate Advisory</p>
+      <p>Tax Consultancy • Business Support • GST & Corporate Compliance</p>
     </div>
     <div class="body">
       ${content}
@@ -54,7 +54,7 @@ function renderLayout(content: string, preheader: string = "WEBINTAX — Charter
     <div class="footer">
       <p style="margin: 0 0 8px 0; font-weight: 600; color: #334155;">WEBINTAX Financial & Statutory Advisory Services</p>
       <p style="margin: 0 0 6px 0;">Partners: Yusuf Ahmed A • Praveen Vijayan • Aaqib Musthafa CMA.,</p>
-      <p style="margin: 0;">Vellore • Katpadi • Chennai • Contact: advisory@webintax.com | +91 800-WEBINTAX</p>
+      <p style="margin: 0;">Vellore • Katpadi • Chennai • Contact: info@webintax.com | +91 9087 632001</p>
       <p style="margin: 10px 0 0 0; font-size: 10px; color: #94a3b8;">© ${currentYear} WEBINTAX. All statutory compliance rights reserved.</p>
     </div>
   </div>
@@ -80,7 +80,7 @@ export function renderEmailTemplate(
           Dear <strong>${clientName}</strong>,
         </p>
         <p style="font-size: 13px; color: #475569; margin: 0 0 16px 0;">
-          Your official client account has been provisioned on the WEBINTAX digital advisory platform. You can now securely manage your GST filings, Income Tax returns, statutory document vault, invoices, and consult with our Chartered Accountants.
+          Your official client account has been provisioned on the WEBINTAX digital advisory platform. You can now securely manage your GST filings, Income Tax returns, statutory document vault, invoices, and consult with our professional tax consultants.
         </p>
         <div class="card-box">
           <div style="font-weight: 700; color: #0f172a; margin-bottom: 8px;">Your Account Summary:</div>
@@ -216,7 +216,7 @@ export function renderEmailTemplate(
           Dear <strong>${clientName}</strong>,
         </p>
         <p style="font-size: 13px; color: #475569; margin: 0 0 16px 0;">
-          A new tax invoice has been generated for your professional services retainer / statutory filing.
+          Your WEBINTAX invoice is ready. Please contact WEBINTAX to arrange payment.
         </p>
         <div class="card-box">
           <table style="width: 100%; font-size: 12px; border-collapse: collapse;">
@@ -227,16 +227,16 @@ export function renderEmailTemplate(
           </table>
         </div>
         <div style="text-align: center;">
-          <a href="${invoiceUrl}" class="btn">View & Pay Invoice Online</a>
+          <a href="${invoiceUrl}" class="btn">View Invoice Details</a>
         </div>
-        <p style="font-size: 12px; color: #64748b;">
-          Payment options: UPI, NEFT/RTGS, Net Banking, and Debit/Credit Cards. Instant GST input credit e-receipt generated upon realization.
+        <p style="font-size: 12px; color: #64748b; margin-top: 16px;">
+          All payments are handled manually. To arrange settlement via Bank Transfer (NEFT/RTGS), UPI, or Cheque, please contact our desk at +91 9087 632001 or info@webintax.com.
         </p>
       `;
       return {
         subject,
         html: renderLayout(htmlContent, `Tax Invoice ${invoiceNumber}: ${totalAmount}`),
-        text: `Invoice from WEBINTAX: ${invoiceNumber} for ${totalAmount} is due on ${dueDate}. Pay online: ${invoiceUrl}.`,
+        text: `Dear ${clientName}, your WEBINTAX invoice ${invoiceNumber} for ${totalAmount} is ready. Please contact WEBINTAX to arrange payment. View invoice: ${invoiceUrl}.`,
       };
     }
 

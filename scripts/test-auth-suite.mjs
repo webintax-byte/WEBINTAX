@@ -86,7 +86,7 @@ async function runTests() {
     email: testStaffEmail,
     password: testStaffPass,
     email_confirm: true,
-    user_metadata: { full_name: "Test CA Staff Lead", role: "STAFF" },
+    user_metadata: { full_name: "Test Staff Lead", role: "STAFF" },
   });
 
   if (staffAuth?.user) {
@@ -104,7 +104,7 @@ async function runTests() {
     await adminSupabase.from("profiles").upsert({
       id: staffUser.id,
       email: testStaffEmail,
-      full_name: "Test CA Staff Lead",
+      full_name: "Test Staff Lead",
       role_id: STAFF_ROLE_ID,
       is_active: true,
     });

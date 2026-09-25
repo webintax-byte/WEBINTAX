@@ -14,15 +14,15 @@ export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const templateType = (searchParams.get("template") || "WELCOME") as EmailTemplateType;
     const notificationType = (searchParams.get("notif_type") || "NEW_CLIENT") as NotificationType;
-    const clientName = searchParams.get("client_name") || "TechCorp Solutions LLP";
-    const phone = searchParams.get("phone") || "919876543210";
+    const clientName = searchParams.get("client_name") || "Client Entity";
+    const phone = searchParams.get("phone") || "919087632001";
 
     const sampleData: Record<string, any> = {
       clientName,
       name: clientName,
-      email: "finance@techcorp.in",
+      email: "client@example.com",
       partnerName: "Yusuf Ahmed A",
-      companyName: "TechCorp Solutions LLP",
+      companyName: clientName,
       documentName: "Form 26AS & Bank Statement Q4",
       serviceName: "Statutory Tax Audit & Return Filing",
       deadline: "15th March 2026",

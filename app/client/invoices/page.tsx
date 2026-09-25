@@ -32,7 +32,7 @@ const INVOICES: Invoice[] = [
     gstAmount: 1350,
     totalAmount: 8850,
     status: "PAID",
-    paymentMethod: "Razorpay (UPI / NetBanking)",
+    paymentMethod: "Bank Transfer (NEFT/RTGS)",
   },
   {
     id: "inv-2",
@@ -54,7 +54,7 @@ const INVOICES: Invoice[] = [
     gstAmount: 1710,
     totalAmount: 11210,
     status: "PAID",
-    paymentMethod: "Corporate Credit Card",
+    paymentMethod: "Cheque / DD Deposit",
   },
   {
     id: "inv-4",
@@ -85,7 +85,7 @@ export default function ClientInvoicesPage() {
             Tax Invoices & Payment Receipts
           </h1>
           <p className="text-xs text-slate-500 mt-1">
-            All invoices include full GST Input Tax Credit (ITC) eligibility for TechCorp Solutions LLP (GSTIN: 27AABCT1332L1Z5).
+            All invoices include full GST Input Tax Credit (ITC) eligibility for your registered entity.
           </p>
         </div>
 
@@ -154,7 +154,7 @@ export default function ClientInvoicesPage() {
 
                 <button
                   type="button"
-                  onClick={() => alert(`Downloading GST Invoice ${inv.invoiceNumber} with Digital CA Signature...`)}
+                  onClick={() => alert(`Downloading GST Invoice ${inv.invoiceNumber} with Digital Signature...`)}
                   className="p-2 rounded-lg bg-slate-100 hover:bg-navy-900 hover:text-white text-navy-900 transition-colors cursor-pointer"
                   title="Download Tax Invoice"
                 >

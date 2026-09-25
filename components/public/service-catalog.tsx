@@ -65,7 +65,7 @@ export function ServiceCatalog() {
             50+ Specialized Tax, Legal & Business Services
           </h2>
           <p className="text-base text-charcoal-600">
-            From initial business registration to annual statutory audits, WEBINTAX provides seamless compliance powered by verified Chartered Accountants and corporate secretaries.
+            From initial business registration to annual statutory audits, WEBINTAX provides seamless compliance powered by professional tax consultants and business compliance specialists.
           </p>
         </div>
 

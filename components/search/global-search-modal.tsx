@@ -16,13 +16,10 @@ import {
   X,
   CornerDownLeft,
   Loader2,
-  Clock,
-  ExternalLink,
 } from "lucide-react";
 import {
   SearchEntityType,
   GlobalSearchResultItem,
-  GlobalSearchResponse,
 } from "@/lib/services/search.service";
 
 interface GlobalSearchModalProps {

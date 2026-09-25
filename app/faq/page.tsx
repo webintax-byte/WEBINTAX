@@ -44,7 +44,7 @@ export default function FAQPage() {
             Frequently Asked Questions
           </h1>
           <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
-            Find immediate answers on Indian tax laws, company registration steps, GST filing rules, and our CA practice standards.
+            Find immediate answers on Indian tax laws, company registration steps, GST filing rules, and our professional practice standards.
           </p>
         </div>
 
@@ -92,7 +92,7 @@ export default function FAQPage() {
             ))
           ) : (
             <div className="text-center py-12 text-slate-500 text-sm">
-              No questions found matching &ldquo;{searchQuery}&rdquo;. Try another search keyword or consult our CA team directly.
+              No questions found matching &ldquo;{searchQuery}&rdquo;. Try another search keyword or consult our advisory team directly.
             </div>
           )}
         </div>
@@ -106,7 +106,7 @@ export default function FAQPage() {
             <div>
               <h4 className="text-base font-bold text-white">Couldn&apos;t find what you were looking for?</h4>
               <p className="text-xs text-slate-300 mt-0.5">
-                Our Chartered Accountants are ready to answer your specific tax or legal inquiry.
+                Our tax and business consultants are ready to answer your specific tax or business inquiry.
               </p>
             </div>
           </div>
@@ -114,7 +114,7 @@ export default function FAQPage() {
             <Link href="/book-consultation">
               <Button variant="primary-red" size="md" className="font-bold shadow-md">
                 <PhoneCall className="w-4 h-4 mr-2" />
-                Ask a CA Directly
+                Ask a Consultant
               </Button>
             </Link>
           </div>

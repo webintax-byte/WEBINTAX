@@ -3,7 +3,7 @@ import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const supabase = getAdminSupabaseClient();
     const { data: faqs, error } = await supabase
@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
             id: "faq-1",
             category: "Direct Tax & ITR",
             question: "Who is mandatorily required to obtain a Tax Audit under Section 44AB?",
-            answer: "Any business whose total sales, turnover, or gross receipts exceed ₹1 Crore (or ₹10 Crores if cash transactions are ≤5% of total turnover) must have their accounts audited by a practicing Chartered Accountant. For professionals, the threshold is ₹50 Lakhs.",
+            answer: "Any business whose total sales, turnover, or gross receipts exceed ₹1 Crore (or ₹10 Crores if cash transactions are ≤5% of total turnover) must have their accounts audited under Section 44AB of the Income Tax Act. For professionals, the threshold is ₹50 Lakhs.",
             display_order: 1,
             is_active: true,
             created_at: "2026-03-01T00:00:00Z",

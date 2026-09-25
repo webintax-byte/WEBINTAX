@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 
 export interface WebintaxLogoProps {
@@ -27,12 +26,6 @@ export function WebintaxLogo({
     xl: "h-20",
   };
 
-  const textSizes = {
-    sm: "text-lg",
-    md: "text-2xl",
-    lg: "text-3xl",
-    xl: "text-4xl",
-  };
 
   const taglineSizes = {
     sm: "text-[7.5px]",

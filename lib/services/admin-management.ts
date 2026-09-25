@@ -130,7 +130,7 @@ export async function getDashboardMetrics(): Promise<DashboardMetrics> {
 export async function getAttentionCenterItems(): Promise<AttentionItem[]> {
   const supabase = getAdminSupabaseClient();
   const now = new Date();
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
+  const _todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
   const todayEnd = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999).toISOString();
   const in7Days = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000).toISOString();
 
@@ -229,7 +229,7 @@ export async function getAttentionCenterItems(): Promise<AttentionItem[]> {
         id: `doc-${d.id}`,
         type: "PENDING_DOC",
         title: d.name,
-        subtitle: "Awaiting Chartered Accountant Verification",
+        subtitle: "Awaiting Document Verification",
         badge: "Pending Verification",
         badgeColor: "bg-blue-100 text-blue-700 border-blue-200",
         href: `/admin/documents?doc=${d.id}`,
@@ -365,7 +365,7 @@ export async function getDashboardCharts(): Promise<ChartDataSet> {
     });
     const pendingWork = [
       { status: "To-Do Backlog", count: taskStatusMap.TODO, color: "bg-slate-400" },
-      { status: "In Progress (CA)", count: taskStatusMap.IN_PROGRESS, color: "bg-blue-600" },
+      { status: "In Progress (Staff)", count: taskStatusMap.IN_PROGRESS, color: "bg-blue-600" },
       { status: "Waiting for Client", count: taskStatusMap.WAITING, color: "bg-amber-500" },
       { status: "Completed & Filed", count: taskStatusMap.COMPLETED, color: "bg-emerald-600" },
     ];

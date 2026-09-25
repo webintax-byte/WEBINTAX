@@ -8,7 +8,7 @@ import { ServicesDirectory } from "@/components/services/services-directory";
 export const metadata: Metadata = {
   title: "Service Catalogue — WEBINTAX | Taxation, GST, Business Registration, Accounting & Compliance",
   description:
-    "Explore WEBINTAX's full statutory catalogue of 48+ services across Taxation, GST, Company Registration, Accounting, MCA Compliance, and Certifications managed by certified Chartered Accountants.",
+    "Explore WEBINTAX's full statutory catalogue of 48+ services across Taxation, GST, Company Registration, Accounting, MCA Compliance, and Certifications managed by professional tax and business consultants.",
 };
 
 export const revalidate = 0; // Fresh database-driven service catalogue
@@ -33,7 +33,7 @@ export default async function ServicesPage() {
             Tax, Legal & Compliance Solutions for Modern Enterprises
           </h1>
           <p className="text-sm sm:text-base text-charcoal-600">
-            Database-backed statutory advisory with guaranteed SLAs, transparent professional fees, and direct consultation with senior Chartered Accountants.
+            Database-backed statutory advisory with guaranteed SLAs, transparent professional fees, and direct consultation with senior tax and business consultants.
           </p>
         </div>
 

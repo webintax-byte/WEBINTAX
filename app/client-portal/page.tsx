@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
-  Clock,
   CheckCircle2,
   AlertTriangle,
   ArrowUpRight,
@@ -16,19 +15,17 @@ import {
   ChevronRight,
   FileText,
   MessageSquare,
-  Sparkles,
   Download,
   Eye,
   RefreshCw,
   X,
   Send,
-  Building2,
 } from "lucide-react";
 import { formatINR } from "@/lib/utils";
 
 export default function ClientPortalDashboardPage() {
   const [data, setData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
+  const [_loading, setLoading] = useState(true);
 
   // Modals
   const [previewDoc, setPreviewDoc] = useState<any | null>(null);
@@ -97,7 +94,7 @@ export default function ClientPortalDashboardPage() {
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-navy-900 border border-navy-800 text-xs font-bold text-slate-200">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>
-                Entity: {data?.clientProfile?.legal_name || "TechCorp Solutions LLP"}
+                Entity: {data?.clientProfile?.legal_name || "Client Account"}
               </span>
               {data?.clientProfile?.gstin && (
                 <span className="font-mono text-slate-400 hidden sm:inline">
@@ -135,7 +132,7 @@ export default function ClientPortalDashboardPage() {
               className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition-colors"
             >
               <span className="w-2 h-2 rounded-full bg-white shrink-0" />
-              <span>WhatsApp CA Support</span>
+              <span>WhatsApp Advisory Support</span>
             </a>
           </div>
         </div>
@@ -155,7 +152,7 @@ export default function ClientPortalDashboardPage() {
             <Briefcase className="w-4 h-4 text-blue-600" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-navy-950">
-            {data?.kpis?.activeServicesCount ?? 2}
+            {data?.kpis?.activeServicesCount ?? 0}
           </div>
           <div className="text-[11px] font-semibold text-blue-600 mt-1 flex items-center gap-1">
             <span>View progress</span>
@@ -175,7 +172,7 @@ export default function ClientPortalDashboardPage() {
             <FileCheck2 className="w-4 h-4 text-brand-red-600" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-brand-red-600">
-            {data?.kpis?.pendingDocumentsCount ?? 2}
+            {data?.kpis?.pendingDocumentsCount ?? 0}
           </div>
           <div className="text-[11px] font-semibold text-brand-red-600 mt-1 flex items-center gap-1">
             <span>Action needed</span>
@@ -192,10 +189,10 @@ export default function ClientPortalDashboardPage() {
             <Calendar className="w-4 h-4 text-purple-600" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-navy-950">
-            {data?.kpis?.upcomingDeadlinesCount ?? 3}
+            {data?.kpis?.upcomingDeadlinesCount ?? 0}
           </div>
           <div className="text-[11px] font-medium text-slate-500 mt-1">
-            Next: {data?.upcomingDeadlines?.[0]?.form_code || "GSTR-3B"}
+            Next: {data?.upcomingDeadlines?.[0]?.form_code || "None upcoming"}
           </div>
         </div>
 
@@ -211,10 +208,10 @@ export default function ClientPortalDashboardPage() {
             <IndianRupee className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-2xl sm:text-3xl font-black text-navy-950">
-            {formatINR(data?.kpis?.pendingPaymentsAmount ?? 18500)}
+            {formatINR(data?.kpis?.pendingPaymentsAmount ?? 0)}
           </div>
           <div className="text-[11px] font-semibold text-amber-600 mt-1 flex items-center gap-1">
-            <span>Pay online</span>
+            <span>View invoices</span>
             <ChevronRight className="w-3 h-3" />
           </div>
         </Link>
@@ -231,7 +228,7 @@ export default function ClientPortalDashboardPage() {
               <h2 className="text-base font-black text-navy-950">Live Service Status & Filing Progress</h2>
             </div>
             <p className="text-xs text-slate-500 mt-0.5">
-              Multi-stage statutory tracking connected directly to your assigned CA team
+              Multi-stage statutory tracking connected directly to your assigned compliance desk
             </p>
           </div>
 
@@ -324,7 +321,7 @@ export default function ClientPortalDashboardPage() {
                 <AlertTriangle className="w-4 h-4" />
               </span>
               <div>
-                <h2 className="text-sm font-black text-navy-950">Documents Requested by Your Chartered Accountant</h2>
+                <h2 className="text-sm font-black text-navy-950">Documents Requested by Your Advisor</h2>
                 <p className="text-[11px] text-slate-500">
                   Upload the requested working papers to keep your filings on schedule
                 </p>
@@ -457,7 +454,7 @@ export default function ClientPortalDashboardPage() {
               <span className="p-1.5 rounded-lg bg-purple-50 text-purple-600 border border-purple-100">
                 <MessageSquare className="w-4 h-4" />
               </span>
-              <h2 className="text-sm font-black text-navy-950">Messages from Your Chartered Accountant</h2>
+              <h2 className="text-sm font-black text-navy-950">Messages from Your Advisory Team</h2>
             </div>
 
             <Link
@@ -494,7 +491,7 @@ export default function ClientPortalDashboardPage() {
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-950 text-xs font-bold transition-colors"
             >
               <Send className="w-3.5 h-3.5" />
-              <span>Send Message to CA Team</span>
+              <span>Send Message to Advisory Team</span>
             </Link>
           </div>
         </div>

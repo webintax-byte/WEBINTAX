@@ -45,7 +45,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
           <div className="space-y-2">
             <Link href="/book-consultation" onClick={onClose} className="block">
               <Button variant="primary-red" size="md" className="w-full justify-between font-bold shadow-md">
-                Book CA Consultation
+                Book Tax Consultation
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
@@ -120,7 +120,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
               onClick={onClose}
               className="block px-2 py-2 text-sm font-semibold text-charcoal-800 hover:text-navy-900 rounded-md hover:bg-slate-50"
             >
-              Our CA & CS Team
+              Our Advisory Team
             </Link>
             <Link
               href="/blog"

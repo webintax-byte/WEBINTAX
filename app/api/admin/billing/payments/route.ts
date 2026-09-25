@@ -176,6 +176,8 @@ export async function POST(req: NextRequest) {
         )} recorded successfully. Invoice status: ${newStatus}.`,
         payment,
         invoice: updatedInvoice,
+        newStatus,
+        remainingBalance: newBalanceAmount,
       },
       { status: 201 }
     );

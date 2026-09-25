@@ -12,14 +12,9 @@ import {
   ChevronLeft,
   ChevronRight,
   List,
-  LayoutGrid,
-  Filter,
   User,
   Briefcase,
-  AlertTriangle,
   Phone,
-  MessageSquare,
-  ArrowRight,
   CalendarDays,
   CalendarRange,
   CalendarCheck,
@@ -27,13 +22,10 @@ import {
   XCircle,
   RotateCcw,
   FileText,
-  MapPin,
-  Mail,
   ExternalLink,
 } from "lucide-react";
 import {
   APPOINTMENT_TYPES,
-  APPOINTMENT_STATUSES,
   DURATION_OPTIONS,
   OFFICIAL_PARTNERS,
 } from "@/lib/constants/appointments-config";
@@ -65,9 +57,6 @@ function getStatusColor(status: string) {
 
 function formatTime(iso: string) {
   return new Date(iso).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true });
-}
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
 }
 function formatDateTime(iso: string) {
   return new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: true });

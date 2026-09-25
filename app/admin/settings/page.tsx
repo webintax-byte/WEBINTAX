@@ -6,17 +6,18 @@ import {
   Building2,
   CreditCard,
   Cloud,
-  ShieldCheck,
   Save,
   RefreshCw,
   CheckCircle2,
-  FileCheck,
+  KeyRound,
+  Lock,
+  AlertCircle,
 } from "lucide-react";
 
 export default function AdminSettingsPage() {
   const [settings, setSettings] = useState<any>({
     firm_name: "",
-    icai_firm_reg: "",
+    business_reg_no: "",
     gstin: "",
     pan: "",
     primary_email: "",
@@ -37,6 +38,52 @@ export default function AdminSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
+
+  // Staff Password Change State
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
+  const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordError(null);
+    setPasswordSuccess(null);
+
+    if (newPassword.length < 8) {
+      setPasswordError("Password must be at least 8 characters long.");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPasswordError("Passwords do not match. Please verify.");
+      return;
+    }
+
+    setIsChangingPassword(true);
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newPassword, confirmPassword }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setPasswordSuccess(data.message || "Password updated successfully!");
+        setNewPassword("");
+        setConfirmPassword("");
+        setTimeout(() => setPasswordSuccess(null), 5000);
+      } else {
+        setPasswordError(data.error || "Failed to change password.");
+      }
+    } catch (err) {
+      console.error("Error changing password:", err);
+      setPasswordError("An unexpected error occurred while updating your password.");
+    } finally {
+      setIsChangingPassword(false);
+    }
+  };
 
   const fetchSettings = async () => {
     setLoading(true);
@@ -144,11 +191,11 @@ export default function AdminSettingsPage() {
               </div>
 
               <div>
-                <label className="block text-slate-600 mb-1">ICAI Firm Registration Number (FRN)</label>
+                <label className="block text-slate-600 mb-1">Business Registration / MSME / UDYAM Number</label>
                 <input
                   type="text"
-                  value={settings.icai_firm_reg}
-                  onChange={(e) => setSettings({ ...settings, icai_firm_reg: e.target.value })}
+                  value={settings.business_reg_no || ""}
+                  onChange={(e) => setSettings({ ...settings, business_reg_no: e.target.value })}
                   className="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-hidden focus:border-navy-950 font-medium font-mono"
                 />
               </div>
@@ -299,6 +346,94 @@ export default function AdminSettingsPage() {
           </div>
         </form>
       )}
+
+      {/* Section 4: Staff Account Security & Password Change */}
+      <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+          <div className="flex items-center gap-2">
+            <span className="p-1.5 rounded-lg bg-red-50 text-brand-red-600">
+              <KeyRound className="w-4 h-4" />
+            </span>
+            <div>
+              <h2 className="text-sm font-extrabold text-navy-950">Staff Account Security & Change Password</h2>
+              <p className="text-xs text-charcoal-500">Update your personal consultant login password anytime</p>
+            </div>
+          </div>
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Encrypted Authentication
+          </span>
+        </div>
+
+        {passwordSuccess && (
+          <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2 animate-in fade-in-50">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{passwordSuccess}</span>
+          </div>
+        )}
+
+        {passwordError && (
+          <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2 animate-in fade-in-50">
+            <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
+            <span>{passwordError}</span>
+          </div>
+        )}
+
+        <form onSubmit={handlePasswordChange} className="space-y-4 max-w-xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold text-charcoal-800 uppercase tracking-wider mb-1.5">
+                New Password
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <Lock className="w-3.5 h-3.5" />
+                </div>
+                <input
+                  type="password"
+                  required
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Min 8 characters"
+                  className="w-full pl-9 pr-3 py-2.5 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 transition-all font-medium text-charcoal-900"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-charcoal-800 uppercase tracking-wider mb-1.5">
+                Confirm New Password
+              </label>
+              <div className="relative">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                  <Lock className="w-3.5 h-3.5" />
+                </div>
+                <input
+                  type="password"
+                  required
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Re-enter new password"
+                  className="w-full pl-9 pr-3 py-2.5 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-navy-900 focus:border-navy-900 transition-all font-medium text-charcoal-900"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between pt-1">
+            <p className="text-[11px] text-slate-400">
+              Must be at least 8 characters. Takes effect immediately.
+            </p>
+            <button
+              type="submit"
+              disabled={isChangingPassword}
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-red-600 hover:bg-brand-red-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+            >
+              <KeyRound className="w-3.5 h-3.5" />
+              <span>{isChangingPassword ? "Updating Password..." : "Update Password"}</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   );
 }

@@ -8,10 +8,10 @@ import {
   Mail,
   KeyRound,
   ArrowRight,
+  ArrowLeft,
   ShieldCheck,
   Briefcase,
   AlertCircle,
-  Sparkles,
   Lock,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -60,11 +60,6 @@ function AdminLoginForm() {
     }
   };
 
-  const handleDemoStaff = () => {
-    setEmail("lead.ca@webintax.com");
-    setPassword("StaffAdminSecurePass@2026");
-  };
-
   return (
     <div className="bg-white py-8 px-6 shadow-2xl shadow-navy-950/20 rounded-2xl border border-slate-200 sm:px-10">
       {/* Top Banner */}
@@ -72,27 +67,12 @@ function AdminLoginForm() {
         <div className="flex items-center gap-2">
           <Briefcase className="w-4 h-4 text-brand-red-600" />
           <span className="text-xs font-bold uppercase tracking-wider text-navy-950">
-            CA & Staff Terminal
+            Staff Terminal
           </span>
         </div>
         <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-brand-red-950 text-brand-red-400 border border-brand-red-800 uppercase">
           Internal Only
         </span>
-      </div>
-
-      {/* Demo Staff Quick Fill */}
-      <div className="mb-5 p-3 rounded-xl bg-gradient-to-r from-red-50 to-slate-100 border border-red-200 flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-[11px] font-semibold text-navy-950">
-          <Sparkles className="w-3.5 h-3.5 text-brand-red-600" />
-          <span>Quick Demo Fill:</span>
-        </div>
-        <button
-          type="button"
-          onClick={handleDemoStaff}
-          className="text-[10px] font-bold px-2.5 py-1 rounded bg-brand-red-600 text-white hover:bg-brand-red-700 transition-colors shadow-2xs cursor-pointer"
-        >
-          Fill Demo CA Credentials
-        </button>
       </div>
 
       {/* Error Alert */}
@@ -118,7 +98,7 @@ function AdminLoginForm() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="ca.advisor@webintax.com"
+              placeholder="staff@webintax.com"
               className="w-full pl-10 pr-3.5 py-2.5 text-sm bg-white border border-slate-300 rounded-lg focus:ring-2 focus:ring-brand-red-600 focus:border-brand-red-600 transition-all placeholder:text-slate-400 text-charcoal-900"
             />
           </div>
@@ -163,7 +143,7 @@ function AdminLoginForm() {
           ) : (
             <>
               <Lock className="w-4 h-4" />
-              <span>Enter CA Admin Console</span>
+              <span>Enter Admin Console</span>
               <ArrowRight className="w-4 h-4" />
             </>
           )}
@@ -173,15 +153,24 @@ function AdminLoginForm() {
       {/* Footer */}
       <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col items-center gap-3">
         <p className="text-xs text-charcoal-500 text-center">
-          Strict database-level audit active. Internal staff access is monitored and logged in compliance with ICAI standards.
+          Strict database-level audit active. Internal staff access is monitored and logged in compliance with data privacy standards.
         </p>
 
-        <Link
-          href="/login"
-          className="text-xs font-bold text-navy-950 hover:text-brand-red-600 transition-colors pt-1"
-        >
-          ← Looking for Client Portal Login?
-        </Link>
+        <div className="pt-1 flex flex-col items-center gap-2">
+          <Link
+            href="/login"
+            className="text-xs font-bold text-navy-950 hover:text-brand-red-600 transition-colors"
+          >
+            ← Looking for Client Portal Login?
+          </Link>
+          <Link
+            href="/"
+            className="text-xs font-semibold text-slate-500 hover:text-navy-950 transition-colors inline-flex items-center gap-1.5 py-1 px-2.5 rounded-md hover:bg-slate-100"
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>Go back to Homepage</span>
+          </Link>
+        </div>
 
         <div className="flex items-center gap-1.5 text-[11px] text-slate-400 pt-1">
           <ShieldCheck className="w-3.5 h-3.5 text-brand-red-600" />
@@ -197,6 +186,17 @@ export default function AdminLoginPage() {
     <div className="min-h-screen bg-navy-950 flex flex-col justify-center py-12 sm:px-6 lg:px-8 relative">
       <div className="absolute inset-0 bg-[radial-gradient(#C8102E_1px,transparent_1px)] [background-size:24px_24px] opacity-15 pointer-events-none" />
 
+      {/* Top Left Go Back button */}
+      <div className="absolute top-5 left-4 sm:top-6 sm:left-8 z-20">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white bg-navy-900/90 hover:bg-navy-900 border border-navy-800 shadow-xs hover:shadow-md transition-all group backdrop-blur-xs"
+        >
+          <ArrowLeft className="w-4 h-4 text-slate-400 group-hover:-translate-x-1 group-hover:text-brand-red-400 transition-all" />
+          <span>Back to Website</span>
+        </Link>
+      </div>
+
       <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
         <div className="flex flex-col items-center mb-6">
           <WebintaxLogo size="lg" variant="light" href="/" showTagline={true} />
@@ -205,7 +205,7 @@ export default function AdminLoginPage() {
           </span>
           <div className="mt-3 flex items-center gap-1.5 text-xs text-slate-400">
             <ShieldAlert className="w-4 h-4 text-brand-red-500" />
-            <span>Chartered Accountants, CS & Compliance Staff</span>
+            <span>Authorized Consultants & Staff</span>
           </div>
         </div>
 

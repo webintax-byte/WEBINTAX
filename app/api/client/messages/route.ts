@@ -15,7 +15,7 @@ export async function GET(req: NextRequest) {
     const supabase = getAdminSupabaseClient();
 
     // STRICT: Only query client_messages (NEVER client_notes or internal staff commentary)
-    const { data: messages, error } = await supabase
+    const { data: messages } = await supabase
       .from("client_messages")
       .select(`
         id,
@@ -29,46 +29,7 @@ export async function GET(req: NextRequest) {
       .eq("client_id", clientId)
       .order("created_at", { ascending: true });
 
-    if (callerClientIdOverride) {
-      return NextResponse.json({ success: true, messages: messages || [] });
-    }
-
-    if (error || !messages || messages.length === 0) {
-      return NextResponse.json({
-        success: true,
-        messages: [
-          {
-            id: "msg-1",
-            sender: "WEBINTAX CA Support Team",
-            senderRole: "STAFF",
-            is_client: false,
-            subject: "Statutory Filing Update: GST Application Processing",
-            message: "Hello TechCorp Team! Our tax associates have reviewed your uploaded board resolution and current account statements. Your GST registration application has been submitted to the jurisdictional GST officer. We will update you as soon as the verification query or final approval is issued.",
-            created_at: new Date(Date.now() - 3600000 * 5).toISOString(),
-          },
-          {
-            id: "msg-2",
-            sender: "Anand R. Verma (Director)",
-            senderRole: "CLIENT",
-            is_client: true,
-            subject: "Query regarding Form 26AS TDS Credit Discrepancy",
-            message: "We observed a minor difference in TDS deducted by an enterprise vendor on the Traces portal. Does this need to be revised before our Q4 advance tax payment?",
-            created_at: new Date(Date.now() - 3600000 * 2).toISOString(),
-          },
-          {
-            id: "msg-3",
-            sender: "Yusuf Ahmed A, Auditor | Co - Partner",
-            senderRole: "PARTNER",
-            is_client: false,
-            subject: "Re: Query regarding Form 26AS TDS Credit Discrepancy",
-            message: "Dear Anand, we reviewed the 26AS entry. The deductor filed their quarterly return with a slight delay. You can proceed with the advance tax estimate without penalty, as the credit reflects in AIS/TIS. We have accounted for this in your draft computation sheet.",
-            created_at: new Date(Date.now() - 1800000).toISOString(),
-          },
-        ],
-      });
-    }
-
-    return NextResponse.json({ success: true, messages });
+    return NextResponse.json({ success: true, messages: messages || [] });
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : "Internal server error";
     return NextResponse.json({ success: false, error: errorMsg }, { status: 500 });

@@ -7,16 +7,12 @@ import {
   Plus,
   RefreshCw,
   Eye,
-  Calendar,
   Tag,
   CheckCircle2,
   Clock,
   Archive,
-  ArrowUpRight,
   FolderPlus,
-  Sparkles,
   Globe,
-  Image,
   UserCheck,
 } from "lucide-react";
 

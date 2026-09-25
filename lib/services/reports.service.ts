@@ -30,7 +30,7 @@ export class ReportsAnalyticsService {
    */
   async getReportAnalytics(filters: ReportFilterOptions) {
     const supabase = getAdminSupabaseClient();
-    const { reportKey, startDate, endDate, clientId, staffId, status, category } = filters;
+    const { reportKey, startDate, endDate, status } = filters;
 
     // Helper date filtering predicate
     const inDateRange = (dateStr: string | null | undefined) => {
@@ -201,7 +201,7 @@ export class ReportsAnalyticsService {
         const payments = (paymentsRes.data || []).filter((p) => inDateRange(p.payment_date));
 
         const totalBilled = invoices.reduce((acc, i) => acc + Number(i.total_amount || i.grand_total || 0), 0);
-        const totalTaxable = invoices.reduce((acc, i) => acc + Number(i.taxable_amount || 0), 0);
+        const _totalTaxable = invoices.reduce((acc, i) => acc + Number(i.taxable_amount || 0), 0);
         const totalCGST = invoices.reduce((acc, i) => acc + Number(i.cgst_amount || 0), 0);
         const totalSGST = invoices.reduce((acc, i) => acc + Number(i.sgst_amount || 0), 0);
         const totalIGST = invoices.reduce((acc, i) => acc + Number(i.igst_amount || 0), 0);

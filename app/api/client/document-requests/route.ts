@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 import { getAuthenticatedClientContext } from "@/lib/services/client-portal.service";
 
-export async function GET(req: NextRequest) {
+export async function GET(_req: NextRequest) {
   try {
     const context = await getAuthenticatedClientContext();
     if (!context) {
@@ -12,48 +12,13 @@ export async function GET(req: NextRequest) {
     const { clientId } = context;
     const supabase = getAdminSupabaseClient();
 
-    const { data: requests, error } = await supabase
+    const { data: requests } = await supabase
       .from("document_requests")
       .select("*")
       .eq("client_id", clientId)
       .order("due_date", { ascending: true });
 
-    if (error || !requests || requests.length === 0) {
-      return NextResponse.json({
-        success: true,
-        requests: [
-          {
-            id: "dr-01",
-            document_title: "Director Digital Signature Certificate (DSC) Utility Form",
-            description: "Required by MCA for affixing director signatures on SPICe+ Part B incorporation dockets.",
-            due_date: "2026-09-25",
-            status: "PENDING",
-            is_mandatory: true,
-            created_at: new Date(Date.now() - 86400000 * 2).toISOString(),
-          },
-          {
-            id: "dr-02",
-            document_title: "Bank Statement for Month of February 2026",
-            description: "Required for GSTR-2B input tax credit (ITC) reconciliation and vendor matching.",
-            due_date: "2026-09-28",
-            status: "PENDING",
-            is_mandatory: true,
-            created_at: new Date(Date.now() - 86400000 * 1).toISOString(),
-          },
-          {
-            id: "dr-03",
-            document_title: "Latest Electricity Bill of Registered Office",
-            description: "Proof of registered premises for GST jurisdiction and MCA state jurisdiction.",
-            due_date: "2026-09-22",
-            status: "UPLOADED",
-            is_mandatory: true,
-            created_at: new Date(Date.now() - 86400000 * 5).toISOString(),
-          },
-        ],
-      });
-    }
-
-    return NextResponse.json({ success: true, requests });
+    return NextResponse.json({ success: true, requests: requests || [] });
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : "Internal server error";
     return NextResponse.json({ success: false, error: errorMsg }, { status: 500 });
@@ -69,7 +34,7 @@ export async function POST(req: NextRequest) {
 
     const { clientId } = context;
     const body = await req.json();
-    const { request_id, file_name, document_title } = body;
+    const { request_id, _file_name, document_title } = body;
 
     if (!request_id) {
       return NextResponse.json(
@@ -98,7 +63,7 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: "Requested document uploaded and sent for CA team verification.",
+      message: "Requested document uploaded and sent for verification.",
     });
   } catch (err: unknown) {
     const errorMsg = err instanceof Error ? err.message : "Internal server error";

@@ -6,15 +6,15 @@ import {
   Search,
   Plus,
   RefreshCw,
-  Phone,
-  Mail,
-  MapPin,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  UserCheck,
+  Lock,
+  AlertCircle,
   ShieldCheck,
+  UserCheck,
 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 
 export default function AdminClientsPage() {
   const [clients, setClients] = useState<any[]>([]);
@@ -24,6 +24,9 @@ export default function AdminClientsPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [loading, setLoading] = useState(true);
+
+  const searchParams = useSearchParams();
+  const [managersList, setManagersList] = useState<any[]>([]);
 
   // New Client Modal
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,9 +38,15 @@ export default function AdminClientsPage() {
   const [primaryName, setPrimaryName] = useState("");
   const [primaryEmail, setPrimaryEmail] = useState("");
   const [primaryPhone, setPrimaryPhone] = useState("");
+  const [password, setPassword] = useState("webintax@2026");
+  const [assignedManagerId, setAssignedManagerId] = useState("");
   const [city, setCity] = useState("");
   const [state, setState] = useState("");
+  const [pincode, setPincode] = useState("");
+  const [registeredAddress, setRegisteredAddress] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [successBanner, setSuccessBanner] = useState<string | null>(null);
 
   const fetchClients = async () => {
     setLoading(true);
@@ -62,6 +71,29 @@ export default function AdminClientsPage() {
     }
   };
 
+  // Auto-open modal if URL query has ?action=new
+  useEffect(() => {
+    if (searchParams.get("action") === "new") {
+      setIsModalOpen(true);
+    }
+  }, [searchParams]);
+
+  // Load staff/managers for assignment
+  useEffect(() => {
+    async function loadManagers() {
+      try {
+        const res = await fetch("/api/admin/staff");
+        const data = await res.json();
+        if (data.success && data.staff) {
+          setManagersList(data.staff);
+        }
+      } catch (err) {
+        console.error("Error loading staff managers:", err);
+      }
+    }
+    loadManagers();
+  }, []);
+
   useEffect(() => {
     fetchClients();
   }, [page, statusFilter]);
@@ -69,6 +101,8 @@ export default function AdminClientsPage() {
   const handleCreateClient = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setErrorMsg(null);
+
     try {
       const res = await fetch("/api/admin/clients", {
         method: "POST",
@@ -82,24 +116,44 @@ export default function AdminClientsPage() {
           primary_contact_name: primaryName,
           primary_contact_email: primaryEmail,
           primary_contact_phone: primaryPhone,
+          password,
+          assigned_manager_id: assignedManagerId || null,
           city,
           state,
+          pincode,
+          registered_address: registeredAddress,
         }),
       });
 
-      if (res.ok) {
+      const data = await res.json();
+
+      if (res.ok && data.success) {
         setIsModalOpen(false);
+        setSuccessBanner(
+          `Client "${legalName}" onboarded! Portal login enabled: ${primaryEmail} (Password: ${password})`
+        );
+        setTimeout(() => setSuccessBanner(null), 8000);
+
         setLegalName("");
         setTradeName("");
         setPrimaryName("");
         setPrimaryEmail("");
         setPrimaryPhone("");
+        setPassword("webintax@2026");
         setPan("");
         setGstin("");
+        setCity("");
+        setState("");
+        setPincode("");
+        setRegisteredAddress("");
+        setAssignedManagerId("");
         fetchClients();
+      } else {
+        setErrorMsg(data.error || "Failed to create client.");
       }
     } catch (err) {
       console.error("Error creating client:", err);
+      setErrorMsg("An unexpected network error occurred.");
     } finally {
       setIsSubmitting(false);
     }
@@ -272,12 +326,31 @@ export default function AdminClientsPage() {
         </div>
       </div>
 
+      {/* Success Notification Banner */}
+      {successBanner && (
+        <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center justify-between shadow-xs animate-in fade-in slide-in-from-top-2">
+          <div className="flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>{successBanner}</span>
+          </div>
+          <button
+            onClick={() => setSuccessBanner(null)}
+            className="text-xs text-emerald-700 hover:text-emerald-950 font-bold ml-2"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
       {/* Onboard Modal */}
       {isModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-              <h3 className="text-base font-extrabold text-navy-950">Onboard New Client</h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-xs overflow-y-auto">
+          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden animate-in fade-in zoom-in-95 duration-150 my-8">
+            <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
+              <div>
+                <h3 className="text-base font-extrabold text-navy-950">Onboard New Client</h3>
+                <p className="text-[11px] text-slate-500">Create client profile & auto-provision client vault login</p>
+              </div>
               <button
                 onClick={() => setIsModalOpen(false)}
                 className="p-1.5 rounded-lg text-slate-400 hover:text-navy-950 transition-colors"
@@ -285,16 +358,24 @@ export default function AdminClientsPage() {
                 ✕
               </button>
             </div>
-            <form onSubmit={handleCreateClient} className="p-6 space-y-3.5">
+
+            {errorMsg && (
+              <div className="mx-6 mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
+                <span>{errorMsg}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleCreateClient} className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
               <div>
-                <label className="block text-xs font-bold text-navy-950 mb-1">Legal Name *</label>
+                <label className="block text-xs font-bold text-navy-950 mb-1">Legal Entity Name *</label>
                 <input
                   type="text"
                   value={legalName}
                   onChange={(e) => setLegalName(e.target.value)}
                   required
                   placeholder="e.g. Acme Innovations Pvt Ltd"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-navy-950"
                 />
               </div>
 
@@ -314,7 +395,7 @@ export default function AdminClientsPage() {
                   <select
                     value={constitution}
                     onChange={(e) => setConstitution(e.target.value)}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium font-bold"
                   >
                     <option value="Private Limited Company">Private Limited Company</option>
                     <option value="LLP">LLP</option>
@@ -327,7 +408,7 @@ export default function AdminClientsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-navy-950 mb-1">PAN (Optional)</label>
+                  <label className="block text-xs font-bold text-navy-950 mb-1">PAN Number</label>
                   <input
                     type="text"
                     maxLength={10}
@@ -338,13 +419,13 @@ export default function AdminClientsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-navy-950 mb-1">GSTIN (Optional)</label>
+                  <label className="block text-xs font-bold text-navy-950 mb-1">GSTIN</label>
                   <input
                     type="text"
                     maxLength={15}
                     value={gstin}
                     onChange={(e) => setGstin(e.target.value.toUpperCase())}
-                    placeholder="27ABCDE1234F1Z5"
+                    placeholder="33ABCDE1234F1Z5"
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono"
                   />
                 </div>
@@ -352,7 +433,7 @@ export default function AdminClientsPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold text-navy-950 mb-1">Contact Name *</label>
+                  <label className="block text-xs font-bold text-navy-950 mb-1">Contact Person Name *</label>
                   <input
                     type="text"
                     value={primaryName}
@@ -376,7 +457,7 @@ export default function AdminClientsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-navy-950 mb-1">Contact Email *</label>
+                <label className="block text-xs font-bold text-navy-950 mb-1">Corporate / Contact Email *</label>
                 <input
                   type="email"
                   value={primaryEmail}
@@ -387,20 +468,101 @@ export default function AdminClientsPage() {
                 />
               </div>
 
+              {/* Portal Login Credentials Section */}
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-navy-950">
+                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Client Portal Access Password</span>
+                  </div>
+                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                    Instant Login
+                  </span>
+                </div>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                    <Lock className="w-3.5 h-3.5" />
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono font-bold text-navy-950"
+                  />
+                </div>
+                <p className="text-[10px] text-slate-500">
+                  Client can immediately sign in at <strong>/login</strong> with their email & this password.
+                </p>
+              </div>
+
+              {/* Assigned Partner Dropdown */}
+              <div>
+                <label className="block text-xs font-bold text-navy-950 mb-1">
+                  Assigned Partner / Consultant
+                </label>
+                <select
+                  value={assignedManagerId}
+                  onChange={(e) => setAssignedManagerId(e.target.value)}
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                >
+                  <option value="">Select Partner (e.g. Yusuf, Praveen, Aaqib)</option>
+                  {managersList.map((m: any) => (
+                    <option key={m.id} value={m.id}>
+                      {m.name || m.fullName} ({m.designation || m.role})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-navy-950 mb-1">City</label>
+                  <input
+                    type="text"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="Chennai"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-navy-950 mb-1">State</label>
+                  <input
+                    type="text"
+                    value={state}
+                    onChange={(e) => setState(e.target.value)}
+                    placeholder="Tamil Nadu"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-navy-950 mb-1">Pincode</label>
+                  <input
+                    type="text"
+                    maxLength={6}
+                    value={pincode}
+                    onChange={(e) => setPincode(e.target.value)}
+                    placeholder="600001"
+                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono"
+                  />
+                </div>
+              </div>
+
               <div className="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+                  className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2 rounded-xl bg-brand-red-600 hover:bg-brand-red-700 text-white text-xs font-bold shadow-md"
+                  className="px-5 py-2.5 rounded-xl bg-brand-red-600 hover:bg-brand-red-700 text-white text-xs font-bold shadow-md cursor-pointer disabled:opacity-50"
                 >
-                  {isSubmitting ? "Saving..." : "Save Client"}
+                  {isSubmitting ? "Onboarding Client..." : "Onboard & Provision Portal"}
                 </button>
               </div>
             </form>

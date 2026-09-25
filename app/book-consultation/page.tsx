@@ -75,13 +75,13 @@ export default function BookConsultationPage() {
         {/* Header */}
         <div className="py-10 text-center max-w-3xl mx-auto space-y-4">
           <Badge variant="navy" size="md">
-            Direct Chartered Accountant Access
+            Direct Advisory Access
           </Badge>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy-950 tracking-tight">
             Schedule a Free 1-on-1 Advisory Session
           </h1>
           <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
-            Select your consultation mode, pick your preferred timing, and discuss your tax, incorporation, or regulatory queries directly with our practicing CAs.
+            Select your consultation mode, pick your preferred timing, and discuss your tax, incorporation, or regulatory queries directly with our tax and business consultants.
           </p>
         </div>
 
@@ -93,8 +93,8 @@ export default function BookConsultationPage() {
                 <CheckCircle2 className="w-8 h-8" />
               </div>
               <h2 className="text-2xl font-bold text-navy-950">Consultation Scheduled!</h2>
-              <p className="text-sm text-charcoal-600 max-w-md mx-auto leading-relaxed">
-                Your consultation request has been assigned to a Senior Chartered Accountant. We will reach out to you at <strong>{formData.phone}</strong> via <strong>{consultationMode.toUpperCase()}</strong> during your selected slot.
+              <p className="text-sm text-charcoal-600 max-w-md mx-auto">
+                Your consultation request has been assigned to a Senior Consultant. We will reach out to you at <strong>{formData.phone}</strong> via <strong>{consultationMode.toUpperCase()}</strong> during your selected slot.
               </p>
               <div className="pt-4">
                 <Button
@@ -236,7 +236,7 @@ export default function BookConsultationPage() {
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-charcoal-800">
-                    Brief Notes / Background for the CA (Optional)
+                    Brief Notes / Background for the Consultant (Optional)
                   </label>
                   <textarea
                     rows={3}
@@ -258,7 +258,7 @@ export default function BookConsultationPage() {
                   isLoading={isSubmitting}
                 >
                   <Calendar className="w-5 h-5 mr-2" />
-                  Confirm Free CA Consultation Booking
+                  Confirm Consultation Booking
                 </Button>
 
                 <div className="flex items-center justify-center gap-2 text-xs text-slate-500">

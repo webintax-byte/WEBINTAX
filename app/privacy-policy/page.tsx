@@ -66,7 +66,7 @@ export default function PrivacyPolicyPage() {
                 <li>Computation and filing of Income Tax Returns with the Central Board of Direct Taxes (CBDT).</li>
                 <li>Filing of monthly and annual GST returns with the Goods and Services Tax Network (GSTN).</li>
                 <li>Submission of corporate charter applications and annual RoC filings with the Ministry of Corporate Affairs (MCA).</li>
-                <li>Drafting legal responses to regulatory scrutiny notices under the supervision of practicing Chartered Accountants and Company Secretaries.</li>
+                <li>Drafting legal responses to regulatory scrutiny notices under the supervision of qualified tax and compliance consultants.</li>
               </ul>
               <p className="font-semibold text-navy-950 pt-1">
                 We strictly never sell, license, rent, or trade your personal or financial data to third-party marketing brokers or credit lead aggregators.

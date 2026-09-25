@@ -36,7 +36,7 @@ export function FAQSection() {
             Frequently Asked Questions
           </h2>
           <p className="text-base text-charcoal-600">
-            Clear, transparent answers on compliance rules, CA verification, filing timelines, and data security.
+            Clear, transparent answers on compliance rules, verification procedures, filing timelines, and data security.
           </p>
         </div>
 
@@ -80,7 +80,7 @@ export function FAQSection() {
             <div>
               <h4 className="text-sm font-bold text-navy-950">Have a specific or complex query?</h4>
               <p className="text-xs text-charcoal-600">
-                Our Chartered Accountants are available for free one-on-one advisory sessions.
+                Our Tax Consultants are available for one-on-one advisory sessions.
               </p>
             </div>
           </div>
@@ -88,7 +88,7 @@ export function FAQSection() {
           <Link href="/contact">
             <Button variant="primary-red" size="md" className="shrink-0">
               <PhoneCall className="w-4 h-4 mr-2" />
-              Speak to a Senior CA
+              Speak to a Senior Consultant
             </Button>
           </Link>
         </div>

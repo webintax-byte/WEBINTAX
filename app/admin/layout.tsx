@@ -26,6 +26,7 @@ import {
   X,
   ShieldAlert,
   Search,
+  ArrowLeft,
 } from "lucide-react";
 import { QuickActionsModal } from "@/components/admin/quick-actions-modal";
 import { WebintaxLogo } from "@/components/ui/webintax-logo";
@@ -182,6 +183,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   });
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
 
+  const [adminUser, setAdminUser] = useState<any>(null);
+
   // Global Keyboard Shortcut: Cmd+K / Ctrl+K
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -194,9 +197,33 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
+  // Fetch actual authenticated staff user profile
+  useEffect(() => {
+    if (pathname.startsWith("/admin/login")) return;
+    async function loadAdminUser() {
+      try {
+        const res = await fetch("/api/auth/me");
+        if (res.ok) {
+          const data = await res.json();
+          if (data.authenticated && data.user) {
+            setAdminUser(data.user);
+          }
+        }
+      } catch (err) {
+        console.error("Error loading admin profile:", err);
+      }
+    }
+    loadAdminUser();
+  }, [pathname]);
+
   const toggleSubMenu = (name: string) => {
     setOpenSubMenus((prev) => ({ ...prev, [name]: !prev[name] }));
   };
+
+  // Full-screen standalone view for staff login terminal (no admin headers or sidebars)
+  if (pathname.startsWith("/admin/login")) {
+    return <main className="min-h-screen w-full bg-navy-950">{children}</main>;
+  }
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col font-sans">
@@ -211,6 +238,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           </button>
 
           <WebintaxLogo size="sm" variant="light" href="/admin/dashboard" />
+
+          <Link
+            href="/"
+            className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-navy-900 border border-navy-800 transition-colors"
+            title="Go back to Public Website"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-slate-400" />
+            <span>Website</span>
+          </Link>
 
           <span className="hidden lg:inline-flex items-center gap-1.5 text-[10px] font-bold px-2 py-0.5 rounded bg-brand-red-950 text-brand-red-400 border border-brand-red-800 uppercase">
             <ShieldAlert className="w-3 h-3" />
@@ -259,14 +295,48 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <span>Quick Action</span>
           </button>
 
-          <div className="hidden sm:block text-right text-xs">
-            <div className="font-bold text-white">Yusuf Ahmed A</div>
-            <div className="text-[10px] text-slate-400">Auditor | Co - Partner</div>
-          </div>
+          {adminUser ? (
+            (() => {
+              const name = adminUser.fullName || adminUser.full_name || adminUser.email || "Staff Member";
+              const designation = adminUser.designation || adminUser.role || "Consultant";
+              const email = adminUser.email || "";
+              const initials = name
+                .split(" ")
+                .filter(Boolean)
+                .map((w: string) => w[0])
+                .slice(0, 2)
+                .join("")
+                .toUpperCase() || "ST";
 
-          <div className="w-8 h-8 rounded-full bg-brand-red-600 border border-brand-red-500 flex items-center justify-center font-bold text-white text-xs shadow-xs">
-            YA
-          </div>
+              return (
+                <div className="flex items-center gap-2.5">
+                  <div className="hidden sm:block text-right text-xs">
+                    <div className="font-bold text-white leading-tight">{name}</div>
+                    <div className="text-[10px] text-slate-400 leading-tight">
+                      {designation}
+                      {email && (
+                        <span className="text-slate-500 font-mono ml-1 hidden lg:inline">
+                          • {email}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  <div
+                    className="w-8 h-8 rounded-full bg-brand-red-600 border border-brand-red-500 flex items-center justify-center font-bold text-white text-xs shadow-xs uppercase select-none cursor-default"
+                    title={`Logged in as ${name} (${email})`}
+                  >
+                    {initials}
+                  </div>
+                </div>
+              );
+            })()
+          ) : (
+            <div className="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span className="font-medium text-slate-300">Staff Portal</span>
+            </div>
+          )}
 
           <form action="/api/auth/logout" method="POST">
             <button
@@ -381,6 +451,14 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               </nav>
             </div>
           ))}
+
+          <Link
+            href="/"
+            className="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:text-navy-950 hover:bg-slate-50 transition-colors border border-dashed border-slate-200"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-slate-400" />
+            <span>Back to Public Website</span>
+          </Link>
 
           {/* Practice Trust Badge */}
           <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">

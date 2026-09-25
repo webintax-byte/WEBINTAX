@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import {
-  Building2,
-  FileCheck2,
   Mail,
   Phone,
   MapPin,
@@ -124,10 +122,10 @@ export default function ClientProfilePage() {
             Verified Statutory Corporate Entity Profile
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            {profile?.legal_name || "TechCorp Solutions LLP"}
+            {profile?.legal_name || "Corporate Client Entity"}
           </h1>
           <p className="text-slate-300 text-sm mt-1 max-w-2xl">
-            Constitution: <span className="text-white font-medium">{profile?.constitution || "Limited Liability Partnership"}</span> • Industry: <span className="text-white font-medium">{profile?.industry || "Technology & Cloud Consulting"}</span>
+            Constitution: <span className="text-white font-medium">{profile?.constitution || "Not Specified"}</span> • Industry: <span className="text-white font-medium">{profile?.industry || "Commercial Enterprise"}</span>
           </p>
         </div>
 
@@ -315,12 +313,12 @@ export default function ClientProfilePage() {
         </div>
       </div>
 
-      {/* CA Advisory Team & Lock Notice */}
+      {/* Advisory Team & Lock Notice */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6">
           <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base mb-4 flex items-center gap-2">
             <Briefcase className="w-5 h-5 text-indigo-600" />
-            Assigned CA Practice Team
+            Assigned Advisory Team
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
@@ -329,7 +327,7 @@ export default function ClientProfilePage() {
               </span>
               <h4 className="font-bold text-slate-900 dark:text-slate-100 mt-1">Yusuf Ahmed A</h4>
               <p className="text-xs text-slate-500 mt-0.5">Auditor | Co - Partner</p>
-              <p className="text-xs text-slate-400 mt-2">Yusufahmed@webintax.com • +91 89036 23148</p>
+              <p className="text-xs text-slate-400 mt-2">Yusufahmed@webintax.com • +91 9345 632001</p>
             </div>
 
             <div className="p-4 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
@@ -350,7 +348,7 @@ export default function ClientProfilePage() {
               Statutory PAN & GSTIN Lock
             </div>
             <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
-              PAN and GSTIN are statutory identifiers linked to government tax portals (TRACES, GSTN, MCA21). Any legal entity change requires verified document submission through your CA partner.
+              PAN and GSTIN are statutory identifiers linked to government tax portals (TRACES, GSTN, MCA21). Any legal entity change requires verified document submission through your advisory consultant.
             </p>
           </div>
 

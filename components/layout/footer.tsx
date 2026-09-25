@@ -2,7 +2,6 @@ import React from "react";
 import Link from "next/link";
 import { ShieldCheck, Phone, Mail, MapPin, Lock, CheckCircle2 } from "lucide-react";
 import WebintaxLogo from "@/components/ui/webintax-logo";
-import { WEBINTAX_OFFICIAL } from "@/lib/constants/practice-info";
 
 export function Footer() {
   return (
@@ -26,8 +25,8 @@ export function Footer() {
                 <CheckCircle2 className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-semibold text-white">Auditor & Co-Partner Led</h4>
-                <p className="text-xs text-slate-400">Directly audited by Yusuf, Praveen & Aaqib CMA</p>
+                <h4 className="text-sm font-semibold text-white">Partner &amp; Consultant Led</h4>
+                <p className="text-xs text-slate-400">Guided by Co-Partners &amp; Advisory Team</p>
               </div>
             </div>
 
@@ -47,7 +46,11 @@ export function Footer() {
               </div>
               <div>
                 <h4 className="text-sm font-semibold text-white">Direct Partner Helpline</h4>
-                <p className="text-xs text-slate-400">+91 9087 632001 / +91 89036 23148</p>
+                <p className="text-xs text-slate-400">
+                  <a href="tel:+919087632001" className="hover:text-white transition-colors">+91 9087 632001</a>
+                  {" / "}
+                  <a href="tel:+919345632001" className="hover:text-white transition-colors">+91 9345 632001</a>
+                </p>
               </div>
             </div>
           </div>
@@ -68,9 +71,15 @@ export function Footer() {
             <div className="pt-2 space-y-2.5 text-xs text-slate-300">
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-brand-green-400 shrink-0" />
-                <a href="tel:+919087632001" className="hover:text-white font-semibold">
-                  +91 9087 632001 (Main Helpline)
-                </a>
+                <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                  <a href="tel:+919087632001" className="hover:text-white font-semibold">
+                    +91 9087 632001 (Primary)
+                  </a>
+                  <span className="hidden sm:inline text-slate-500">•</span>
+                  <a href="tel:+919345632001" className="hover:text-white font-semibold">
+                    +91 9345 632001 (Secondary)
+                  </a>
+                </div>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-brand-red-400 shrink-0" />
@@ -157,7 +166,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/services#srv_itr_filing" className="hover:text-brand-red-400 transition-colors">
-                  CA-Assisted ITR Filing
+                  Expert ITR Filing
                 </Link>
               </li>
               <li>
@@ -235,7 +244,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/book-consultation" className="hover:text-brand-red-400 transition-colors">
-                  Book CA Consultation
+                  Book Tax Consultation
                 </Link>
               </li>
               <li>
@@ -245,12 +254,12 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/admin/login" className="hover:text-brand-red-400 transition-colors">
-                  CA Staff & Admin Login
+                  Staff &amp; Admin Login
                 </Link>
               </li>
               <li>
                 <Link href="/team" className="hover:text-brand-red-400 transition-colors">
-                  Our CA & CS Partners
+                  Our Advisory Team &amp; Partners
                 </Link>
               </li>
               <li>
@@ -270,7 +279,7 @@ export function Footer() {
         {/* Legal Disclaimer */}
         <div className="mt-12 pt-6 border-t border-navy-900 text-[11px] text-slate-400 leading-relaxed space-y-2">
           <p>
-            <strong>Regulatory Disclaimer:</strong> WEBINTAX is an online financial, legal, and tax consultancy technology platform. Professional Chartered Accountancy, Company Secretarial, and Legal services are delivered through independently registered and licensed professionals enrolled with The Institute of Chartered Accountants of India (ICAI), The Institute of Company Secretaries of India (ICSI), and the Bar Council of India.
+            <strong>Regulatory Disclaimer:</strong> WEBINTAX is a professional tax and business consultancy platform assisting individuals, startups, and enterprises with income tax returns, GST compliance, company registration, payroll, accounting support, and corporate documentation.
           </p>
         </div>
 

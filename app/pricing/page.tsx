@@ -28,8 +28,8 @@ export default function PricingPage() {
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-navy-950 tracking-tight">
             Transparent Pricing. Zero Hidden Charges.
           </h1>
-          <p className="text-sm sm:text-base text-charcoal-600 leading-relaxed">
-            We clearly separate our fixed professional Chartered Accountant advisory charges from statutory government stamp duty, MCA challans, and GST portal fees.
+          <p className="text-base text-charcoal-600 leading-relaxed">
+            We clearly separate our fixed professional consultancy charges from statutory government stamp duty, MCA challans, and GST portal fees.
           </p>
         </div>
 

@@ -11,9 +11,7 @@ import {
   RefreshCw,
   Sparkles,
   PhoneCall,
-  FileText,
   AlertCircle,
-  HelpCircle,
   Info,
 } from "lucide-react";
 
@@ -84,7 +82,7 @@ export default function ClientMessagesPage() {
           ...prev,
           data.message || {
             id: `msg-${Date.now()}`,
-            sender: "You (TechCorp Solutions LLP)",
+            sender: "You (Client)",
             senderRole: "CLIENT",
             is_client: true,
             subject: newSubject.trim() || "Client Direct Inquiry",
@@ -94,7 +92,7 @@ export default function ClientMessagesPage() {
         ]);
         setNewMessage("");
         setNewSubject("");
-        setSuccessToast("Message sent to your assigned CA Partner!");
+        setSuccessToast("Message sent to your assigned advisory team!");
         setTimeout(() => setSuccessToast(""), 4000);
       } else {
         setErrorMessage(data.error || "Failed to send message.");
@@ -131,9 +129,9 @@ export default function ClientMessagesPage() {
         <div className="relative z-10">
           <div className="flex items-center gap-2 text-emerald-400 font-semibold text-xs tracking-wider uppercase mb-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            Direct Chartered Accountant Communication Thread
+            Direct Advisory Communication Thread
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">CA Advisory Messages</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">Advisory Messages</h1>
           <p className="text-slate-300 text-sm mt-1 max-w-2xl">
             Secure, end-to-end recorded communication channel with your assigned Senior Tax Partner & compliance associates.
           </p>
@@ -149,7 +147,7 @@ export default function ClientMessagesPage() {
             Sync Messages
           </button>
           <a
-            href="https://wa.me/919087632001?text=Hello%20WEBINTAX%20Team%2C%20I%20need%20urgent%20CA%20assistance%20for%20TechCorp%20Solutions."
+            href="https://wa.me/919087632001?text=Hello%20WEBINTAX%20Team%2C%20I%20need%20urgent%20assistance%20for%20my%20entity."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-medium text-sm transition-all shadow-md hover:shadow-emerald-900/30"
@@ -169,7 +167,7 @@ export default function ClientMessagesPage() {
           <div className="flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-semibold text-slate-900 dark:text-slate-100 text-base">
-                Assigned Partner: Yusuf Ahmed A (Auditor | Co - Partner)
+                Assigned Partner: Yusuf Ahmed A (Tax Consultant | Co - Partner)
               </h3>
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -177,8 +175,8 @@ export default function ClientMessagesPage() {
               </span>
             </div>
             <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
-              Auditor & Co-Partner at WEBINTAX. Direct Line:{" "}
-              <strong className="text-slate-900 dark:text-slate-100">+91 89036 23148</strong> • Email:{" "}
+              Tax Consultant & Co-Partner at WEBINTAX. Direct Line:{" "}
+              <strong className="text-slate-900 dark:text-slate-100">+91 9345 632001</strong> • Email:{" "}
               <strong className="text-slate-900 dark:text-slate-100">Yusufahmed@webintax.com</strong> (09:00 AM – 07:30 PM IST).
             </p>
           </div>
@@ -189,7 +187,7 @@ export default function ClientMessagesPage() {
           <div>
             <h4 className="font-medium text-slate-900 dark:text-slate-100 text-sm">Privileged & Confidential</h4>
             <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              All correspondences on this portal are protected by ICAI ethical codes and client confidentiality mandates.
+              All correspondences on this portal are protected by professional non-disclosure and client confidentiality mandates.
             </p>
           </div>
         </div>
@@ -257,7 +255,7 @@ export default function ClientMessagesPage() {
                 >
                   <div className="flex items-center gap-2 mb-1.5 px-1">
                     <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
-                      {isClientMsg ? "You (TechCorp Solutions)" : msg.sender || "CA Advisory Team"}
+                      {isClientMsg ? "You (Client)" : msg.sender || "Advisory Team"}
                     </span>
                     <span
                       className={`text-[10px] px-2 py-0.5 rounded-full font-medium ${
@@ -266,7 +264,7 @@ export default function ClientMessagesPage() {
                           : "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300"
                       }`}
                     >
-                      {isClientMsg ? "CLIENT" : "VERIFIED CA PARTNER"}
+                      {isClientMsg ? "CLIENT" : "VERIFIED PARTNER"}
                     </span>
                     <span className="text-[11px] text-slate-400 flex items-center gap-1">
                       <Clock className="w-3 h-3" />
@@ -356,7 +354,7 @@ export default function ClientMessagesPage() {
             <div className="sm:col-span-3 flex items-center gap-3">
               <textarea
                 rows={2}
-                placeholder="Type your statutory query, notice question, or request for your CA partner..."
+                placeholder="Type your statutory query, notice question, or request for your advisor..."
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 onKeyDown={(e) => {
@@ -384,7 +382,7 @@ export default function ClientMessagesPage() {
             </div>
           </div>
           <p className="text-[11px] text-slate-400">
-            Press <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">Enter</kbd> to send, or <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">Shift + Enter</kbd> for a new line. Internal CA audit notes are strictly isolated and not shared.
+            Press <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">Enter</kbd> to send, or <kbd className="px-1.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded border border-slate-300 dark:border-slate-700">Shift + Enter</kbd> for a new line. Internal advisory notes are strictly isolated and not shared.
           </p>
         </form>
       </div>

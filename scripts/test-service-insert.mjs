@@ -36,7 +36,7 @@ async function testInsert() {
       ],
       process_steps: [
         { step: 1, title: "Online Application", description: "Fill form" },
-        { step: 2, title: "CA Review", description: "Verification" }
+        { step: 2, title: "Specialist Review", description: "Verification" }
       ],
       faqs: [
         { question: "Is physical visit required?", answer: "No, 100% online." }

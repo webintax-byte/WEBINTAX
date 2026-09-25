@@ -1,6 +1,6 @@
-# WEBINTAX — Digital Tax, CA & Corporate Compliance Platform
+# WEBINTAX — Digital Tax & Business Consultancy Platform
 
-WEBINTAX is a Next.js platform designed for Chartered Accountants, corporate compliance advisors, and enterprise retainers in India. It unifies corporate advisory, statutory tax audits, MCA compliance, GST filings, Cloudflare R2 encrypted document storage, multi-tenant client portals, automated billing, and audit logs into a high-security ecosystem.
+WEBINTAX is a Next.js platform designed for tax consultants, business advisory teams, and corporate clients in India. It unifies corporate advisory, GST compliance, MCA business filings, Cloudflare R2 encrypted document storage, multi-tenant client portals, automated billing, and audit logs into a high-security ecosystem.
 
 ---
 

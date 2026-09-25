@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auditService, AuditAction } from "@/lib/services/audit.service";
-import { permissionsService, UserRole } from "@/lib/services/permissions.service";
+import { UserRole } from "@/lib/services/permissions.service";
+import { getCurrentUserProfile } from "@/lib/auth/auth-service";
 
 export const dynamic = "force-dynamic";
 
@@ -20,10 +21,20 @@ export async function GET(req: NextRequest) {
     const endDate = searchParams.get("endDate") || undefined;
     const limit = searchParams.get("limit") ? parseInt(searchParams.get("limit")!, 10) : 100;
     const offset = searchParams.get("offset") ? parseInt(searchParams.get("offset")!, 10) : 0;
-    const requesterRole = searchParams.get("role") || "SUPER_ADMIN";
+    const userProfile = await getCurrentUserProfile();
+    const effectiveRole =
+      userProfile?.role ||
+      (process.env.NODE_ENV !== "production" ? (searchParams.get("role") as UserRole || "SUPER_ADMIN") : null);
+
+    if (!effectiveRole || (effectiveRole !== "SUPER_ADMIN" && effectiveRole !== "ADMIN")) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden: Super Admin or Admin authorization required to view audit logs." },
+        { status: 403 }
+      );
+    }
 
     const result = await auditService.getAuditLogs({
-      requesterRole,
+      requesterRole: effectiveRole,
       action,
       entityName,
       userEmail,

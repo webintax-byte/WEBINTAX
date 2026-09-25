@@ -14,7 +14,7 @@ export interface FileValidationResult {
   sanitizedFileName?: string;
 }
 
-export const MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024; // 25 MB
+export const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB
 
 // Dangerous executable and script extensions that must ALWAYS be rejected
 export const BLOCKED_EXTENSIONS = new Set([
@@ -31,6 +31,7 @@ export const ALLOWED_MIME_EXTENSIONS_MAP: Record<string, string[]> = {
   // Images
   "image/jpeg": ["jpg", "jpeg"],
   "image/png": ["png"],
+  "image/webp": ["webp"],
   // Microsoft Word
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ["docx"],
   "application/msword": ["doc"],
@@ -67,11 +68,11 @@ export class FileSecurityValidator {
       return { valid: false, error: "File size must be greater than 0 bytes." };
     }
 
-    // 2. File Size Enforcement (Max 25MB)
+    // 2. File Size Enforcement (Max 50MB)
     if (fileSizeBytes > MAX_FILE_SIZE_BYTES) {
       return {
         valid: false,
-        error: `File size (${(fileSizeBytes / (1024 * 1024)).toFixed(2)} MB) exceeds statutory vault limit of 25 MB.`,
+        error: `File size (${(fileSizeBytes / (1024 * 1024)).toFixed(2)} MB) exceeds statutory vault limit of 50 MB.`,
       };
     }
 

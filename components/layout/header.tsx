@@ -160,7 +160,7 @@ export function Header() {
                     <div className="col-span-4 mt-2 pt-4 border-t border-slate-100 flex items-center justify-between bg-slate-50/80 -mx-6 -mb-6 p-4 px-6 rounded-b-2xl">
                       <div className="flex items-center gap-2 text-xs text-charcoal-600">
                         <ShieldCheck className="w-4 h-4 text-brand-green-600" />
-                        <span>All advisory delivered by certified Chartered Accountants & Company Secretaries.</span>
+                        <span>Professional tax consultancy, GST compliance, and corporate business support.</span>
                       </div>
                       <Link
                         href="/services"
@@ -248,7 +248,7 @@ export function Header() {
             </a>
             <Link href="/book-consultation">
               <Button variant="primary-red" size="sm">
-                Book CA
+                Consult
               </Button>
             </Link>
             <button

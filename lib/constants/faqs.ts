@@ -10,13 +10,13 @@ export const FAQ_DATA: FAQItem[] = [
     id: "faq_1",
     category: "general",
     question: "How does WEBINTAX differ from generic automated tax filing sites?",
-    answer: "Unlike automated bot platforms that merely pass raw inputs through software scripts, WEBINTAX combines modern cloud automation with dedicated Chartered Accountants (CAs) and Company Secretaries (CSs). Every single return, audit, and MCA filing is manually verified and signed off by a qualified professional with zero risk of inadvertent omissions."
+    answer: "Unlike automated bot platforms that merely pass raw inputs through software scripts, WEBINTAX combines modern cloud automation with dedicated tax consultants and compliance specialists. Every single return, computation, and MCA filing is carefully verified with zero risk of inadvertent omissions."
   },
   {
     id: "faq_2",
     category: "tax_gst",
     question: "Should I choose the New Tax Regime or the Old Tax Regime for my ITR?",
-    answer: "The New Tax Regime offers lower slab rates without exemptions, while the Old Tax Regime allows extensive deductions (Section 80C, 80D, HRA, home loan interest u/s 24). WEBINTAX provides a proprietary dual-regime comparison algorithm and CA review that simulates both computations and recommends the choice that maximizes your net take-home savings."
+    answer: "The New Tax Regime offers lower slab rates without exemptions, while the Old Tax Regime allows extensive deductions (Section 80C, 80D, HRA, home loan interest u/s 24). WEBINTAX provides a proprietary dual-regime comparison algorithm and consultant review that simulates both computations and recommends the choice that maximizes your net take-home savings."
   },
   {
     id: "faq_3",
@@ -34,7 +34,7 @@ export const FAQ_DATA: FAQItem[] = [
     id: "faq_5",
     category: "business_setup",
     question: "What is the INC-20A Commencement of Business certificate?",
-    answer: "Within 180 days of company incorporation, the directors must deposit the subscribed share capital into the company's bank account and file Form INC-20A with the RoC, verified by a practicing CA/CS. Failure to file attracts heavy director penalties and prevents the company from commencing business or exercising borrowing powers."
+    answer: "Within 180 days of company incorporation, the directors must deposit the subscribed share capital into the company's bank account and file Form INC-20A with the RoC, verified per statutory requirements. Failure to file attracts heavy director penalties and prevents the company from commencing business or exercising borrowing powers."
   },
   {
     id: "faq_6",

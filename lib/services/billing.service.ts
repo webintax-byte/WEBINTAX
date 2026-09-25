@@ -1,4 +1,3 @@
-import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 
 export interface LineItemInput {
   description: string;

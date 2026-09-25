@@ -9,7 +9,7 @@ export function CTABanner() {
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900 border border-navy-800 text-xs font-semibold text-brand-green-400">
           <CheckCircle2 className="w-4 h-4 text-brand-green-500" />
-          <span>Transparent Pricing & Dedicated CA Verification</span>
+          <span>Transparent Pricing & Dedicated Advisory Verification</span>
         </div>
 
         <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-tight">
@@ -18,7 +18,7 @@ export function CTABanner() {
         </h2>
 
         <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Connect with our practicing Chartered Accountants and Company Secretaries today for prompt, compliant, and zero-penalty regulatory filings.
+          Connect with our experienced tax and business consultants today for prompt, compliant, and zero-penalty regulatory filings.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -55,7 +55,7 @@ export function CTABanner() {
           </div>
           <div className="flex items-center gap-1.5">
             <CheckCircle2 className="w-4 h-4 text-brand-green-400" />
-            <span>Qualified Chartered Accountants Network</span>
+            <span>Professional Tax &amp; Business Advisory Network</span>
           </div>
         </div>
       </div>

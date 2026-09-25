@@ -3,13 +3,7 @@
 import React, { useState } from "react";
 import {
   X,
-  Plus,
-  Building2,
-  Briefcase,
-  User,
-  Calendar,
   Sparkles,
-  CheckCircle2,
 } from "lucide-react";
 
 interface CreateTaskModalProps {
@@ -35,7 +29,7 @@ export function CreateTaskModal({
   const [serviceRequestId, setServiceRequestId] = useState("");
   const [selectedStaffId, setSelectedStaffId] = useState("");
   const [priority, setPriority] = useState<"LOW" | "MEDIUM" | "HIGH" | "URGENT">("MEDIUM");
-  const [status, setStatus] = useState<"TODO" | "IN_PROGRESS" | "WAITING" | "COMPLETED">("TODO");
+  const status = "TODO";
   const [dueDate, setDueDate] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isGeneratingPipeline, setIsGeneratingPipeline] = useState(false);
@@ -125,7 +119,7 @@ export function CreateTaskModal({
       <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-slate-200">
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
           <div>
-            <h2 className="text-lg font-black text-navy-950">Create CA Work Task</h2>
+            <h2 className="text-lg font-black text-navy-950">Create Staff Work Task</h2>
             <p className="text-xs text-slate-500">
               Assign filing milestone, compliance computation, or client advisory task.
             </p>

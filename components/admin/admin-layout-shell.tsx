@@ -17,9 +17,9 @@ export function AdminLayoutShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="flex items-center gap-4 text-xs">
-          <span className="text-slate-300">Logged in as: <strong>Admin / CA Lead</strong></span>
+          <span className="text-slate-300">Logged in as: <strong>Staff Administrator</strong></span>
           <div className="w-8 h-8 rounded-full bg-navy-800 border border-navy-700 flex items-center justify-center font-bold text-white">
-            CA
+            ST
           </div>
         </div>
       </header>
@@ -41,7 +41,7 @@ export function AdminLayoutShell({ children }: { children: React.ReactNode }) {
             </a>
             <a href="#" className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-slate-50 text-charcoal-700">
               <CheckSquare className="w-4 h-4 text-slate-500" />
-              <span>CA Task Workflow</span>
+              <span>Staff Task Workflow</span>
             </a>
             <a href="#" className="flex items-center gap-2.5 px-3 py-2 rounded-lg hover:bg-slate-50 text-charcoal-700">
               <FileText className="w-4 h-4 text-slate-500" />
