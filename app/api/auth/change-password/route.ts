@@ -31,8 +31,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Update password in Supabase Auth
-    const { error: updateError } = await supabase.auth.updateUser({
+    // Update password in Supabase Auth using Admin Client for 100% reliability
+    const { getAdminSupabaseClient } = await import("@/lib/supabase/admin");
+    const admin = getAdminSupabaseClient();
+    const { error: updateError } = await admin.auth.admin.updateUserById(authData.user.id, {
       password: newPassword,
     });
 
@@ -43,6 +45,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const isClient = authData.user.user_metadata?.role === "CLIENT";
+
     // Record audit event
     await auditService.logEvent({
       action: "PASSWORD_CHANGED",
@@ -51,7 +55,7 @@ export async function POST(req: NextRequest) {
       userId: authData.user.id,
       userEmail: authData.user.email,
       newValues: {
-        event: "STAFF_PASSWORD_UPDATED",
+        event: isClient ? "CLIENT_PASSWORD_UPDATED" : "STAFF_PASSWORD_UPDATED",
         timestamp: new Date().toISOString(),
       },
       req,

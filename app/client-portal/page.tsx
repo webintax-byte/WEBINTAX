@@ -243,72 +243,89 @@ export default function ClientPortalDashboardPage() {
 
         {/* Service Steppers List */}
         <div className="space-y-6">
-          {(data?.activeServices || []).map((service: any) => (
-            <div
-              key={service.id}
-              className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                  <h3 className="text-sm font-extrabold text-navy-950">
-                    {service.service?.name || "Statutory Service Application"}
-                  </h3>
-                  <div className="text-[11px] text-slate-500 font-medium mt-0.5">
-                    Target Completion: <span className="font-bold text-slate-700">{service.target_completion_date || "30 Sep 2026"}</span> • Priority: <span className="font-bold uppercase text-brand-red-600">{service.priority || "HIGH"}</span>
+          {(data?.activeServices || []).length > 0 ? (
+            data.activeServices.map((service: any) => (
+              <div
+                key={service.id}
+                className="p-5 rounded-2xl bg-slate-50/70 border border-slate-200 space-y-4"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-sm font-extrabold text-navy-950">
+                      {service.service?.name || "Statutory Service Application"}
+                    </h3>
+                    <div className="text-[11px] text-slate-500 font-medium mt-0.5">
+                      Target Completion: <span className="font-bold text-slate-700">{service.target_completion_date || "Current"}</span> • Priority: <span className="font-bold uppercase text-brand-red-600">{service.priority || "NORMAL"}</span>
+                    </div>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 self-start sm:self-auto">
+                    <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
+                    {service.pipeline?.stageName || "Application Processing"}
+                  </span>
+                </div>
+
+                {/* 5-Stage Stepper Component */}
+                <div className="pt-2">
+                  <div className="grid grid-cols-5 gap-2 text-center text-xs">
+                    {service.pipeline?.stages?.map((st: any, sIdx: number) => {
+                      const isCompleted = st.status === "completed";
+                      const isCurrent = st.status === "current";
+
+                      return (
+                        <div key={st.name} className="flex flex-col items-center space-y-1.5">
+                          {/* Circle Indicator */}
+                          <div
+                            className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs transition-colors ${
+                              isCompleted
+                                ? "bg-emerald-600 text-white shadow-2xs"
+                                : isCurrent
+                                ? "bg-navy-950 text-white ring-4 ring-blue-100 shadow-sm"
+                                : "bg-slate-200 text-slate-400"
+                            }`}
+                          >
+                            {isCompleted ? (
+                              <CheckCircle2 className="w-4 h-4" />
+                            ) : (
+                              <span>{sIdx + 1}</span>
+                            )}
+                          </div>
+
+                          {/* Stage Name */}
+                          <span
+                            className={`text-[10px] sm:text-[11px] leading-tight font-bold ${
+                              isCurrent
+                                ? "text-navy-950 font-black"
+                                : isCompleted
+                                ? "text-emerald-800"
+                                : "text-slate-400"
+                            }`}
+                          >
+                            {st.name}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
-
-                <span className="inline-flex items-center gap-1 text-xs font-black px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 self-start sm:self-auto">
-                  <span className="w-2 h-2 rounded-full bg-blue-600 animate-pulse" />
-                  {service.pipeline?.stageName || "Application Processing"}
-                </span>
               </div>
-
-              {/* 5-Stage Stepper Component */}
-              <div className="pt-2">
-                <div className="grid grid-cols-5 gap-2 text-center text-xs">
-                  {service.pipeline?.stages?.map((st: any, sIdx: number) => {
-                    const isCompleted = st.status === "completed";
-                    const isCurrent = st.status === "current";
-
-                    return (
-                      <div key={st.name} className="flex flex-col items-center space-y-1.5">
-                        {/* Circle Indicator */}
-                        <div
-                          className={`w-7 h-7 rounded-full flex items-center justify-center font-bold text-xs transition-colors ${
-                            isCompleted
-                              ? "bg-emerald-600 text-white shadow-2xs"
-                              : isCurrent
-                              ? "bg-navy-950 text-white ring-4 ring-blue-100 shadow-sm"
-                              : "bg-slate-200 text-slate-400"
-                          }`}
-                        >
-                          {isCompleted ? (
-                            <CheckCircle2 className="w-4 h-4" />
-                          ) : (
-                            <span>{sIdx + 1}</span>
-                          )}
-                        </div>
-
-                        {/* Stage Name */}
-                        <span
-                          className={`text-[10px] sm:text-[11px] leading-tight font-bold ${
-                            isCurrent
-                              ? "text-navy-950 font-black"
-                              : isCompleted
-                              ? "text-emerald-800"
-                              : "text-slate-400"
-                          }`}
-                        >
-                          {st.name}
-                        </span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
+            ))
+          ) : (
+            <div className="text-center py-8 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
+              <Briefcase className="w-8 h-8 text-slate-300 mx-auto mb-2" />
+              <p className="text-xs font-bold text-slate-700">No Active Service Applications</p>
+              <p className="text-[11px] text-slate-500 mt-1 max-w-sm mx-auto">
+                You do not have any active statutory filings in progress. Click below to browse and request compliance or advisory services.
+              </p>
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 mt-3 text-xs font-bold text-white bg-navy-950 hover:bg-slate-800 rounded-lg transition-colors"
+              >
+                <span>Browse Services</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -396,54 +413,62 @@ export default function ClientPortalDashboardPage() {
           </div>
 
           <div className="space-y-2.5">
-            {(data?.recentDocuments || []).slice(0, 4).map((doc: any) => (
-              <div
-                key={doc.id}
-                className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs"
-              >
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="p-2 rounded-lg bg-white border border-slate-200 shrink-0">
-                    <FileText className="w-4 h-4 text-blue-600" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-extrabold text-navy-950 truncate">{doc.title}</div>
-                    <div className="text-[10px] text-slate-400">
-                      {doc.category || "Entity KYC"} • {doc.status}
+            {(data?.recentDocuments || []).length > 0 ? (
+              (data.recentDocuments.slice(0, 4)).map((doc: any) => (
+                <div
+                  key={doc.id}
+                  className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3 text-xs"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="p-2 rounded-lg bg-white border border-slate-200 shrink-0">
+                      <FileText className="w-4 h-4 text-blue-600" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="font-extrabold text-navy-950 truncate">{doc.title}</div>
+                      <div className="text-[10px] text-slate-400">
+                        {doc.category || "Entity KYC"} • {doc.status}
+                      </div>
                     </div>
                   </div>
+
+                  <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      onClick={() => setPreviewDoc(doc)}
+                      className="p-1.5 rounded-lg text-slate-600 hover:text-navy-950 hover:bg-slate-200 transition-colors"
+                      title="Preview document"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                    </button>
+
+                    <button
+                      onClick={() => alert(`Downloading verified document: ${doc.title}`)}
+                      className="p-1.5 rounded-lg text-slate-600 hover:text-navy-950 hover:bg-slate-200 transition-colors"
+                      title="Download document"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                    </button>
+
+                    <button
+                      onClick={() => {
+                        setReplaceDoc(doc);
+                        setUploadTitle(doc.title);
+                        setIsUploadModalOpen(true);
+                      }}
+                      className="p-1.5 rounded-lg text-slate-600 hover:text-brand-red-600 hover:bg-slate-200 transition-colors"
+                      title="Replace document"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
-
-                <div className="flex items-center gap-1 shrink-0">
-                  <button
-                    onClick={() => setPreviewDoc(doc)}
-                    className="p-1.5 rounded-lg text-slate-600 hover:text-navy-950 hover:bg-slate-200 transition-colors"
-                    title="Preview document"
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                  </button>
-
-                  <button
-                    onClick={() => alert(`Downloading verified document: ${doc.title}`)}
-                    className="p-1.5 rounded-lg text-slate-600 hover:text-navy-950 hover:bg-slate-200 transition-colors"
-                    title="Download document"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                  </button>
-
-                  <button
-                    onClick={() => {
-                      setReplaceDoc(doc);
-                      setUploadTitle(doc.title);
-                      setIsUploadModalOpen(true);
-                    }}
-                    className="p-1.5 rounded-lg text-slate-600 hover:text-brand-red-600 hover:bg-slate-200 transition-colors"
-                    title="Replace document"
-                  >
-                    <RefreshCw className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+              ))
+            ) : (
+              <div className="text-center py-6 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
+                <FileText className="w-6 h-6 text-slate-300 mx-auto mb-1.5" />
+                <p className="text-xs font-bold text-slate-700">No Documents Uploaded Yet</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">Use the 'Upload Document' button to store files securely in your vault.</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
 
@@ -467,22 +492,30 @@ export default function ClientPortalDashboardPage() {
           </div>
 
           <div className="space-y-3">
-            {(data?.recentMessages || []).slice(0, 3).map((msg: any) => (
-              <div
-                key={msg.id}
-                className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="font-extrabold text-navy-950">{msg.subject || "Filing Update"}</span>
-                  <span className="text-[10px] text-slate-400">
-                    {new Date(msg.created_at).toLocaleDateString("en-IN")}
-                  </span>
+            {(data?.recentMessages || []).length > 0 ? (
+              (data.recentMessages.slice(0, 3)).map((msg: any) => (
+                <div
+                  key={msg.id}
+                  className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-extrabold text-navy-950">{msg.subject || "Filing Update"}</span>
+                    <span className="text-[10px] text-slate-400">
+                      {new Date(msg.created_at).toLocaleDateString("en-IN")}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-charcoal-700 line-clamp-2 leading-relaxed font-medium">
+                    {msg.message}
+                  </p>
                 </div>
-                <p className="text-[11px] text-charcoal-700 line-clamp-2 leading-relaxed font-medium">
-                  {msg.message}
-                </p>
+              ))
+            ) : (
+              <div className="text-center py-6 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
+                <MessageSquare className="w-6 h-6 text-slate-300 mx-auto mb-1.5" />
+                <p className="text-xs font-bold text-slate-700">No Messages Yet</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">Direct updates from your assigned tax consultant will appear here.</p>
               </div>
-            ))}
+            )}
           </div>
 
           <div className="pt-2">

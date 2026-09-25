@@ -16,6 +16,9 @@ import {
   User,
   Briefcase,
   ExternalLink,
+  Eye,
+  EyeOff,
+  KeyRound,
 } from "lucide-react";
 
 interface ClientProfile {
@@ -46,6 +49,15 @@ export default function ClientProfilePage() {
   const [saving, setSaving] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+
+  // Password Change State
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     primary_contact_name: "",
@@ -112,6 +124,45 @@ export default function ClientProfilePage() {
     }
   };
 
+  const handlePasswordChange = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordError(null);
+    setPasswordSuccess(null);
+
+    if (newPassword.length < 8) {
+      setPasswordError("Password must be at least 8 characters long.");
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      setPasswordError("Passwords do not match. Please verify.");
+      return;
+    }
+
+    setPasswordLoading(true);
+    try {
+      const res = await fetch("/api/auth/change-password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newPassword, confirmPassword }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setPasswordSuccess(data.message || "Password changed successfully! Your new password is now active.");
+        setNewPassword("");
+        setConfirmPassword("");
+        setTimeout(() => setPasswordSuccess(null), 6000);
+      } else {
+        setPasswordError(data.error || "Failed to change password.");
+      }
+    } catch (err) {
+      console.error("Error changing password:", err);
+      setPasswordError("An unexpected error occurred while updating password.");
+    } finally {
+      setPasswordLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-8 max-w-7xl mx-auto pb-12">
       {/* Header */}
@@ -119,20 +170,20 @@ export default function ClientProfilePage() {
         <div>
           <div className="flex items-center gap-2 text-emerald-400 font-semibold text-xs tracking-wider uppercase mb-2">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            Verified Statutory Corporate Entity Profile
+            Verified Statutory Client Entity Profile
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
-            {profile?.legal_name || "Corporate Client Entity"}
+            {profile?.legal_name || "Client Portal Account"}
           </h1>
           <p className="text-slate-300 text-sm mt-1 max-w-2xl">
-            Constitution: <span className="text-white font-medium">{profile?.constitution || "Not Specified"}</span> • Industry: <span className="text-white font-medium">{profile?.industry || "Commercial Enterprise"}</span>
+            Constitution: <span className="text-white font-medium">{profile?.constitution || "Individual Taxpayer"}</span> • Status: <span className="text-emerald-400 font-medium">{profile?.status || "ACTIVE"}</span>
           </p>
         </div>
 
         <div className="flex items-center gap-3">
           <button
             onClick={() => setIsEditing(true)}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-medium text-sm transition-all shadow-md hover:shadow-emerald-900/30"
+            className="inline-flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl font-medium text-sm transition-all shadow-md hover:shadow-emerald-900/30 cursor-pointer"
           >
             <Edit3 className="w-4 h-4" />
             Edit Profile Details
@@ -140,7 +191,7 @@ export default function ClientProfilePage() {
           <button
             onClick={fetchProfile}
             disabled={loading}
-            className="p-2.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded-xl transition-all border border-slate-700"
+            className="p-2.5 bg-slate-800/80 hover:bg-slate-700 text-slate-200 rounded-xl transition-all border border-slate-700 cursor-pointer"
             title="Refresh"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? "animate-spin" : ""}`} />
@@ -160,27 +211,37 @@ export default function ClientProfilePage() {
         <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">PAN</span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
-              <CheckCircle2 className="w-3 h-3" /> VERIFIED
+            <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded ${
+              profile?.pan
+                ? "text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60"
+                : "text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/60"
+            }`}>
+              {profile?.pan ? <CheckCircle2 className="w-3 h-3" /> : <AlertCircle className="w-3 h-3" />}
+              {profile?.pan ? "VERIFIED" : "PENDING LINK"}
             </span>
           </div>
           <div className="text-lg font-mono font-bold text-slate-900 dark:text-slate-100 mt-2">
-            {profile?.pan || "AABCT1332L"}
+            {profile?.pan || "Not Linked"}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Income Tax Dept record matching</p>
+          <p className="text-[11px] text-slate-400 mt-1">Income Tax Department record</p>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">GSTIN</span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
-              <CheckCircle2 className="w-3 h-3" /> ACTIVE
+            <span className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded ${
+              profile?.gstin
+                ? "text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60"
+                : "text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800"
+            }`}>
+              {profile?.gstin ? <CheckCircle2 className="w-3 h-3" /> : null}
+              {profile?.gstin ? "ACTIVE" : "NOT REGISTERED"}
             </span>
           </div>
           <div className="text-lg font-mono font-bold text-slate-900 dark:text-slate-100 mt-2">
-            {profile?.gstin || "27AABCT1332L1ZV"}
+            {profile?.gstin || "Not Registered"}
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">State: 27 (Maharashtra)</p>
+          <p className="text-[11px] text-slate-400 mt-1">Goods & Services Tax Network</p>
         </div>
 
         <div className="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
@@ -191,7 +252,7 @@ export default function ClientProfilePage() {
             </span>
           </div>
           <div className="text-lg font-mono font-bold text-slate-900 dark:text-slate-100 mt-2">
-            {profile?.cin || "AAX-8921"}
+            {profile?.cin || "Not Applicable"}
           </div>
           <p className="text-[11px] text-slate-400 mt-1">Ministry of Corporate Affairs</p>
         </div>
@@ -200,14 +261,124 @@ export default function ClientProfilePage() {
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">KYC Compliance</span>
             <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded">
-              100% COMPLIANT
+              VERIFIED
             </span>
           </div>
           <div className="text-lg font-bold text-emerald-600 dark:text-emerald-400 mt-2">
-            Level 3 Complete
+            Account Active
           </div>
-          <p className="text-[11px] text-slate-400 mt-1">Next statutory review: Q3 2026</p>
+          <p className="text-[11px] text-slate-400 mt-1">Client Vault Authenticated</p>
         </div>
+      </div>
+
+      {/* Security & Password Management Section (Client Portal) */}
+      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm space-y-6">
+        <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+          <div className="flex items-center gap-2.5">
+            <div className="p-2 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 rounded-xl">
+              <KeyRound className="w-5 h-5" />
+            </div>
+            <div>
+              <h3 className="font-bold text-slate-900 dark:text-slate-100 text-base">
+                Client Vault Password & Security
+              </h3>
+              <p className="text-xs text-slate-500">
+                Update your account password anytime to secure your tax filings and documents.
+              </p>
+            </div>
+          </div>
+          <span className="text-xs font-medium px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded-lg flex items-center gap-1">
+            <Lock className="w-3.5 h-3.5" /> 256-Bit SSL Protected
+          </span>
+        </div>
+
+        {passwordSuccess && (
+          <div className="p-4 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-sm rounded-xl flex items-center gap-2">
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <span>{passwordSuccess}</span>
+          </div>
+        )}
+
+        {passwordError && (
+          <div className="p-4 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm rounded-xl flex items-center gap-2">
+            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+            <span>{passwordError}</span>
+          </div>
+        )}
+
+        <form onSubmit={handlePasswordChange} className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl">
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              New Password *
+            </label>
+            <div className="relative">
+              <input
+                type={showNewPassword ? "text" : "password"}
+                required
+                minLength={8}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="At least 8 characters"
+                className="w-full px-3.5 py-2.5 pr-10 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-900 dark:text-white"
+              />
+              <button
+                type="button"
+                onClick={() => setShowNewPassword(!showNewPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                {showNewPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+            <p className="text-[11px] text-slate-400 mt-1">Minimum 8 characters required</p>
+          </div>
+
+          <div>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+              Confirm New Password *
+            </label>
+            <div className="relative">
+              <input
+                type={showConfirmPassword ? "text" : "password"}
+                required
+                minLength={8}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder="Re-enter new password"
+                className="w-full px-3.5 py-2.5 pr-10 text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 text-slate-900 dark:text-white"
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+              >
+                {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+              </button>
+            </div>
+            {confirmPassword && newPassword !== confirmPassword && (
+              <p className="text-[11px] text-red-500 mt-1">Passwords do not match</p>
+            )}
+          </div>
+
+          <div className="md:col-span-2 pt-2">
+            <button
+              type="submit"
+              disabled={passwordLoading || !newPassword || newPassword !== confirmPassword}
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-medium text-sm transition-all shadow-md cursor-pointer"
+            >
+              {passwordLoading ? (
+                <>
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  <span>Updating Password...</span>
+                </>
+              ) : (
+                <>
+                  <Lock className="w-4 h-4" />
+                  <span>Update Password</span>
+                </>
+              )}
+            </button>
+          </div>
+        </form>
       </div>
 
       {/* Main Details: Primary Contact & Address */}
@@ -233,7 +404,7 @@ export default function ClientProfilePage() {
             <div>
               <span className="text-xs text-slate-400 block mb-1">Full Name</span>
               <p className="font-semibold text-slate-800 dark:text-slate-200">
-                {profile?.primary_contact_name || "Anand R. Verma"}
+                {profile?.primary_contact_name || profile?.legal_name || "Client Member"}
               </p>
             </div>
 
@@ -241,7 +412,7 @@ export default function ClientProfilePage() {
               <span className="text-xs text-slate-400 block mb-1">Official Email Address</span>
               <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
                 <Mail className="w-4 h-4 text-slate-400" />
-                <span>{profile?.primary_contact_email || "test.client@webintax.com"}</span>
+                <span>{profile?.primary_contact_email || "Not Provided"}</span>
               </div>
             </div>
 
@@ -249,13 +420,15 @@ export default function ClientProfilePage() {
               <span className="text-xs text-slate-400 block mb-1">Direct Phone / WhatsApp</span>
               <div className="flex items-center gap-2 text-slate-700 dark:text-slate-300">
                 <Phone className="w-4 h-4 text-slate-400" />
-                <span>{profile?.primary_contact_phone || "+91 98400 12345"}</span>
+                <span>{profile?.primary_contact_phone || "Not Provided"}</span>
               </div>
             </div>
 
             <div>
               <span className="text-xs text-slate-400 block mb-1">Designation</span>
-              <p className="text-slate-700 dark:text-slate-300">Managing Director / Designated Partner</p>
+              <p className="text-slate-700 dark:text-slate-300">
+                {profile?.constitution ? `${profile.constitution} Authorized Representative` : "Authorized Client Representative"}
+              </p>
             </div>
           </div>
         </div>
@@ -278,7 +451,7 @@ export default function ClientProfilePage() {
             <div>
               <span className="text-xs text-slate-400 block mb-1">Registered Office Address</span>
               <p className="text-slate-800 dark:text-slate-200 leading-relaxed font-medium">
-                {profile?.registered_address || "Tech Park Phase 2, Whitefield Main Road"}
+                {profile?.registered_address || "Registered address not provided yet. Click 'Edit Profile Details' above to add."}
               </p>
             </div>
 
@@ -286,19 +459,19 @@ export default function ClientProfilePage() {
               <div>
                 <span className="text-xs text-slate-400 block mb-1">City</span>
                 <p className="font-medium text-slate-700 dark:text-slate-300">
-                  {profile?.city || "Bengaluru"}
+                  {profile?.city || "-"}
                 </p>
               </div>
               <div>
                 <span className="text-xs text-slate-400 block mb-1">State</span>
                 <p className="font-medium text-slate-700 dark:text-slate-300">
-                  {profile?.state || "Karnataka"}
+                  {profile?.state || "-"}
                 </p>
               </div>
               <div>
                 <span className="text-xs text-slate-400 block mb-1">Pincode</span>
                 <p className="font-medium text-slate-700 dark:text-slate-300">
-                  {profile?.pincode || "560066"}
+                  {profile?.pincode || "-"}
                 </p>
               </div>
             </div>
@@ -320,23 +493,32 @@ export default function ClientProfilePage() {
             <Briefcase className="w-5 h-5 text-indigo-600" />
             Assigned Advisory Team
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="p-4 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
               <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
-                Senior Auditor & Co-Partner
+                Auditor & Co-Partner
               </span>
               <h4 className="font-bold text-slate-900 dark:text-slate-100 mt-1">Yusuf Ahmed A</h4>
               <p className="text-xs text-slate-500 mt-0.5">Auditor | Co - Partner</p>
-              <p className="text-xs text-slate-400 mt-2">Yusufahmed@webintax.com • +91 9345 632001</p>
+              <p className="text-xs text-slate-400 mt-2">yusufahmed@webintax.com • +91 9345 632001</p>
             </div>
 
             <div className="p-4 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
               <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
-                Co-Partner & Tax Lead
+                Auditor & Co-Partner
               </span>
               <h4 className="font-bold text-slate-900 dark:text-slate-100 mt-1">Praveen Vijayan</h4>
               <p className="text-xs text-slate-500 mt-0.5">Auditor | Co - Partner</p>
               <p className="text-xs text-slate-400 mt-2">praveen@webintax.com • +91 96292 62608</p>
+            </div>
+
+            <div className="p-4 bg-white dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+                Tax Consultant
+              </span>
+              <h4 className="font-bold text-slate-900 dark:text-slate-100 mt-1">Aaqib Musthafa</h4>
+              <p className="text-xs text-slate-500 mt-0.5">Auditor | Tax Associate</p>
+              <p className="text-xs text-slate-400 mt-2">aaqib@webintax.com • +91 9345 632001</p>
             </div>
           </div>
         </div>
@@ -353,7 +535,7 @@ export default function ClientProfilePage() {
           </div>
 
           <a
-            href="https://wa.me/919087632001?text=Hello%20WEBINTAX%20Team%2C%20I%20would%20like%20to%20request%20a%20statutory%20entity%20amendment."
+            href="https://wa.me/919345632001?text=Hello%20WEBINTAX%20Team%2C%20I%20would%20like%20to%20request%20a%20statutory%20entity%20amendment."
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-amber-600 hover:bg-amber-500 text-white rounded-xl text-xs font-semibold mt-4 transition-all shadow-sm"
