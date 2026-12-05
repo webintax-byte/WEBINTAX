@@ -72,7 +72,7 @@ export function renderEmailTemplate(
   switch (templateType) {
     case "WELCOME": {
       const subject = `Welcome to WEBINTAX Portal, ${clientName}`;
-      const portalUrl = data.portalUrl || `${appUrl}/client-portal/dashboard`;
+      const portalUrl = data.portalUrl || `${appUrl}/client-portal`;
       const htmlContent = `
         <span class="badge badge-primary">Account Activated</span>
         <h2 style="font-size: 20px; font-weight: 800; color: #0B192C; margin: 0 0 12px 0;">Welcome to WEBINTAX Client Portal</h2>

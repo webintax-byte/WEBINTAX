@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createPresignedViewUrl } from "@/lib/storage/storage-service";
 import { getAuthenticatedClientContext } from "@/lib/services/client-portal.service";
-import { permissionsService, UserRole } from "@/lib/services/permissions.service";
+import { getCurrentUserProfile } from "@/lib/auth/auth-service";
+import { permissionsService } from "@/lib/services/permissions.service";
 import { TenantIsolationGuard } from "@/lib/security/tenant-isolation";
 import { auditService } from "@/lib/services/audit.service";
 
@@ -14,9 +15,11 @@ export async function GET(
 ) {
   try {
     const { id: documentId } = await params;
-    const { searchParams } = new URL(req.url);
-    const requesterRole = (searchParams.get("role") || "CLIENT").toUpperCase() as UserRole;
-    const callerClientIdOverride = searchParams.get("callerClientId"); // For testing multi-tenant isolation
+    const profile = await getCurrentUserProfile();
+    if (!profile || !profile.isActive) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    }
+    const requesterRole = profile.role;
 
     const supabase = getAdminSupabaseClient();
 
@@ -32,29 +35,22 @@ export async function GET(
     }
 
     const docClientId = doc.client_id;
-    let actorEmail = "portal-user@webintax.com";
+    let actorEmail = profile.email || "portal-user@webintax.com";
 
     // 2. Authorization & Tenant Isolation Checks
-    if (requesterRole === "SUPER_ADMIN" || requesterRole === "ADMIN" || requesterRole === "MANAGER") {
+    if (requesterRole === "SUPER_ADMIN" || requesterRole === "ADMIN" || requesterRole === "MANAGER" || requesterRole === "STAFF") {
       const auth = permissionsService.verifyPermission(requesterRole, "VIEW_DOCUMENTS");
       if (!auth.authorized) {
         return NextResponse.json({ success: false, error: auth.error }, { status: 403 });
       }
-      actorEmail = "staff@webintax.com";
     } else {
       // Client Portal Caller: MUST own the document
-      let callerClientId: string | undefined;
-
-      if (callerClientIdOverride) {
-        callerClientId = callerClientIdOverride;
-      } else {
-        const clientContext = await getAuthenticatedClientContext();
-        if (!clientContext) {
-          return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-        }
-        callerClientId = clientContext.clientId;
-        actorEmail = clientContext.client?.primary_contact_email || actorEmail;
+      const clientContext = await getAuthenticatedClientContext();
+      if (!clientContext) {
+        return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
       }
+      const callerClientId = clientContext.clientId;
+      actorEmail = clientContext.client?.primary_contact_email || actorEmail;
 
       // Assert tenant boundary
       const isolationCheck = await TenantIsolationGuard.assertClientAccess({

@@ -83,7 +83,7 @@ export class WhatsAppService {
         return `*🔔 WEBINTAX Inbound Lead Notification*\n\nClient: *${clientName}*\nService: *${data.service || "Advisory"}*\nContact: *${data.phone || "N/A"}*\n\nPlease log into the Admin CRM to assign and follow up:\n🔗 ${appUrl}/admin/leads`;
 
       case "NEW_CLIENT":
-        return `*🎉 Welcome to WEBINTAX, ${clientName}!* \n\nYour digital tax & compliance portal account is now active. Access your file, track filings, and upload records anytime:\n🔗 ${appUrl}/client-portal/dashboard\n\nAdvisory Partner: *${data.partnerName || "Yusuf Ahmed A"}*\n\nFeel free to message us here for assistance!`;
+        return `*🎉 Welcome to WEBINTAX, ${clientName}!* \n\nYour digital tax & compliance portal account is now active. Access your file, track filings, and upload records anytime:\n🔗 ${appUrl}/client-portal\n\nAdvisory Partner: *${data.partnerName || "Yusuf Ahmed A"}*\n\nFeel free to message us here for assistance!`;
 
       case "DOCUMENT_REQUESTED":
       case "CORRECTION_REQUIRED":
@@ -112,7 +112,7 @@ export class WhatsAppService {
         return `*⚡ Practice Task Alert — WEBINTAX*\n\nTask: *${data.taskTitle || "Compliance Task"}*\nClient: *${clientName}*\nPriority: *${data.priority || "High"}*\nDeadline: *${data.deadline || "Today"}*\n\nOpen Workspace: ${appUrl}/admin/tasks`;
 
       default:
-        return `*🔔 WEBINTAX Practice Update*\n\nDear *${clientName}*,\n\n${data.message || "You have an update on your tax & compliance portal."}\n\n🔗 ${appUrl}/client-portal/dashboard`;
+        return `*🔔 WEBINTAX Practice Update*\n\nDear *${clientName}*,\n\n${data.message || "You have an update on your tax & compliance portal."}\n\n🔗 ${appUrl}/client-portal`;
     }
   }
 

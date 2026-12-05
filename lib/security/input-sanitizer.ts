@@ -61,11 +61,24 @@ export class InputSanitizer {
     if (origin) {
       try {
         const originUrl = new URL(origin);
-        if (host && originUrl.host !== host && !originUrl.host.includes("localhost")) {
+        const isLocalhost =
+          originUrl.hostname === "localhost" || originUrl.hostname === "127.0.0.1";
+        if (host && originUrl.host !== host && !isLocalhost) {
           return { valid: false, error: "CSRF Violation: Origin does not match target host." };
         }
       } catch {
         return { valid: false, error: "CSRF Violation: Malformed Origin header." };
+      }
+    } else if (referer) {
+      try {
+        const refererUrl = new URL(referer);
+        const isLocalhost =
+          refererUrl.hostname === "localhost" || refererUrl.hostname === "127.0.0.1";
+        if (host && refererUrl.host !== host && !isLocalhost) {
+          return { valid: false, error: "CSRF Violation: Referer does not match target host." };
+        }
+      } catch {
+        return { valid: false, error: "CSRF Violation: Malformed Referer header." };
       }
     }
 

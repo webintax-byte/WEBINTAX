@@ -231,8 +231,10 @@ export class PermissionsService {
     requiredPermission: PermissionCode
   ): { authorized: boolean; error?: string } {
     if (!userRole) {
-      // In development or admin session context, default to authorized if role not passed
-      return { authorized: true };
+      return {
+        authorized: false,
+        error: `Forbidden: Missing user role for '${requiredPermission}' permission.`,
+      };
     }
 
     const isAllowed = this.hasPermission(userRole, requiredPermission);

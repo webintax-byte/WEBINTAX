@@ -18,15 +18,15 @@ export async function checkStorageQuota(additionalBytes = 0): Promise<{
   try {
     const supabase = getAdminSupabaseClient();
     const { data, error } = await supabase
-      .from("documents")
+      .from("storage_files")
       .select("file_size_bytes");
 
     if (error || !data) {
       return {
-        allowed: additionalBytes <= MAX_PRACTICE_STORAGE_BYTES,
+        allowed: false,
         currentBytes: 0,
         maxBytes: MAX_PRACTICE_STORAGE_BYTES,
-        remainingBytes: MAX_PRACTICE_STORAGE_BYTES,
+        remainingBytes: 0,
       };
     }
 

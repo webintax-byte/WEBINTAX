@@ -120,3 +120,24 @@ export async function requireStaff(): Promise<CurrentUserProfile> {
 export async function requireClient(): Promise<CurrentUserProfile> {
   return requireRole(["CLIENT"]);
 }
+
+/**
+ * API route helper: verifies the caller is an authenticated active staff member.
+ * Returns a 401/403 NextResponse on failure.
+ */
+export async function authorizeStaffRequest(
+  allowedRoles: UserRole[] = ["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"]
+): Promise<{ profile: CurrentUserProfile; errorResponse?: never } | { profile?: never; errorResponse: Response }> {
+  const profile = await getCurrentUserProfile();
+  if (!profile) {
+    return {
+      errorResponse: Response.json({ success: false, error: "Unauthorized" }, { status: 401 }),
+    };
+  }
+  if (!profile.isActive || !allowedRoles.includes(profile.role)) {
+    return {
+      errorResponse: Response.json({ success: false, error: "Forbidden: Staff access required" }, { status: 403 }),
+    };
+  }
+  return { profile };
+}

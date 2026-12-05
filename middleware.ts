@@ -93,7 +93,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  // 7. Handle CORS for API routes
+  // 7. Handle CORS & API Route Auth Protection
   const origin = request.headers.get("origin");
   const allowedOrigins = [
     process.env.NEXT_PUBLIC_APP_URL,
@@ -106,7 +106,7 @@ export async function middleware(request: NextRequest) {
     "http://127.0.0.1:3002",
   ].filter(Boolean) as string[];
 
-  const isAllowedOrigin = origin && (allowedOrigins.includes(origin) || origin.endsWith(".vercel.app"));
+  const isAllowedOrigin = Boolean(origin && allowedOrigins.includes(origin));
 
   if (pathname.startsWith("/api/")) {
     if (request.method === "OPTIONS") {
@@ -119,6 +119,33 @@ export async function middleware(request: NextRequest) {
       preflightHeaders.set("Access-Control-Allow-Headers", "Content-Type, Authorization, X-Requested-With, baggage, sentry-trace");
       preflightHeaders.set("Access-Control-Max-Age", "86400");
       return new NextResponse(null, { status: 204, headers: preflightHeaders });
+    }
+
+    // Enforce authentication & RBAC on protected API namespaces
+    const isPublicTestimonialsGet =
+      pathname === "/api/admin/content/testimonials" && request.method === "GET";
+    const isPublicLeadPost =
+      pathname === "/api/leads" && request.method === "POST";
+
+    if (
+      (pathname.startsWith("/api/admin/") && !isPublicTestimonialsGet) ||
+      (pathname.startsWith("/api/leads") && !isPublicLeadPost)
+    ) {
+      if (!user) {
+        return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+      }
+      if (!user.role || !STAFF_ROLES.includes(user.role)) {
+        return NextResponse.json(
+          { success: false, error: "Forbidden: Staff access required" },
+          { status: 403 }
+        );
+      }
+    }
+
+    if (pathname.startsWith("/api/documents")) {
+      if (!user) {
+        return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+      }
     }
 
     if (isAllowedOrigin && origin) {

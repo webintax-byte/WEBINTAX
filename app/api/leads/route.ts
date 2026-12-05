@@ -8,14 +8,13 @@ import {
   LeadStatus,
 } from "@/lib/services/crm.service";
 import { enforceRateLimit } from "@/lib/security/rate-limiter";
-import { getCurrentUserProfile } from "@/lib/auth/auth-service";
+import { authorizeStaffRequest } from "@/lib/auth/auth-service";
 
 export async function GET(req: NextRequest) {
   try {
-    const userProfile = await getCurrentUserProfile();
-    const isStaff = userProfile?.role && ["SUPER_ADMIN", "ADMIN", "MANAGER", "STAFF"].includes(userProfile.role);
-    if (!isStaff && process.env.NODE_ENV === "production") {
-      return NextResponse.json({ success: false, error: "Forbidden: Staff authorization required." }, { status: 403 });
+    const auth = await authorizeStaffRequest();
+    if (auth.errorResponse) {
+      return auth.errorResponse;
     }
 
     const { searchParams } = new URL(req.url);
@@ -67,6 +66,10 @@ export async function POST(req: NextRequest) {
 
     // Check if it's an admin direct lead creation or a public website enquiry
     if (body.is_admin_create) {
+      const auth = await authorizeStaffRequest();
+      if (auth.errorResponse) {
+        return auth.errorResponse;
+      }
       const {
         full_name,
         company_name,

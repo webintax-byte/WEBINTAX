@@ -11,20 +11,11 @@ export async function GET(
 ) {
   try {
     const { id: appointmentId } = await params;
-    const { searchParams } = new URL(req.url);
-    const callerClientIdOverride = searchParams.get("callerClientId");
-
-    let callerClientId: string;
-
-    if (callerClientIdOverride) {
-      callerClientId = callerClientIdOverride;
-    } else {
-      const context = await getAuthenticatedClientContext();
-      if (!context) {
-        return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-      }
-      callerClientId = context.clientId;
+    const context = await getAuthenticatedClientContext();
+    if (!context) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
     }
+    const callerClientId = context.clientId;
 
     const supabase = getAdminSupabaseClient();
 

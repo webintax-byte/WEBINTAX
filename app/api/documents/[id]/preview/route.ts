@@ -2,7 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createPresignedViewUrl } from "@/lib/storage/storage-service";
 import { getAuthenticatedClientContext } from "@/lib/services/client-portal.service";
-import { permissionsService, UserRole } from "@/lib/services/permissions.service";
+import { getCurrentUserProfile } from "@/lib/auth/auth-service";
+import { permissionsService } from "@/lib/services/permissions.service";
 import { TenantIsolationGuard } from "@/lib/security/tenant-isolation";
 import { recordDocumentAudit } from "@/lib/services/document-audit.service";
 
@@ -18,9 +19,11 @@ export async function GET(
 ) {
   try {
     const { id: documentId } = await params;
-    const { searchParams } = new URL(req.url);
-    const requesterRole = (searchParams.get("role") || "CLIENT").toUpperCase() as UserRole;
-    const callerClientIdOverride = searchParams.get("callerClientId");
+    const profile = await getCurrentUserProfile();
+    if (!profile || !profile.isActive) {
+      return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
+    }
+    const requesterRole = profile.role;
 
     const supabase = getAdminSupabaseClient();
 
@@ -36,53 +39,39 @@ export async function GET(
     }
 
     const docClientId = doc.client_id;
-    let actorEmail = "portal-user@webintax.com";
-    let actorUserId: string | undefined;
+    let actorEmail = profile.email || "portal-user@webintax.com";
+    let actorUserId: string | undefined = profile.id;
 
     // 2. Authorization & Tenant Isolation Checks
     if (requesterRole === "SUPER_ADMIN" || requesterRole === "ADMIN" || requesterRole === "MANAGER" || requesterRole === "STAFF") {
       const auth = permissionsService.verifyPermission(requesterRole, "VIEW_DOCUMENTS");
-      if (!auth.authorized && process.env.NODE_ENV === "production") {
+      if (!auth.authorized) {
         return NextResponse.json({ success: false, error: auth.error }, { status: 403 });
       }
-      actorEmail = "staff@webintax.com";
     } else {
-      let callerClientId: string | undefined;
-
-      if (callerClientIdOverride) {
-        callerClientId = callerClientIdOverride;
-      } else {
-        const clientContext = await getAuthenticatedClientContext();
-        if (!clientContext) {
-          if (process.env.NODE_ENV !== "production") {
-            callerClientId = docClientId;
-          } else {
-            return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
-          }
-        } else {
-          callerClientId = clientContext.clientId;
-          actorEmail = clientContext.client?.primary_contact_email || actorEmail;
-          actorUserId = clientContext.userId;
-        }
+      const clientContext = await getAuthenticatedClientContext();
+      if (!clientContext) {
+        return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
       }
+      const callerClientId = clientContext.clientId;
+      actorEmail = clientContext.client?.primary_contact_email || actorEmail;
+      actorUserId = clientContext.userId;
 
       // Assert tenant boundary
-      if (callerClientId) {
-        const isolationCheck = await TenantIsolationGuard.assertClientAccess({
-          callerClientId,
-          targetClientId: docClientId,
-          resourceType: "Document",
-          resourceId: documentId,
+      const isolationCheck = await TenantIsolationGuard.assertClientAccess({
+        callerClientId,
+        targetClientId: docClientId,
+        resourceType: "Document",
+        resourceId: documentId,
           callerEmail: actorEmail,
           req,
         });
 
-        if (!isolationCheck.authorized) {
-          return NextResponse.json(
-            { success: false, error: isolationCheck.error },
-            { status: 403 }
-          );
-        }
+      if (!isolationCheck.authorized) {
+        return NextResponse.json(
+          { success: false, error: isolationCheck.error },
+          { status: 403 }
+        );
       }
     }
 

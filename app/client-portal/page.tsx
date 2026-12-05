@@ -466,7 +466,7 @@ export default function ClientPortalDashboardPage() {
               <div className="text-center py-6 px-4 rounded-xl bg-slate-50 border border-dashed border-slate-200">
                 <FileText className="w-6 h-6 text-slate-300 mx-auto mb-1.5" />
                 <p className="text-xs font-bold text-slate-700">No Documents Uploaded Yet</p>
-                <p className="text-[11px] text-slate-400 mt-0.5">Use the 'Upload Document' button to store files securely in your vault.</p>
+                <p className="text-[11px] text-slate-400 mt-0.5">Use the &apos;Upload Document&apos; button to store files securely in your vault.</p>
               </div>
             )}
           </div>

@@ -12,7 +12,6 @@ import {
   Lock,
   AlertCircle,
   ShieldCheck,
-  UserCheck,
 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 

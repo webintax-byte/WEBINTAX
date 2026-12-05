@@ -2,11 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAdminSupabaseClient } from "@/lib/supabase/admin";
 import { getAuthenticatedClientContext } from "@/lib/services/client-portal.service";
 
-export async function GET(req: NextRequest) {
+export async function GET() {
   try {
-    const { searchParams } = new URL(req.url);
-    const callerClientIdOverride = searchParams.get("callerClientId");
-    const context = await getAuthenticatedClientContext(callerClientIdOverride || undefined);
+    const context = await getAuthenticatedClientContext();
     if (!context) {
       return NextResponse.json({ success: false, error: "Unauthorized" }, { status: 401 });
     }

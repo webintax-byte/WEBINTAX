@@ -11,26 +11,8 @@ export interface AuthenticatedClientContext {
  * Resolves the authenticated client from session JWT.
  * Ensures strict multi-tenant isolation so clients only access their own records.
  */
-export async function getAuthenticatedClientContext(overrideClientId?: string): Promise<AuthenticatedClientContext | null> {
+export async function getAuthenticatedClientContext(): Promise<AuthenticatedClientContext | null> {
   const supabase = getAdminSupabaseClient();
-
-  if (overrideClientId) {
-    const { data: client } = await supabase
-      .from("clients")
-      .select("*")
-      .eq("id", overrideClientId)
-      .maybeSingle();
-
-    if (client) {
-      return {
-        userId: client.profile_id || "client-user-" + overrideClientId,
-        clientId: client.id,
-        client,
-      };
-    }
-    return null;
-  }
-
   const profile = await getCurrentUserProfile();
 
   if (!profile) {
