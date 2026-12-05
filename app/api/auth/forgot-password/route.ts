@@ -19,6 +19,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (!supabaseUrl || supabaseUrl.includes("placeholder-project.supabase.co")) {
+      console.error("[API Forgot Password] Missing or placeholder NEXT_PUBLIC_SUPABASE_URL");
+      return NextResponse.json(
+        { success: false, error: "Authentication service is not configured. Please contact support." },
+        { status: 503 }
+      );
+    }
+
     const supabase = await createServerSupabaseClient();
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin;
     const redirectTo = `${baseUrl}/reset-password`;
