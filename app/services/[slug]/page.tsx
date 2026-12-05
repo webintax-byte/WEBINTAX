@@ -47,14 +47,14 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
   if (!service) {
-    return { title: "Service Not Found — WEBINTAX" };
+    return { title: "Service Not Found" };
   }
 
   return {
-    title: `${service.name} — WEBINTAX | Tax & Business Consultancy`,
+    title: `${service.name} | Tax & Business Consultancy`,
     description:
       service.short_description ||
-      `Online ${service.name} service managed by senior tax consultants and business compliance specialists. Transparent pricing and guaranteed turnaround.`,
+      `Online ${service.name} service managed by senior tax consultants and business compliance specialists with guaranteed turnaround.`,
   };
 }
 

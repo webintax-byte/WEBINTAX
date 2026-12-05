@@ -13,7 +13,8 @@ export async function GET(_req: NextRequest) {
       .order("created_at", { ascending: false });
 
     if (error) {
-      return NextResponse.json({ success: false, error: error.message }, { status: 500 });
+      console.warn("[API Testimonials GET] Supabase warning:", error.message);
+      return NextResponse.json({ success: true, testimonials: [] });
     }
 
     return NextResponse.json({ success: true, testimonials: testimonials || [] });
