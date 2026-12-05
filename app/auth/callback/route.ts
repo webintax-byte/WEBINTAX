@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
-  const next = requestUrl.searchParams.get("next") || "/client/dashboard";
+  const next = requestUrl.searchParams.get("next") || "/client-portal";
 
   if (code) {
     const supabase = await createServerSupabaseClient();
@@ -16,6 +16,6 @@ export async function GET(request: NextRequest) {
 
   // Return user to login with error
   return NextResponse.redirect(
-    new URL(`/auth/login?error=Authentication%20failed`, requestUrl.origin)
+    new URL(`/login?error=Authentication%20failed`, requestUrl.origin)
   );
 }

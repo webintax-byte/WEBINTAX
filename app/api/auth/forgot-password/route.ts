@@ -30,7 +30,7 @@ export async function POST(req: NextRequest) {
 
     const supabase = await createServerSupabaseClient();
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || req.nextUrl.origin;
-    const redirectTo = `${baseUrl}/reset-password`;
+    const redirectTo = `${baseUrl}/auth/callback?next=/reset-password`;
 
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo,
