@@ -127,13 +127,13 @@ export default function BusinessSolutionsPage() {
                 <div className="lg:col-span-4 bg-slate-50 rounded-2xl border border-slate-200 p-6 sm:p-7 space-y-6">
                   <div>
                     <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
-                      Fee Structure
+                      Engagement Model
                     </span>
-                    <span className="text-2xl font-black text-navy-950 block mt-1">
-                      {solution.pricingStartingFrom}
+                    <span className="text-xl font-black text-navy-950 block mt-1">
+                      Custom Advisory Retainer
                     </span>
                     <span className="text-xs text-slate-500">
-                      Transparent engagement terms with customized monthly/annual retainers.
+                      Tailored scope and monthly/annual compliance support based on your entity size.
                     </span>
                   </div>
 

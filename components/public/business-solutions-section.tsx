@@ -79,12 +79,7 @@ export function BusinessSolutionsSection() {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                <div>
-                  <span className="text-[10px] font-semibold text-slate-500 uppercase block">Starting Fee</span>
-                  <span className="text-sm font-bold text-navy-950">{solution.pricingStartingFrom}</span>
-                </div>
-
+              <div className="pt-6 mt-6 border-t border-slate-200 flex flex-wrap items-center justify-end gap-4">
                 <div className="flex items-center gap-2">
                   <Link href={`/business-solutions#${solution.slug}`}>
                     <Button variant="outline-navy" size="sm">

@@ -267,11 +267,6 @@ export function Footer() {
                   Compliance Calendar 2026
                 </Link>
               </li>
-              <li>
-                <Link href="/pricing" className="hover:text-brand-red-400 transition-colors">
-                  Pricing Schedule
-                </Link>
-              </li>
             </ul>
           </div>
         </div>

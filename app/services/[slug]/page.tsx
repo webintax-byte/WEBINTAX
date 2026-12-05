@@ -9,7 +9,6 @@ import {
 } from "@/lib/services/service-catalogue";
 import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { Button } from "@/components/ui/button";
-import { formatINR } from "@/lib/utils";
 import {
   Clock,
   ShieldCheck,
@@ -76,12 +75,57 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
   const eligibility = service.requirements?.eligibility || [];
   const benefits = service.requirements?.benefits || [];
   const deliverables = service.deliverables || [];
-  const pricingText =
-    service.requirements?.pricing_text ||
-    "Transparent quote inclusive of drafting, portal submissions & professional review.";
+  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.webintax.com";
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: service.name,
+        description: service.short_description || service.full_description,
+        provider: {
+          "@type": "Organization",
+          name: "WEBINTAX",
+          url: siteUrl,
+        },
+        areaServed: { "@type": "Country", name: "India" },
+        serviceType: service.category?.name || "Tax & Business Consultancy",
+        url: `${siteUrl}/services/${service.slug}`,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Services", item: `${siteUrl}/services` },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.name,
+            item: `${siteUrl}/services/${service.slug}`,
+          },
+        ],
+      },
+      ...(faqs.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              mainEntity: faqs.map((faq) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: { "@type": "Answer", text: faq.answer },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
 
   return (
     <div className="bg-slate-50 min-h-screen py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <Breadcrumbs
           items={[
@@ -138,7 +182,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             <div className="pt-3 flex flex-wrap items-center gap-4">
               <Link href={`/book-consultation?service=${service.id}`}>
                 <Button variant="primary-red" size="lg" className="font-bold shadow-lg">
-                  <span>Get Started for {formatINR(service.base_price)}</span>
+                  <span>Get Started</span>
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
@@ -393,33 +437,25 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
             {/* ========================================================================= */}
             {/* 9. PRICING & QUOTE BREAKDOWN */}
             {/* ========================================================================= */}
+            {/* Engagement & SLA */}
+            {/* ========================================================================= */}
             <section
               id="pricing-details"
               className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-8 shadow-xs space-y-5"
             >
               <div className="flex items-center gap-2 text-navy-950 border-b border-slate-100 pb-3">
-                <h2 className="text-xl font-bold tracking-tight">Transparent Professional Pricing</h2>
+                <h2 className="text-xl font-bold tracking-tight">Service Delivery & SLA</h2>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                    Professional Advisory Fee
+                    Advisory Scope
                   </span>
-                  <div className="text-2xl font-black text-navy-950">
-                    {formatINR(service.base_price)}
+                  <div className="text-xl font-black text-navy-950">
+                    Custom Quote
                   </div>
-                  <p className="text-[11px] text-slate-400">Complete preparation & filing</p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
-                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
-                    Statutory Government Challan
-                  </span>
-                  <div className="text-2xl font-black text-navy-950">
-                    {service.govt_fee > 0 ? formatINR(service.govt_fee) : "At Actuals"}
-                  </div>
-                  <p className="text-[11px] text-slate-400">Official receipt provided</p>
+                  <p className="text-[11px] text-slate-400">Tailored to your entity &amp; filing volume</p>
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
@@ -432,8 +468,6 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                   <p className="text-[11px] text-slate-400">Statutory completion window</p>
                 </div>
               </div>
-
-              <p className="text-xs text-charcoal-600 italic">{pricingText}</p>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <Link href={`/book-consultation?service=${service.id}`}>
@@ -513,10 +547,7 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
                         </p>
                       </div>
 
-                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
-                        <span className="text-xs font-black text-navy-950">
-                          {formatINR(rel.base_price)}
-                        </span>
+                      <div className="pt-2 border-t border-slate-100 flex items-center justify-end">
                         <Link
                           href={`/services/${rel.slug}`}
                           className="text-xs font-bold text-brand-red-600 hover:underline inline-flex items-center gap-0.5"
@@ -535,22 +566,17 @@ export default async function ServiceDetailPage({ params }: ServicePageProps) {
           {/* Right Column: Sticky Summary & Consultation Card */}
           <div className="lg:col-span-4">
             <div className="sticky top-24 space-y-6">
-              {/* Fee Card */}
+              {/* Consultation Card */}
               <div className="bg-white rounded-2xl border border-slate-200/90 p-6 shadow-md space-y-5">
                 <div>
                   <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
-                    Starting Professional Fee
+                    Dedicated Advisory
                   </span>
-                  <div className="flex items-baseline gap-2 mt-1">
-                    <span className="text-3xl font-black text-navy-950">
-                      {formatINR(service.base_price)}
-                    </span>
-                    <span className="text-xs text-slate-500 font-medium">
-                      {service.govt_fee > 0 ? `+ ${formatINR(service.govt_fee)} Govt` : "+ Govt Fees"}
-                    </span>
+                  <div className="text-xl font-black text-navy-950 mt-1">
+                    Request Custom Consultation
                   </div>
                   <p className="text-xs text-slate-500 mt-1">
-                    Direct expert handling with zero hidden charges.
+                    Connect with our tax &amp; compliance specialists for tailored scope and timelines.
                   </p>
                 </div>
 

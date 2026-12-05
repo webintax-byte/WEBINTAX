@@ -15,14 +15,14 @@ import { Select } from "@/components/ui/select";
 import { crmService } from "@/services/crm.service";
 
 const serviceOptions = [
-  { value: "private_limited", label: "Private Limited Company Incorporation (₹6,999)" },
-  { value: "gst_registration", label: "GST Registration & Filing (₹1,499)" },
-  { value: "itr_filing", label: "Income Tax Return (ITR) Filing (₹999)" },
-  { value: "llp_registration", label: "LLP Registration (₹5,499)" },
-  { value: "trademark", label: "Trademark ™ Registration (₹2,499)" },
-  { value: "virtual_cfo", label: "Virtual CFO & Accounting (₹19,999/mo)" },
-  { value: "mca_annual", label: "MCA Annual Compliance (₹7,999)" },
-  { value: "udyam_msme", label: "Udyam MSME Certificate (₹999)" },
+  { value: "private_limited", label: "Private Limited Company Incorporation" },
+  { value: "gst_registration", label: "GST Registration & Filing" },
+  { value: "itr_filing", label: "Income Tax Return (ITR) Filing" },
+  { value: "llp_registration", label: "LLP Registration" },
+  { value: "trademark", label: "Trademark ™ Registration" },
+  { value: "virtual_cfo", label: "Virtual CFO & Accounting" },
+  { value: "mca_annual", label: "MCA Annual Compliance" },
+  { value: "udyam_msme", label: "Udyam MSME Certificate" },
 ];
 
 export function HeroSection() {

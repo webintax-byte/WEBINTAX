@@ -97,6 +97,8 @@ export async function middleware(request: NextRequest) {
   const origin = request.headers.get("origin");
   const allowedOrigins = [
     process.env.NEXT_PUBLIC_APP_URL,
+    "https://www.webintax.com",
+    "https://webintax.com",
     "https://webintax.vercel.app",
     "http://localhost:3000",
     "http://localhost:3001",

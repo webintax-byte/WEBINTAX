@@ -19,7 +19,6 @@ import { ServiceItem } from "@/types/services";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { formatINR } from "@/lib/utils";
 
 // Map icon names
 const iconComponents: Record<string, React.ReactNode> = {
@@ -169,28 +168,18 @@ export function ServiceCatalog() {
                 </div>
 
                 <CardFooter className="pt-3 border-t border-slate-100 bg-slate-50/50 justify-between">
-                  <div>
-                    <span className="text-[10px] text-slate-500 block uppercase font-medium">Starting At</span>
-                    <span className="text-lg font-black text-navy-950">
-                      {formatINR(service.startingPrice)}
-                    </span>
-                    <span className="text-[10px] text-slate-500 ml-1">+ Govt Fees</span>
-                  </div>
-
-                  <div className="flex items-center gap-2">
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="text-xs font-bold text-navy-900 hover:text-brand-red-600 transition-colors px-2 py-1"
-                    >
-                      Details
-                    </Link>
-                    <Link href={`/book-consultation?service=${service.id}`}>
-                      <Button variant="primary-red" size="sm" className="gap-1 shadow-xs hover:shadow-md font-bold">
-                        <span>Get Started</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Button>
-                    </Link>
-                  </div>
+                  <Link
+                    href={`/services/${service.slug}`}
+                    className="text-xs font-bold text-navy-900 hover:text-brand-red-600 transition-colors px-2 py-1"
+                  >
+                    Details
+                  </Link>
+                  <Link href={`/book-consultation?service=${service.id}`}>
+                    <Button variant="primary-red" size="sm" className="gap-1 shadow-xs hover:shadow-md font-bold">
+                      <span>Get Started</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </Button>
+                  </Link>
                 </CardFooter>
               </Card>
             );

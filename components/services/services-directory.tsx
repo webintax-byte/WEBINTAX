@@ -15,7 +15,6 @@ import {
   Award,
   Layers,
 } from "lucide-react";
-import { formatINR } from "@/lib/utils";
 import { CatalogueService, ServiceCategory } from "@/lib/services/service-catalogue";
 
 interface ServicesDirectoryProps {
@@ -206,23 +205,14 @@ export function ServicesDirectory({
                   </div>
                 </div>
 
-                {/* Footer Pricing & CTA */}
+                {/* Footer CTA */}
                 <div className="bg-slate-50/90 p-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                  <div>
-                    <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">
-                      Starting At
-                    </span>
-                    <div className="flex items-baseline gap-1">
-                      <span className="text-lg font-black text-navy-950">
-                        {formatINR(srv.base_price)}
-                      </span>
-                      {srv.govt_fee > 0 && (
-                        <span className="text-[10px] text-slate-400 font-semibold">
-                          + {formatINR(srv.govt_fee)} Govt
-                        </span>
-                      )}
-                    </div>
-                  </div>
+                  <Link
+                    href={`/book-consultation?service=${srv.id}`}
+                    className="text-xs font-bold text-brand-red-600 hover:text-brand-red-700 transition-colors"
+                  >
+                    Consult Expert
+                  </Link>
 
                   <div className="flex items-center gap-2">
                     <Link

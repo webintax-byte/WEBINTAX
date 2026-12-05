@@ -190,13 +190,6 @@ export function Header() {
             </Link>
 
             <Link
-              href="/pricing"
-              className="px-3 py-2 text-sm font-semibold text-charcoal-700 hover:text-navy-900 hover:bg-slate-50 rounded-lg transition-colors"
-            >
-              Pricing
-            </Link>
-
-            <Link
               href="/contact"
               className="px-3 py-2 text-sm font-semibold text-charcoal-700 hover:text-navy-900 hover:bg-slate-50 rounded-lg transition-colors"
             >

@@ -1,7 +1,7 @@
 import { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://webintax.com";
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://www.webintax.com";
 
   return {
     rules: [
@@ -11,9 +11,14 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           "/admin/",
           "/client-portal/",
+          "/client/",
           "/api/",
-          "/auth/callback",
+          "/auth/",
+          "/login",
+          "/register",
+          "/forgot-password",
           "/reset-password",
+          "/403",
         ],
       },
     ],

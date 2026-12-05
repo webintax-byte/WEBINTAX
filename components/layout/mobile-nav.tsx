@@ -102,13 +102,6 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
               Business Solutions
             </Link>
             <Link
-              href="/pricing"
-              onClick={onClose}
-              className="block px-2 py-2 text-sm font-semibold text-charcoal-800 hover:text-navy-900 rounded-md hover:bg-slate-50"
-            >
-              Transparent Pricing
-            </Link>
-            <Link
               href="/resources"
               onClick={onClose}
               className="block px-2 py-2 text-sm font-semibold text-charcoal-800 hover:text-navy-900 rounded-md hover:bg-slate-50"
