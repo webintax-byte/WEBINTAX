@@ -32,6 +32,15 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (!supabaseUrl || supabaseUrl.includes("placeholder-project.supabase.co")) {
+      console.error("[API Auth Login] Missing or placeholder NEXT_PUBLIC_SUPABASE_URL");
+      return NextResponse.json(
+        { success: false, error: "Authentication service is not configured. Please contact support." },
+        { status: 503 }
+      );
+    }
+
     const supabase = await createServerSupabaseClient();
 
     // 3. Authenticate with Supabase Auth

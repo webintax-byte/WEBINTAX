@@ -19,7 +19,7 @@ import { WebintaxLogo } from "@/components/ui/webintax-logo";
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/client-portal";
+  const next = searchParams.get("next");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -48,8 +48,8 @@ function LoginForm() {
         throw new Error(data.error || "Invalid email or password.");
       }
 
-      // Route to destination or client portal
-      const targetUrl = next.startsWith("/") ? next : data.redirectUrl || "/client-portal";
+      // Route to destination or role-appropriate portal
+      const targetUrl = next && next.startsWith("/") ? next : data.redirectUrl || "/client-portal";
       router.push(targetUrl);
       router.refresh();
     } catch (err: unknown) {
