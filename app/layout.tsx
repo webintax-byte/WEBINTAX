@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { PublicShell } from "@/components/layout/public-shell";
+import { WEBINTAX_OFFICIAL } from "@/lib/constants/practice-info";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,6 +37,11 @@ export const metadata: Metadata = {
     },
   },
   keywords: [
+    "Webintax",
+    "WEBINTAX",
+    "Webintax Vellore",
+    "Webintax Periya Allapuram",
+    "Tax Consultant in Vellore",
     "Private Limited Company Registration",
     "GST Registration Online",
     "GST Return Filing",
@@ -45,7 +51,6 @@ export const metadata: Metadata = {
     "MCA Annual Compliance",
     "Trademark Registration",
     "Virtual CFO Services",
-    "Tax Savings Calculator",
   ],
   authors: [{ name: "WEBINTAX Advisory Technologies" }],
   icons: {
@@ -101,21 +106,58 @@ export default function RootLayout({
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
         name: "WEBINTAX",
+        alternateName: ["Webintax", "WEBINTAX Vellore", WEBINTAX_OFFICIAL.legalTitle],
         url: siteUrl,
         logo: `${siteUrl}/images/webintax-logo.png`,
-        email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "advisory@webintax.com",
-        telephone: process.env.NEXT_PUBLIC_SUPPORT_PHONE || "+91 800-WEBINTAX",
+        email: WEBINTAX_OFFICIAL.primaryEmail,
+        telephone: WEBINTAX_OFFICIAL.primaryPhone,
+        sameAs: [
+          WEBINTAX_OFFICIAL.socialHandles.linkedin,
+          WEBINTAX_OFFICIAL.socialHandles.instagram,
+          WEBINTAX_OFFICIAL.socialHandles.facebook,
+          WEBINTAX_OFFICIAL.socialHandles.youtube,
+          WEBINTAX_OFFICIAL.socialHandles.twitter,
+        ],
         areaServed: "IN",
       },
       {
-        "@type": "ProfessionalService",
-        "@id": `${siteUrl}/#service`,
-        name: "WEBINTAX Tax & Business Consultancy",
+        "@type": "AccountingService",
+        "@id": `${siteUrl}/#localbusiness`,
+        name: "WEBINTAX",
+        alternateName: "Webintax",
         url: siteUrl,
         image: `${siteUrl}/images/webintax-logo.png`,
+        telephone: WEBINTAX_OFFICIAL.primaryPhone,
+        email: WEBINTAX_OFFICIAL.primaryEmail,
         description:
-          "Digital tax, GST, company incorporation, MCA compliance, and business advisory platform across India.",
-        areaServed: { "@type": "Country", name: "India" },
+          "Digital tax, GST, company incorporation, MCA compliance, and business advisory platform in Vellore, Tamil Nadu & across India.",
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "#31, Vinayagapuram Road, Periya Allapuram",
+          addressLocality: "Vellore",
+          addressRegion: "Tamil Nadu",
+          postalCode: "632002",
+          addressCountry: "IN",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: WEBINTAX_OFFICIAL.coordinates.lat,
+          longitude: WEBINTAX_OFFICIAL.coordinates.lng,
+        },
+        hasMap: WEBINTAX_OFFICIAL.googleMapsUrl,
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            opens: "09:30",
+            closes: "19:00",
+          },
+        ],
+        areaServed: [
+          { "@type": "City", name: "Vellore" },
+          { "@type": "State", name: "Tamil Nadu" },
+          { "@type": "Country", name: "India" },
+        ],
         serviceType: [
           "Tax Consultancy",
           "GST Registration & Filing",
