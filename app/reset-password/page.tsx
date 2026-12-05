@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { createClient } from "@/lib/supabase/client";
 import {
   Lock,
   KeyRound,
@@ -18,6 +19,37 @@ export default function ResetPasswordPage() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    const initRecoverySession = async () => {
+      const supabase = createClient();
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      const tokenHash = params.get("token_hash");
+      const type = params.get("type");
+
+      if (code) {
+        await supabase.auth.exchangeCodeForSession(code);
+      } else if (tokenHash && type) {
+        await supabase.auth.verifyOtp({
+          type: type as "recovery" | "email",
+          token_hash: tokenHash,
+        });
+      } else if (window.location.hash) {
+        const hashParams = new URLSearchParams(window.location.hash.substring(1));
+        const accessToken = hashParams.get("access_token");
+        const refreshToken = hashParams.get("refresh_token");
+        if (accessToken && refreshToken) {
+          await supabase.auth.setSession({
+            access_token: accessToken,
+            refresh_token: refreshToken,
+          });
+        }
+      }
+    };
+
+    initRecoverySession();
+  }, []);
 
   const handleReset = async (e: React.FormEvent) => {
     e.preventDefault();
